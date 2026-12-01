@@ -1,0 +1,597 @@
+{
+  "version": 1,
+  "historyId": "f87571b4-3921-4598-a224-57c68f91a33b",
+  "currentRevision": "4002d252-f2c9-4bb2-ab4f-19882777c3cd",
+  "pendingChanges": false,
+  "files": {
+    "AGENTS.md": {
+      "hash": "729e31835a21c7b42ee006e2aacc63016abc05d26883f871ad3bf206943f2cfb",
+      "content": "C:\\Users\\user\\.cache\\hyperframes\\history\\f87571b4-3921-4598-a224-57c68f91a33b\\blobs\\72\\729e31835a21c7b42ee006e2aacc63016abc05d26883f871ad3bf206943f2cfb"
+    },
+    "CLAUDE.md": {
+      "hash": "729e31835a21c7b42ee006e2aacc63016abc05d26883f871ad3bf206943f2cfb",
+      "content": "C:\\Users\\user\\.cache\\hyperframes\\history\\f87571b4-3921-4598-a224-57c68f91a33b\\blobs\\72\\729e31835a21c7b42ee006e2aacc63016abc05d26883f871ad3bf206943f2cfb"
+    },
+    "_src/spec.py": {
+      "hash": "166d2a48cc8b07a8853132d03b462e2cbd6f6708486914e5c5e2e9a487d72e4f",
+      "content": "C:\\Users\\user\\.cache\\hyperframes\\history\\f87571b4-3921-4598-a224-57c68f91a33b\\blobs\\16\\166d2a48cc8b07a8853132d03b462e2cbd6f6708486914e5c5e2e9a487d72e4f"
+    },
+    "assets/sfx/boom.wav": {
+      "hash": "de3a77d6ee4586239b17c68565ed2af80fa764a79ce432b7aeba6f2ede54ffc4",
+      "content": "C:\\Users\\user\\.cache\\hyperframes\\history\\f87571b4-3921-4598-a224-57c68f91a33b\\blobs\\de\\de3a77d6ee4586239b17c68565ed2af80fa764a79ce432b7aeba6f2ede54ffc4"
+    },
+    "assets/sfx/pop1.wav": {
+      "hash": "f7e4bac717897ae0e1ca149fa855d8310c11f50ad9c19869f30091342aa673b4",
+      "content": "C:\\Users\\user\\.cache\\hyperframes\\history\\f87571b4-3921-4598-a224-57c68f91a33b\\blobs\\f7\\f7e4bac717897ae0e1ca149fa855d8310c11f50ad9c19869f30091342aa673b4"
+    },
+    "assets/sfx/pop2.wav": {
+      "hash": "7a23d4468e7370ed2c0f7dd780214d05d96f89c9d5f11eb423b79a5f12f2c075",
+      "content": "C:\\Users\\user\\.cache\\hyperframes\\history\\f87571b4-3921-4598-a224-57c68f91a33b\\blobs\\7a\\7a23d4468e7370ed2c0f7dd780214d05d96f89c9d5f11eb423b79a5f12f2c075"
+    },
+    "assets/sfx/whoosh1.wav": {
+      "hash": "a77bfc26c56da8ece3ebe96eb3903db5dd6f54e69237ea34f3a16392ed092447",
+      "content": "C:\\Users\\user\\.cache\\hyperframes\\history\\f87571b4-3921-4598-a224-57c68f91a33b\\blobs\\a7\\a77bfc26c56da8ece3ebe96eb3903db5dd6f54e69237ea34f3a16392ed092447"
+    },
+    "assets/words.json": {
+      "hash": "23102b3b82f649dbf71a7dd2bd6d8845fdcaa8e17f2b5d0dbdc6772ea1dfd8e2",
+      "content": "C:\\Users\\user\\.cache\\hyperframes\\history\\f87571b4-3921-4598-a224-57c68f91a33b\\blobs\\23\\23102b3b82f649dbf71a7dd2bd6d8845fdcaa8e17f2b5d0dbdc6772ea1dfd8e2"
+    },
+    "hyperframes.json": {
+      "hash": "35a6d4ea79ebe911f0d81705f7aace5d8ff0316b745b0311d56af50c9c237cb7",
+      "content": "C:\\Users\\user\\.cache\\hyperframes\\history\\f87571b4-3921-4598-a224-57c68f91a33b\\blobs\\35\\35a6d4ea79ebe911f0d81705f7aace5d8ff0316b745b0311d56af50c9c237cb7"
+    },
+    "index.html": {
+      "hash": "a5f6769c50f0f5bd60553a886b48aa31d39b5a094e10d031171097bf94e62d55",
+      "content": "C:\\Users\\user\\.cache\\hyperframes\\history\\f87571b4-3921-4598-a224-57c68f91a33b\\blobs\\a5\\a5f6769c50f0f5bd60553a886b48aa31d39b5a094e10d031171097bf94e62d55"
+    },
+    "meta.json": {
+      "hash": "ddf48ff093e907e29c5bd634497da1c6907d405458446e9f1e21105889a52e46",
+      "content": "C:\\Users\\user\\.cache\\hyperframes\\history\\f87571b4-3921-4598-a224-57c68f91a33b\\blobs\\dd\\ddf48ff093e907e29c5bd634497da1c6907d405458446e9f1e21105889a52e46"
+    },
+    "package.json": {
+      "hash": "530468c8221f376b586494bd298457b50d2474e607ded61d433ee2357f993421",
+      "content": "C:\\Users\\user\\.cache\\hyperframes\\history\\f87571b4-3921-4598-a224-57c68f91a33b\\blobs\\53\\530468c8221f376b586494bd298457b50d2474e607ded61d433ee2357f993421"
+    },
+    "assets/fonts/times.ttf": {
+      "hash": "0bf1b21b27b370039b60eca23d532c3fe3fb308750d8f13816db70a6cb666804",
+      "content": "C:\\Users\\user\\.cache\\hyperframes\\history\\f87571b4-3921-4598-a224-57c68f91a33b\\blobs\\0b\\0bf1b21b27b370039b60eca23d532c3fe3fb308750d8f13816db70a6cb666804"
+    },
+    "assets/fonts/timesbd.ttf": {
+      "hash": "cb8f85dedb0ab01792baad20da28d26773485ac9c21e112bb5c511a8b2001eee",
+      "content": "C:\\Users\\user\\.cache\\hyperframes\\history\\f87571b4-3921-4598-a224-57c68f91a33b\\blobs\\cb\\cb8f85dedb0ab01792baad20da28d26773485ac9c21e112bb5c511a8b2001eee"
+    },
+    "assets/sfx/bed.wav": {
+      "hash": "e56c547d9c99f4337a007e1fe76d8ca674d1efe1ed8292b913f6d751a2143fe1",
+      "content": "C:\\Users\\user\\.cache\\hyperframes\\history\\f87571b4-3921-4598-a224-57c68f91a33b\\blobs\\e5\\e56c547d9c99f4337a007e1fe76d8ca674d1efe1ed8292b913f6d751a2143fe1"
+    },
+    "assets/sfx/whoosh2.wav": {
+      "hash": "1a098bb20476d574a8b558df084f32f59306e012eac7e4f53a6aa5b9bc8ab2c6",
+      "content": "C:\\Users\\user\\.cache\\hyperframes\\history\\f87571b4-3921-4598-a224-57c68f91a33b\\blobs\\1a\\1a098bb20476d574a8b558df084f32f59306e012eac7e4f53a6aa5b9bc8ab2c6"
+    },
+    "assets/voice.wav": {
+      "hash": "05dd99f910ef79a0ba7cbab0db79fd8f152714a7229621ad02559aea8e261acb",
+      "content": "C:\\Users\\user\\.cache\\hyperframes\\history\\f87571b4-3921-4598-a224-57c68f91a33b\\blobs\\05\\05dd99f910ef79a0ba7cbab0db79fd8f152714a7229621ad02559aea8e261acb"
+    }
+  },
+  "revisions": {
+    "2c9eeab4-e103-4a4a-899e-ce388f963244": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1796072308568,
+      "endedAt": 1796072308628,
+      "files": {
+        "_src/spec.py": {
+          "before": "C:\\Users\\user\\.cache\\hyperframes\\history\\f87571b4-3921-4598-a224-57c68f91a33b\\blobs\\e4\\e48d20dc7a955bc1ab6827ce234c14052b50621bdc8a7530ee13587e68006e10",
+          "after": "C:\\Users\\user\\.cache\\hyperframes\\history\\f87571b4-3921-4598-a224-57c68f91a33b\\blobs\\16\\166d2a48cc8b07a8853132d03b462e2cbd6f6708486914e5c5e2e9a487d72e4f"
+        },
+        "index.html": {
+          "before": "C:\\Users\\user\\.cache\\hyperframes\\history\\f87571b4-3921-4598-a224-57c68f91a33b\\blobs\\26\\26a699cfdffde2a724c2409a44796cc0bda3d2360800a9002d62c238c1109623",
+          "after": "C:\\Users\\user\\.cache\\hyperframes\\history\\f87571b4-3921-4598-a224-57c68f91a33b\\blobs\\f0\\f07de92114f002953b0bca5f54661018bc07b86f8faa1e8d438cf8febdc0acd7"
+        }
+      }
+    },
+    "4002d252-f2c9-4bb2-ab4f-19882777c3cd": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1796072758172,
+      "endedAt": 1796072758174,
+      "files": {
+        "index.html": {
+          "before": "C:\\Users\\user\\.cache\\hyperframes\\history\\f87571b4-3921-4598-a224-57c68f91a33b\\blobs\\f0\\f07de92114f002953b0bca5f54661018bc07b86f8faa1e8d438cf8febdc0acd7",
+          "after": "C:\\Users\\user\\.cache\\hyperframes\\history\\f87571b4-3921-4598-a224-57c68f91a33b\\blobs\\a5\\a5f6769c50f0f5bd60553a886b48aa31d39b5a094e10d031171097bf94e62d55"
+        }
+      }
+    }
+  },
+  "checks": {
+    "latest": {
+      "revision": "2c9eeab4-e103-4a4a-899e-ce388f963244",
+      "id": "b2661638-e863-495b-a0e3-2eb2ce1de12c"
+    },
+    "revisions": {
+      "2c9eeab4-e103-4a4a-899e-ce388f963244": [
+        {
+          "id": "b2661638-e863-495b-a0e3-2eb2ce1de12c",
+          "scope": "project",
+          "report": "C:\\Users\\user\\OneDrive\\Desktop\\مكتبة التعلم من اليوتيوب\\مونتاج الفيديوهات\\rich-dad-02\\.hyperframes\\artifacts\\checks\\b2661638-e863-495b-a0e3-2eb2ce1de12c.json",
+          "metadata": {
+            "ok": true,
+            "browserSkipped": false,
+            "options": {
+              "samples": 9,
+              "atTransitions": false,
+              "maxIssues": 80,
+              "collapseStatic": true,
+              "tolerance": 2,
+              "timeout": 45000,
+              "cache": true,
+              "contrast": true,
+              "craft": true,
+              "strict": false,
+              "snapshots": false,
+              "safeZones": [
+                "tiktok",
+                "reels",
+                "shorts"
+              ],
+              "browserGpuMode": "auto",
+              "includeUnmounted": false
+            }
+          },
+          "createdAt": 1796072322156,
+          "contentHash": "be10997245485c9710c9160ccf14ddd3e1c6533c44230994e3ff194d5f093a4a",
+          "revision": "2c9eeab4-e103-4a4a-899e-ce388f963244",
+          "inputFingerprint": "f45bd3abf9b9dcb0aa4517266d444dd0834075506527d2d2835bfe06556b4ced",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        }
+      ]
+    },
+    "unversioned": [
+      {
+        "id": "69e2c90b-f5f5-4f33-8f7d-78baed9ae97a",
+        "scope": "project",
+        "report": "C:\\Users\\user\\OneDrive\\Desktop\\مكتبة التعلم من اليوتيوب\\مونتاج الفيديوهات\\rich-dad-02\\.hyperframes\\artifacts\\checks\\69e2c90b-f5f5-4f33-8f7d-78baed9ae97a.json",
+        "metadata": {
+          "ok": false,
+          "browserSkipped": false,
+          "options": {
+            "samples": 9,
+            "atTransitions": false,
+            "maxIssues": 80,
+            "collapseStatic": true,
+            "tolerance": 2,
+            "timeout": 45000,
+            "cache": true,
+            "contrast": true,
+            "craft": true,
+            "strict": false,
+            "snapshots": false,
+            "safeZones": [
+              "tiktok",
+              "reels",
+              "shorts"
+            ],
+            "browserGpuMode": "auto",
+            "includeUnmounted": false
+          }
+        },
+        "createdAt": 1796072271038,
+        "contentHash": "546808eefaba345f5cd804773f4d638b4f97578f7424a5db793da7fbbf643abd",
+        "revision": null,
+        "inputFingerprint": "9a67441d4bb2c2f26151d04996243cc62cfe0c3e89af74bba3d5ba7e7f02c26f",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      }
+    ]
+  },
+  "snapshots": {
+    "latest": {
+      "revision": null,
+      "id": "9e5dc736-4fc3-42f1-81d7-fb3cc413b8b9-18"
+    },
+    "revisions": {},
+    "unversioned": [
+      {
+        "scope": "full",
+        "id": "9e5dc736-4fc3-42f1-81d7-fb3cc413b8b9-0",
+        "image": "C:\\Users\\user\\OneDrive\\Desktop\\مكتبة التعلم من اليوتيوب\\مونتاج الفيديوهات\\rich-dad-02\\.hyperframes\\artifacts\\snapshots\\4c16dc41-500b-4cb2-ae39-2fc254c04ba0\\frame-00-at-0s.png",
+        "time": 0,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1796072290049,
+        "contentHash": "fe8e57534a3bd69bcfba78b26b14974a80ba85edb21a33f4987104ee7b3688f9",
+        "revision": null,
+        "inputFingerprint": "9a67441d4bb2c2f26151d04996243cc62cfe0c3e89af74bba3d5ba7e7f02c26f",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      },
+      {
+        "scope": "full",
+        "id": "9e5dc736-4fc3-42f1-81d7-fb3cc413b8b9-1",
+        "image": "C:\\Users\\user\\OneDrive\\Desktop\\مكتبة التعلم من اليوتيوب\\مونتاج الفيديوهات\\rich-dad-02\\.hyperframes\\artifacts\\snapshots\\4c16dc41-500b-4cb2-ae39-2fc254c04ba0\\frame-01-at-4s.png",
+        "time": 4,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1796072290049,
+        "contentHash": "576bacef7555170fa5bf0505cea1ad8c1a4f1240308574dd1319c592f8e29d0b",
+        "revision": null,
+        "inputFingerprint": "9a67441d4bb2c2f26151d04996243cc62cfe0c3e89af74bba3d5ba7e7f02c26f",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      },
+      {
+        "scope": "full",
+        "id": "9e5dc736-4fc3-42f1-81d7-fb3cc413b8b9-2",
+        "image": "C:\\Users\\user\\OneDrive\\Desktop\\مكتبة التعلم من اليوتيوب\\مونتاج الفيديوهات\\rich-dad-02\\.hyperframes\\artifacts\\snapshots\\4c16dc41-500b-4cb2-ae39-2fc254c04ba0\\frame-02-at-8s.png",
+        "time": 8,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1796072290049,
+        "contentHash": "ff8b5bde1784e6fbac5e4b15b9909a532cdbe2b0c13c41a389ea3bfcf1d56119",
+        "revision": null,
+        "inputFingerprint": "9a67441d4bb2c2f26151d04996243cc62cfe0c3e89af74bba3d5ba7e7f02c26f",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      },
+      {
+        "scope": "full",
+        "id": "9e5dc736-4fc3-42f1-81d7-fb3cc413b8b9-3",
+        "image": "C:\\Users\\user\\OneDrive\\Desktop\\مكتبة التعلم من اليوتيوب\\مونتاج الفيديوهات\\rich-dad-02\\.hyperframes\\artifacts\\snapshots\\4c16dc41-500b-4cb2-ae39-2fc254c04ba0\\frame-03-at-12.5s.png",
+        "time": 12.5,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1796072290050,
+        "contentHash": "a6dfeead405d3c0c77478a96c4ee68576a8c98852f4fea8b5d676fc30dd84645",
+        "revision": null,
+        "inputFingerprint": "9a67441d4bb2c2f26151d04996243cc62cfe0c3e89af74bba3d5ba7e7f02c26f",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      },
+      {
+        "scope": "full",
+        "id": "9e5dc736-4fc3-42f1-81d7-fb3cc413b8b9-4",
+        "image": "C:\\Users\\user\\OneDrive\\Desktop\\مكتبة التعلم من اليوتيوب\\مونتاج الفيديوهات\\rich-dad-02\\.hyperframes\\artifacts\\snapshots\\4c16dc41-500b-4cb2-ae39-2fc254c04ba0\\frame-04-at-16s.png",
+        "time": 16,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1796072290050,
+        "contentHash": "eb3dd6a4af2a3cce2ad2ab84f479a3345ac46924b2d1fab2f124a19efc0360e0",
+        "revision": null,
+        "inputFingerprint": "9a67441d4bb2c2f26151d04996243cc62cfe0c3e89af74bba3d5ba7e7f02c26f",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      },
+      {
+        "scope": "full",
+        "id": "9e5dc736-4fc3-42f1-81d7-fb3cc413b8b9-5",
+        "image": "C:\\Users\\user\\OneDrive\\Desktop\\مكتبة التعلم من اليوتيوب\\مونتاج الفيديوهات\\rich-dad-02\\.hyperframes\\artifacts\\snapshots\\4c16dc41-500b-4cb2-ae39-2fc254c04ba0\\frame-05-at-22s.png",
+        "time": 22,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1796072290050,
+        "contentHash": "25ed625ce7d9c6f89a0094f86d7359e61b3cac6c2944445b925c29d70119bc3a",
+        "revision": null,
+        "inputFingerprint": "9a67441d4bb2c2f26151d04996243cc62cfe0c3e89af74bba3d5ba7e7f02c26f",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      },
+      {
+        "scope": "full",
+        "id": "9e5dc736-4fc3-42f1-81d7-fb3cc413b8b9-6",
+        "image": "C:\\Users\\user\\OneDrive\\Desktop\\مكتبة التعلم من اليوتيوب\\مونتاج الفيديوهات\\rich-dad-02\\.hyperframes\\artifacts\\snapshots\\4c16dc41-500b-4cb2-ae39-2fc254c04ba0\\frame-06-at-26.9s.png",
+        "time": 26.9,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1796072290050,
+        "contentHash": "b1d0b6a26264cfa69b26d9e48d5e12446060bb221ef112375fdb45339257bae0",
+        "revision": null,
+        "inputFingerprint": "9a67441d4bb2c2f26151d04996243cc62cfe0c3e89af74bba3d5ba7e7f02c26f",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      },
+      {
+        "scope": "full",
+        "id": "9e5dc736-4fc3-42f1-81d7-fb3cc413b8b9-7",
+        "image": "C:\\Users\\user\\OneDrive\\Desktop\\مكتبة التعلم من اليوتيوب\\مونتاج الفيديوهات\\rich-dad-02\\.hyperframes\\artifacts\\snapshots\\4c16dc41-500b-4cb2-ae39-2fc254c04ba0\\frame-07-at-31s.png",
+        "time": 31,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1796072290051,
+        "contentHash": "8783c14f123927f247ade880e228f3c2c801f4b00294202c5e425bf9c074a463",
+        "revision": null,
+        "inputFingerprint": "9a67441d4bb2c2f26151d04996243cc62cfe0c3e89af74bba3d5ba7e7f02c26f",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      },
+      {
+        "scope": "full",
+        "id": "9e5dc736-4fc3-42f1-81d7-fb3cc413b8b9-8",
+        "image": "C:\\Users\\user\\OneDrive\\Desktop\\مكتبة التعلم من اليوتيوب\\مونتاج الفيديوهات\\rich-dad-02\\.hyperframes\\artifacts\\snapshots\\4c16dc41-500b-4cb2-ae39-2fc254c04ba0\\frame-08-at-35s.png",
+        "time": 35,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1796072290051,
+        "contentHash": "732800a6f749c008a3c13e1871097e938abb814e7ba9458fe92769f20cd20fed",
+        "revision": null,
+        "inputFingerprint": "9a67441d4bb2c2f26151d04996243cc62cfe0c3e89af74bba3d5ba7e7f02c26f",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      },
+      {
+        "scope": "full",
+        "id": "9e5dc736-4fc3-42f1-81d7-fb3cc413b8b9-9",
+        "image": "C:\\Users\\user\\OneDrive\\Desktop\\مكتبة التعلم من اليوتيوب\\مونتاج الفيديوهات\\rich-dad-02\\.hyperframes\\artifacts\\snapshots\\4c16dc41-500b-4cb2-ae39-2fc254c04ba0\\frame-09-at-40.3s.png",
+        "time": 40.3,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1796072290051,
+        "contentHash": "30525652a7baddba9cc3a3bf4e182909ebb408385107b7c51b434b2adb28c44b",
+        "revision": null,
+        "inputFingerprint": "9a67441d4bb2c2f26151d04996243cc62cfe0c3e89af74bba3d5ba7e7f02c26f",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      },
+      {
+        "scope": "full",
+        "id": "9e5dc736-4fc3-42f1-81d7-fb3cc413b8b9-10",
+        "image": "C:\\Users\\user\\OneDrive\\Desktop\\مكتبة التعلم من اليوتيوب\\مونتاج الفيديوهات\\rich-dad-02\\.hyperframes\\artifacts\\snapshots\\4c16dc41-500b-4cb2-ae39-2fc254c04ba0\\frame-10-at-45.6s.png",
+        "time": 45.6,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1796072290052,
+        "contentHash": "7dae8ff3369e2f11f24957e1f8edc0b3067bf65c690b915c1280973156301dd6",
+        "revision": null,
+        "inputFingerprint": "9a67441d4bb2c2f26151d04996243cc62cfe0c3e89af74bba3d5ba7e7f02c26f",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      },
+      {
+        "scope": "full",
+        "id": "9e5dc736-4fc3-42f1-81d7-fb3cc413b8b9-11",
+        "image": "C:\\Users\\user\\OneDrive\\Desktop\\مكتبة التعلم من اليوتيوب\\مونتاج الفيديوهات\\rich-dad-02\\.hyperframes\\artifacts\\snapshots\\4c16dc41-500b-4cb2-ae39-2fc254c04ba0\\frame-11-at-51s.png",
+        "time": 51,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1796072290052,
+        "contentHash": "bd1e0c17fd444125fb357f224d4dfae138e413222c802f2e15a7aec6dd8d65b4",
+        "revision": null,
+        "inputFingerprint": "9a67441d4bb2c2f26151d04996243cc62cfe0c3e89af74bba3d5ba7e7f02c26f",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      },
+      {
+        "scope": "full",
+        "id": "9e5dc736-4fc3-42f1-81d7-fb3cc413b8b9-12",
+        "image": "C:\\Users\\user\\OneDrive\\Desktop\\مكتبة التعلم من اليوتيوب\\مونتاج الفيديوهات\\rich-dad-02\\.hyperframes\\artifacts\\snapshots\\4c16dc41-500b-4cb2-ae39-2fc254c04ba0\\frame-12-at-56s.png",
+        "time": 56,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1796072290053,
+        "contentHash": "78b879d63c26777d5227613d51df2fb91cb3e43a26b91946273de1b53ac5c4da",
+        "revision": null,
+        "inputFingerprint": "9a67441d4bb2c2f26151d04996243cc62cfe0c3e89af74bba3d5ba7e7f02c26f",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      },
+      {
+        "scope": "full",
+        "id": "9e5dc736-4fc3-42f1-81d7-fb3cc413b8b9-13",
+        "image": "C:\\Users\\user\\OneDrive\\Desktop\\مكتبة التعلم من اليوتيوب\\مونتاج الفيديوهات\\rich-dad-02\\.hyperframes\\artifacts\\snapshots\\4c16dc41-500b-4cb2-ae39-2fc254c04ba0\\frame-13-at-59s.png",
+        "time": 59,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1796072290053,
+        "contentHash": "3c38f95bd7b8dcdabb3c785068ae293885be8be9f6741d36f3fc3ec766fd8dd7",
+        "revision": null,
+        "inputFingerprint": "9a67441d4bb2c2f26151d04996243cc62cfe0c3e89af74bba3d5ba7e7f02c26f",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      },
+      {
+        "scope": "full",
+        "id": "9e5dc736-4fc3-42f1-81d7-fb3cc413b8b9-14",
+        "image": "C:\\Users\\user\\OneDrive\\Desktop\\مكتبة التعلم من اليوتيوب\\مونتاج الفيديوهات\\rich-dad-02\\.hyperframes\\artifacts\\snapshots\\4c16dc41-500b-4cb2-ae39-2fc254c04ba0\\frame-14-at-63s.png",
+        "time": 63,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1796072290054,
+        "contentHash": "eca8bbbf8e6ef916c8461359ab5c18a668c3e72e52248dfd6b12f643add1c7d0",
+        "revision": null,
+        "inputFingerprint": "9a67441d4bb2c2f26151d04996243cc62cfe0c3e89af74bba3d5ba7e7f02c26f",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      },
+      {
+        "scope": "full",
+        "id": "9e5dc736-4fc3-42f1-81d7-fb3cc413b8b9-15",
+        "image": "C:\\Users\\user\\OneDrive\\Desktop\\مكتبة التعلم من اليوتيوب\\مونتاج الفيديوهات\\rich-dad-02\\.hyperframes\\artifacts\\snapshots\\4c16dc41-500b-4cb2-ae39-2fc254c04ba0\\frame-15-at-66.5s.png",
+        "time": 66.5,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1796072290054,
+        "contentHash": "2ca52145c799e20afa737f3c820e4934bda46f42bc248604e582a7a71543a721",
+        "revision": null,
+        "inputFingerprint": "9a67441d4bb2c2f26151d04996243cc62cfe0c3e89af74bba3d5ba7e7f02c26f",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      },
+      {
+        "scope": "full",
+        "id": "9e5dc736-4fc3-42f1-81d7-fb3cc413b8b9-16",
+        "image": "C:\\Users\\user\\OneDrive\\Desktop\\مكتبة التعلم من اليوتيوب\\مونتاج الفيديوهات\\rich-dad-02\\.hyperframes\\artifacts\\snapshots\\4c16dc41-500b-4cb2-ae39-2fc254c04ba0\\frame-16-at-69s.png",
+        "time": 69,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1796072290055,
+        "contentHash": "3e43cb378909dbf64e2b97474365b8b19372b1e8e574cefc9dee9808f4722fff",
+        "revision": null,
+        "inputFingerprint": "9a67441d4bb2c2f26151d04996243cc62cfe0c3e89af74bba3d5ba7e7f02c26f",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      },
+      {
+        "scope": "full",
+        "id": "9e5dc736-4fc3-42f1-81d7-fb3cc413b8b9-17",
+        "image": "C:\\Users\\user\\OneDrive\\Desktop\\مكتبة التعلم من اليوتيوب\\مونتاج الفيديوهات\\rich-dad-02\\.hyperframes\\artifacts\\snapshots\\4c16dc41-500b-4cb2-ae39-2fc254c04ba0\\frame-17-at-71.5s.png",
+        "time": 71.5,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1796072290056,
+        "contentHash": "3df28c638e32d7517327f68d51b6db6917db06682099aa26030f069ba1038a4f",
+        "revision": null,
+        "inputFingerprint": "9a67441d4bb2c2f26151d04996243cc62cfe0c3e89af74bba3d5ba7e7f02c26f",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      },
+      {
+        "scope": "full",
+        "id": "9e5dc736-4fc3-42f1-81d7-fb3cc413b8b9-18",
+        "image": "C:\\Users\\user\\OneDrive\\Desktop\\مكتبة التعلم من اليوتيوب\\مونتاج الفيديوهات\\rich-dad-02\\.hyperframes\\artifacts\\snapshots\\4c16dc41-500b-4cb2-ae39-2fc254c04ba0\\frame-18-at-71.85s.png",
+        "time": 71.85,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1796072290057,
+        "contentHash": "81381a5698ff428800b695ae4569df6f4b05a40ba1293136df399fd248ad126d",
+        "revision": null,
+        "inputFingerprint": "9a67441d4bb2c2f26151d04996243cc62cfe0c3e89af74bba3d5ba7e7f02c26f",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      }
+    ]
+  },
+  "renders": {
+    "latest": {
+      "id": "48a57b20-cbdb-481e-b99e-8fd2636af7ed",
+      "completedAt": 1796072844594,
+      "output": "C:\\Users\\user\\OneDrive\\Desktop\\مكتبة التعلم من اليوتيوب\\مونتاج الفيديوهات\\الأب الغني والأب الفقير - الحلقة 2.mp4",
+      "status": "completed",
+      "revision": "4002d252-f2c9-4bb2-ab4f-19882777c3cd"
+    },
+    "retainedRevisions": [
+      "4002d252-f2c9-4bb2-ab4f-19882777c3cd",
+      "2c9eeab4-e103-4a4a-899e-ce388f963244"
+    ]
+  },
+  "pendingArtifactCleanup": []
+}

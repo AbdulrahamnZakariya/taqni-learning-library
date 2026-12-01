@@ -1,0 +1,8 @@
+# caches and build leftovers
+.hyperframes/cache/
+.hyperframes/artifacts/
+__pycache__/
+node_modules/
+*.tmp
+desktop.ini
+Thumbs.db

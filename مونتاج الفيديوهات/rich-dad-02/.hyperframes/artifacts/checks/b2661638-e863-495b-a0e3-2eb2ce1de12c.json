@@ -1,0 +1,2543 @@
+{
+  "ok": true,
+  "strict": false,
+  "browserSkipped": false,
+  "lint": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 46,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "timeline_track_too_dense",
+        "severity": "warning",
+        "message": "This HTML file has 43 timed elements. Smaller sub-compositions keep timelines easier to read, iterate on, and diff.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Users\\user\\OneDrive\\Desktop\\مكتبة التعلم من اليوتيوب\\مونتاج الفيديوهات\\rich-dad-02\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move coherent scene groups into separate .html files under compositions/ and mount them from the parent with data-composition-src so the timeline stays easier to inspect, revise, and validate."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"s0\"> is a timeline element that contains nested <div id=\"s0cam\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#s0",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Users\\user\\OneDrive\\Desktop\\مكتبة التعلم من اليوتيوب\\مونتاج الفيديوهات\\rich-dad-02\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"s0\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"s1\"> is a timeline element that contains nested <div id=\"s1cam\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#s1",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Users\\user\\OneDrive\\Desktop\\مكتبة التعلم من اليوتيوب\\مونتاج الفيديوهات\\rich-dad-02\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"s1\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"s2\"> is a timeline element that contains nested <div id=\"s2cam\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#s2",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Users\\user\\OneDrive\\Desktop\\مكتبة التعلم من اليوتيوب\\مونتاج الفيديوهات\\rich-dad-02\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"s2\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"s3\"> is a timeline element that contains nested <div id=\"s3cam\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#s3",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Users\\user\\OneDrive\\Desktop\\مكتبة التعلم من اليوتيوب\\مونتاج الفيديوهات\\rich-dad-02\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"s3\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"s4\"> is a timeline element that contains nested <div id=\"s4cam\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#s4",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Users\\user\\OneDrive\\Desktop\\مكتبة التعلم من اليوتيوب\\مونتاج الفيديوهات\\rich-dad-02\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"s4\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"s5\"> is a timeline element that contains nested <div id=\"s5cam\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#s5",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Users\\user\\OneDrive\\Desktop\\مكتبة التعلم من اليوتيوب\\مونتاج الفيديوهات\\rich-dad-02\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"s5\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"s6\"> is a timeline element that contains nested <div id=\"s6cam\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#s6",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Users\\user\\OneDrive\\Desktop\\مكتبة التعلم من اليوتيوب\\مونتاج الفيديوهات\\rich-dad-02\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"s6\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"s7\"> is a timeline element that contains nested <div id=\"s7cam\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#s7",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Users\\user\\OneDrive\\Desktop\\مكتبة التعلم من اليوتيوب\\مونتاج الفيديوهات\\rich-dad-02\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"s7\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"s8\"> is a timeline element that contains nested <div id=\"s8cam\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#s8",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Users\\user\\OneDrive\\Desktop\\مكتبة التعلم من اليوتيوب\\مونتاج الفيديوهات\\rich-dad-02\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"s8\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"s9\"> is a timeline element that contains nested <div id=\"s9cam\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#s9",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Users\\user\\OneDrive\\Desktop\\مكتبة التعلم من اليوتيوب\\مونتاج الفيديوهات\\rich-dad-02\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"s9\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"s10\"> is a timeline element that contains nested <div id=\"s10cam\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#s10",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Users\\user\\OneDrive\\Desktop\\مكتبة التعلم من اليوتيوب\\مونتاج الفيديوهات\\rich-dad-02\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"s10\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"s11\"> is a timeline element that contains nested <div id=\"s11cam\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#s11",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Users\\user\\OneDrive\\Desktop\\مكتبة التعلم من اليوتيوب\\مونتاج الفيديوهات\\rich-dad-02\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"s11\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"s12\"> is a timeline element that contains nested <div id=\"s12cam\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#s12",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Users\\user\\OneDrive\\Desktop\\مكتبة التعلم من اليوتيوب\\مونتاج الفيديوهات\\rich-dad-02\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"s12\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"cap0\"> is a timeline element that contains nested <div>. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#cap0",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Users\\user\\OneDrive\\Desktop\\مكتبة التعلم من اليوتيوب\\مونتاج الفيديوهات\\rich-dad-02\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"cap0\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"cap1\"> is a timeline element that contains nested <div>. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#cap1",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Users\\user\\OneDrive\\Desktop\\مكتبة التعلم من اليوتيوب\\مونتاج الفيديوهات\\rich-dad-02\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"cap1\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"cap2\"> is a timeline element that contains nested <div>. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#cap2",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Users\\user\\OneDrive\\Desktop\\مكتبة التعلم من اليوتيوب\\مونتاج الفيديوهات\\rich-dad-02\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"cap2\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"cap3\"> is a timeline element that contains nested <div>. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#cap3",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Users\\user\\OneDrive\\Desktop\\مكتبة التعلم من اليوتيوب\\مونتاج الفيديوهات\\rich-dad-02\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"cap3\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"cap4\"> is a timeline element that contains nested <div>. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#cap4",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Users\\user\\OneDrive\\Desktop\\مكتبة التعلم من اليوتيوب\\مونتاج الفيديوهات\\rich-dad-02\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"cap4\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"cap5\"> is a timeline element that contains nested <div>. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#cap5",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Users\\user\\OneDrive\\Desktop\\مكتبة التعلم من اليوتيوب\\مونتاج الفيديوهات\\rich-dad-02\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"cap5\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"cap6\"> is a timeline element that contains nested <div>. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#cap6",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Users\\user\\OneDrive\\Desktop\\مكتبة التعلم من اليوتيوب\\مونتاج الفيديوهات\\rich-dad-02\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"cap6\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"cap7\"> is a timeline element that contains nested <div>. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#cap7",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Users\\user\\OneDrive\\Desktop\\مكتبة التعلم من اليوتيوب\\مونتاج الفيديوهات\\rich-dad-02\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"cap7\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"cap8\"> is a timeline element that contains nested <div>. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#cap8",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Users\\user\\OneDrive\\Desktop\\مكتبة التعلم من اليوتيوب\\مونتاج الفيديوهات\\rich-dad-02\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"cap8\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"cap9\"> is a timeline element that contains nested <div>. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#cap9",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Users\\user\\OneDrive\\Desktop\\مكتبة التعلم من اليوتيوب\\مونتاج الفيديوهات\\rich-dad-02\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"cap9\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"cap10\"> is a timeline element that contains nested <div>. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#cap10",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Users\\user\\OneDrive\\Desktop\\مكتبة التعلم من اليوتيوب\\مونتاج الفيديوهات\\rich-dad-02\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"cap10\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"cap11\"> is a timeline element that contains nested <div>. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#cap11",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Users\\user\\OneDrive\\Desktop\\مكتبة التعلم من اليوتيوب\\مونتاج الفيديوهات\\rich-dad-02\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"cap11\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"cap12\"> is a timeline element that contains nested <div>. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#cap12",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Users\\user\\OneDrive\\Desktop\\مكتبة التعلم من اليوتيوب\\مونتاج الفيديوهات\\rich-dad-02\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"cap12\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"cap13\"> is a timeline element that contains nested <div>. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#cap13",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Users\\user\\OneDrive\\Desktop\\مكتبة التعلم من اليوتيوب\\مونتاج الفيديوهات\\rich-dad-02\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"cap13\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"cap14\"> is a timeline element that contains nested <div>. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#cap14",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Users\\user\\OneDrive\\Desktop\\مكتبة التعلم من اليوتيوب\\مونتاج الفيديوهات\\rich-dad-02\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"cap14\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"cap15\"> is a timeline element that contains nested <div>. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#cap15",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Users\\user\\OneDrive\\Desktop\\مكتبة التعلم من اليوتيوب\\مونتاج الفيديوهات\\rich-dad-02\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"cap15\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"cap16\"> is a timeline element that contains nested <div>. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#cap16",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Users\\user\\OneDrive\\Desktop\\مكتبة التعلم من اليوتيوب\\مونتاج الفيديوهات\\rich-dad-02\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"cap16\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"cap17\"> is a timeline element that contains nested <div>. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#cap17",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Users\\user\\OneDrive\\Desktop\\مكتبة التعلم من اليوتيوب\\مونتاج الفيديوهات\\rich-dad-02\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"cap17\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"cap18\"> is a timeline element that contains nested <div>. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#cap18",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Users\\user\\OneDrive\\Desktop\\مكتبة التعلم من اليوتيوب\\مونتاج الفيديوهات\\rich-dad-02\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"cap18\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"cap19\"> is a timeline element that contains nested <div>. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#cap19",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Users\\user\\OneDrive\\Desktop\\مكتبة التعلم من اليوتيوب\\مونتاج الفيديوهات\\rich-dad-02\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"cap19\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"cap20\"> is a timeline element that contains nested <div>. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#cap20",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Users\\user\\OneDrive\\Desktop\\مكتبة التعلم من اليوتيوب\\مونتاج الفيديوهات\\rich-dad-02\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"cap20\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"cap21\"> is a timeline element that contains nested <div>. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#cap21",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Users\\user\\OneDrive\\Desktop\\مكتبة التعلم من اليوتيوب\\مونتاج الفيديوهات\\rich-dad-02\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"cap21\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"cap22\"> is a timeline element that contains nested <div>. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#cap22",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Users\\user\\OneDrive\\Desktop\\مكتبة التعلم من اليوتيوب\\مونتاج الفيديوهات\\rich-dad-02\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"cap22\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"cap23\"> is a timeline element that contains nested <div>. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#cap23",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Users\\user\\OneDrive\\Desktop\\مكتبة التعلم من اليوتيوب\\مونتاج الفيديوهات\\rich-dad-02\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"cap23\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"cap24\"> is a timeline element that contains nested <div>. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#cap24",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Users\\user\\OneDrive\\Desktop\\مكتبة التعلم من اليوتيوب\\مونتاج الفيديوهات\\rich-dad-02\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"cap24\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"cap25\"> is a timeline element that contains nested <div>. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#cap25",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Users\\user\\OneDrive\\Desktop\\مكتبة التعلم من اليوتيوب\\مونتاج الفيديوهات\\rich-dad-02\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"cap25\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"cap26\"> is a timeline element that contains nested <div>. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#cap26",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Users\\user\\OneDrive\\Desktop\\مكتبة التعلم من اليوتيوب\\مونتاج الفيديوهات\\rich-dad-02\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"cap26\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"cap27\"> is a timeline element that contains nested <div>. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#cap27",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Users\\user\\OneDrive\\Desktop\\مكتبة التعلم من اليوتيوب\\مونتاج الفيديوهات\\rich-dad-02\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"cap27\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"cap28\"> is a timeline element that contains nested <div>. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#cap28",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Users\\user\\OneDrive\\Desktop\\مكتبة التعلم من اليوتيوب\\مونتاج الفيديوهات\\rich-dad-02\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"cap28\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"cap29\"> is a timeline element that contains nested <div>. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#cap29",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Users\\user\\OneDrive\\Desktop\\مكتبة التعلم من اليوتيوب\\مونتاج الفيديوهات\\rich-dad-02\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"cap29\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "duplicate_audio_track",
+        "severity": "warning",
+        "message": "Audible clips overlap on Studio track 6: assets/sfx/pop2.wav at 29.85-30.45s and assets/sfx/pop2.wav at 30.25-30.85s. Both play at once whatever their track (the render mixes every audible clip; data-track-index only picks the Studio lane), and Studio draws them over each other in that lane.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "If both should sound (a whoosh into a hit), give one its own data-track-index; the mix does not change. If one is a leftover duplicate, remove it or move it so the windows do not overlap."
+      },
+      {
+        "code": "duplicate_audio_track",
+        "severity": "warning",
+        "message": "Audible clips overlap on Studio track 6: assets/sfx/pop2.wav at 62.9-63.5s and assets/sfx/pop2.wav at 63.35-63.95s. Both play at once whatever their track (the render mixes every audible clip; data-track-index only picks the Studio lane), and Studio draws them over each other in that lane.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "If both should sound (a whoosh into a hit), give one its own data-track-index; the mix does not change. If one is a leftover duplicate, remove it or move it so the windows do not overlap."
+      }
+    ],
+    "filesScanned": 1
+  },
+  "runtime": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 12,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "clip_media_fit",
+        "severity": "warning",
+        "message": "Audio \"voice\" is 71.52s but its slot (data-duration) is 72.10s — the slot is shortened to the media length when rendered. Set data-duration to ~71.52s if that isn't intended.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-start": "0",
+          "data-duration": "72.1",
+          "data-width": "1080",
+          "data-height": "1920"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 0
+      },
+      {
+        "code": "clip_media_fit",
+        "severity": "warning",
+        "message": "Audio \"pp0\" is 0.26s but its slot (data-duration) is 0.60s — the slot is shortened to the media length when rendered. Set data-duration to ~0.26s if that isn't intended.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-start": "0",
+          "data-duration": "72.1",
+          "data-width": "1080",
+          "data-height": "1920"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 0
+      },
+      {
+        "code": "clip_media_fit",
+        "severity": "warning",
+        "message": "Audio \"pp2\" is 0.26s but its slot (data-duration) is 0.60s — the slot is shortened to the media length when rendered. Set data-duration to ~0.26s if that isn't intended.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-start": "0",
+          "data-duration": "72.1",
+          "data-width": "1080",
+          "data-height": "1920"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 0
+      },
+      {
+        "code": "clip_media_fit",
+        "severity": "warning",
+        "message": "Audio \"pp4\" is 0.26s but its slot (data-duration) is 0.60s — the slot is shortened to the media length when rendered. Set data-duration to ~0.26s if that isn't intended.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-start": "0",
+          "data-duration": "72.1",
+          "data-width": "1080",
+          "data-height": "1920"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 0
+      },
+      {
+        "code": "clip_media_fit",
+        "severity": "warning",
+        "message": "Audio \"pp10\" is 0.26s but its slot (data-duration) is 0.60s — the slot is shortened to the media length when rendered. Set data-duration to ~0.26s if that isn't intended.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-start": "0",
+          "data-duration": "72.1",
+          "data-width": "1080",
+          "data-height": "1920"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 0
+      },
+      {
+        "code": "clip_media_fit",
+        "severity": "warning",
+        "message": "Audio \"pp12\" is 0.26s but its slot (data-duration) is 0.60s — the slot is shortened to the media length when rendered. Set data-duration to ~0.26s if that isn't intended.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-start": "0",
+          "data-duration": "72.1",
+          "data-width": "1080",
+          "data-height": "1920"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 0
+      },
+      {
+        "code": "clip_media_fit",
+        "severity": "warning",
+        "message": "Audio \"pp16\" is 0.26s but its slot (data-duration) is 0.60s — the slot is shortened to the media length when rendered. Set data-duration to ~0.26s if that isn't intended.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-start": "0",
+          "data-duration": "72.1",
+          "data-width": "1080",
+          "data-height": "1920"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 0
+      },
+      {
+        "code": "clip_media_fit",
+        "severity": "warning",
+        "message": "Audio \"pp18\" is 0.26s but its slot (data-duration) is 0.60s — the slot is shortened to the media length when rendered. Set data-duration to ~0.26s if that isn't intended.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-start": "0",
+          "data-duration": "72.1",
+          "data-width": "1080",
+          "data-height": "1920"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 0
+      },
+      {
+        "code": "clip_media_fit",
+        "severity": "warning",
+        "message": "Audio \"pp20\" is 0.26s but its slot (data-duration) is 0.60s — the slot is shortened to the media length when rendered. Set data-duration to ~0.26s if that isn't intended.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-start": "0",
+          "data-duration": "72.1",
+          "data-width": "1080",
+          "data-height": "1920"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 0
+      },
+      {
+        "code": "clip_media_fit",
+        "severity": "warning",
+        "message": "Audio \"pp26\" is 0.26s but its slot (data-duration) is 0.60s — the slot is shortened to the media length when rendered. Set data-duration to ~0.26s if that isn't intended.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-start": "0",
+          "data-duration": "72.1",
+          "data-width": "1080",
+          "data-height": "1920"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 0
+      },
+      {
+        "code": "clip_media_fit",
+        "severity": "warning",
+        "message": "Audio \"pp28\" is 0.26s but its slot (data-duration) is 0.60s — the slot is shortened to the media length when rendered. Set data-duration to ~0.26s if that isn't intended.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-start": "0",
+          "data-duration": "72.1",
+          "data-width": "1080",
+          "data-height": "1920"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 0
+      },
+      {
+        "code": "gsap_tween_tail",
+        "severity": "warning",
+        "message": "In timeline \"main\", a tween on color of #w112 ends at 71.264 s, 0.000 s after a later tween on color ends at 71.264 s. For that tail the earlier tween takes color back and leaves its own end value on screen, so the later tween's end never shows. End the earlier tween by 71.164 s, or add overwrite: \"auto\" to the later tween.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-start": "0",
+          "data-duration": "72.1",
+          "data-width": "1080",
+          "data-height": "1920"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 71.264
+      }
+    ]
+  },
+  "layout": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 10,
+    "infoCount": 19,
+    "findings": [
+      {
+        "selector": "#s5r0_0 > svg:nth-of-type(1) > text:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 172.09,
+          "y": -184.86,
+          "width": 33.5,
+          "height": 33.51
+        },
+        "time": 28.039,
+        "rect": {
+          "left": 172.09,
+          "top": -184.86,
+          "right": 205.59,
+          "bottom": -151.35,
+          "width": 33.5,
+          "height": 33.51
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "$",
+        "message": "<text> \"$\" is outside the safe area: TikTok (top edge), Instagram Reels (top edge), YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 28.039,
+        "lastSeen": 28.039,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          28.039
+        ]
+      },
+      {
+        "selector": "#s5r0_1 > svg:nth-of-type(1) > text:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 329.69,
+          "y": -177.12,
+          "width": 22.45,
+          "height": 46.86
+        },
+        "time": 28.039,
+        "rect": {
+          "left": 329.69,
+          "top": -177.12,
+          "right": 352.14,
+          "bottom": -130.26,
+          "width": 22.45,
+          "height": 46.86
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "$",
+        "message": "<text> \"$\" is outside the safe area: TikTok (top edge), Instagram Reels (top edge), YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 28.039,
+        "lastSeen": 28.039,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          28.039
+        ]
+      },
+      {
+        "selector": "#s5r0_2 > svg:nth-of-type(1) > text:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 449.51,
+          "y": -183.24,
+          "width": 36.26,
+          "height": 38.23
+        },
+        "time": 28.039,
+        "rect": {
+          "left": 449.51,
+          "top": -183.24,
+          "right": 485.77,
+          "bottom": -145.01,
+          "width": 36.26,
+          "height": 38.23
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "$",
+        "message": "<text> \"$\" is outside the safe area: TikTok (top edge), Instagram Reels (top edge), YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 28.039,
+        "lastSeen": 28.039,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          28.039
+        ]
+      },
+      {
+        "selector": "#s5r0_3 > svg:nth-of-type(1) > text:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 605.92,
+          "y": -175.69,
+          "width": 27.63,
+          "height": 51.98
+        },
+        "time": 28.039,
+        "rect": {
+          "left": 605.92,
+          "top": -175.69,
+          "right": 633.55,
+          "bottom": -123.71,
+          "width": 27.63,
+          "height": 51.98
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "$",
+        "message": "<text> \"$\" is outside the safe area: TikTok (top edge), Instagram Reels (top edge), YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 28.039,
+        "lastSeen": 28.039,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          28.039
+        ]
+      },
+      {
+        "selector": "#s5r0_4 > svg:nth-of-type(1) > text:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 727.15,
+          "y": -181.6,
+          "width": 38.6,
+          "height": 42.93
+        },
+        "time": 28.039,
+        "rect": {
+          "left": 727.15,
+          "top": -181.6,
+          "right": 765.75,
+          "bottom": -138.67,
+          "width": 38.6,
+          "height": 42.93
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "$",
+        "message": "<text> \"$\" is outside the safe area: TikTok (top edge), Instagram Reels (top edge), YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 28.039,
+        "lastSeen": 28.039,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          28.039
+        ]
+      },
+      {
+        "selector": "#s5r0_5 > svg:nth-of-type(1) > text:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 881.98,
+          "y": -174.21,
+          "width": 33.17,
+          "height": 57.02
+        },
+        "time": 28.039,
+        "rect": {
+          "left": 881.98,
+          "top": -174.21,
+          "right": 915.15,
+          "bottom": -117.19,
+          "width": 33.17,
+          "height": 57.02
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "$",
+        "message": "<text> \"$\" is outside the safe area: TikTok (top edge), Instagram Reels (top edge), YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 28.039,
+        "lastSeen": 28.039,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          28.039
+        ]
+      },
+      {
+        "selector": "#s5r0_6 > svg:nth-of-type(1) > text:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 242.81,
+          "y": -179.92,
+          "width": 40.48,
+          "height": 47.55
+        },
+        "time": 28.039,
+        "rect": {
+          "left": 242.81,
+          "top": -179.92,
+          "right": 283.29,
+          "bottom": -132.37,
+          "width": 40.48,
+          "height": 47.55
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "$",
+        "message": "<text> \"$\" is outside the safe area: TikTok (top edge), Instagram Reels (top edge), YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 28.039,
+        "lastSeen": 28.039,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          28.039
+        ]
+      },
+      {
+        "selector": "#s5r0_7 > svg:nth-of-type(1) > text:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 378.51,
+          "y": -185.03,
+          "width": 23.16,
+          "height": 36.75
+        },
+        "time": 28.039,
+        "rect": {
+          "left": 378.51,
+          "top": -185.03,
+          "right": 401.67,
+          "bottom": -148.28,
+          "width": 23.16,
+          "height": 36.75
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "$",
+        "message": "<text> \"$\" is outside the safe area: TikTok (top edge), Instagram Reels (top edge), YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 28.039,
+        "lastSeen": 28.039,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          28.039
+        ]
+      },
+      {
+        "selector": "#s9t0",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 365.35,
+          "y": 281.58,
+          "width": 275.45,
+          "height": 74.92
+        },
+        "time": 52.072,
+        "rect": {
+          "left": 365.35,
+          "top": 281.58,
+          "right": 640.8,
+          "bottom": 356.5,
+          "width": 275.45,
+          "height": 74.92
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "نفس الفخ…",
+        "message": "<div> \"نفس الفخ…\" is outside the safe area: YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 52.072,
+        "lastSeen": 52.072,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          52.072
+        ]
+      },
+      {
+        "selector": "#s10i4 > div:nth-of-type(1) > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 713.71,
+          "y": 972.89,
+          "width": 117.73,
+          "height": 48.63
+        },
+        "time": 60.083,
+        "rect": {
+          "left": 713.71,
+          "top": 972.89,
+          "right": 831.44,
+          "bottom": 1021.52,
+          "width": 117.73,
+          "height": 48.63
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "أبو مايك",
+        "message": "<div> \"أبو مايك\" is outside the safe area: TikTok (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 60.083,
+        "lastSeen": 60.083,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          60.083
+        ]
+      },
+      {
+        "code": "escaped_container",
+        "severity": "info",
+        "time": 20.028,
+        "selector": "#s3i1 > div:nth-of-type(1) > div:nth-of-type(1)",
+        "message": "Positioned element renders far outside its offset parent — its coordinates were likely computed in a different frame (canvas/viewport pixels).",
+        "rect": {
+          "left": 531.04,
+          "top": 844.06,
+          "right": 840.89,
+          "bottom": 895.31,
+          "width": 309.85,
+          "height": 51.25
+        },
+        "containerSelector": "#s3i1 > div:nth-of-type(1)",
+        "text": "25¢",
+        "fixHint": "Compute left/top in the offset parent's frame (subtract its rect), or mark intentional placement with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 593.8,
+          "top": 669.78,
+          "right": 770.82,
+          "bottom": 846.79,
+          "width": 177.01,
+          "height": 177.01
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 531.04,
+          "y": 844.06,
+          "width": 309.85,
+          "height": 51.25
+        },
+        "firstSeen": 20.028,
+        "lastSeen": 20.028,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          20.028
+        ]
+      },
+      {
+        "code": "canvas_overflow",
+        "severity": "info",
+        "time": 28.039,
+        "selector": "#s5r0_0 > svg:nth-of-type(1) > text:nth-of-type(1)",
+        "message": "Text extends outside the composition canvas.",
+        "rect": {
+          "left": 172.09,
+          "top": -184.86,
+          "right": 205.59,
+          "bottom": -151.35,
+          "width": 33.5,
+          "height": 33.51
+        },
+        "containerSelector": "#root",
+        "text": "$",
+        "fixHint": "Move the text inward, reduce its size, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "top": 184.86
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 172.09,
+          "y": -184.86,
+          "width": 33.5,
+          "height": 33.51
+        },
+        "firstSeen": 28.039,
+        "lastSeen": 28.039,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          28.039
+        ]
+      },
+      {
+        "code": "canvas_overflow",
+        "severity": "info",
+        "time": 28.039,
+        "selector": "#s5r0_1 > svg:nth-of-type(1) > text:nth-of-type(1)",
+        "message": "Text extends outside the composition canvas.",
+        "rect": {
+          "left": 329.69,
+          "top": -177.12,
+          "right": 352.14,
+          "bottom": -130.26,
+          "width": 22.45,
+          "height": 46.86
+        },
+        "containerSelector": "#root",
+        "text": "$",
+        "fixHint": "Move the text inward, reduce its size, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "top": 177.12
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 329.69,
+          "y": -177.12,
+          "width": 22.45,
+          "height": 46.86
+        },
+        "firstSeen": 28.039,
+        "lastSeen": 28.039,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          28.039
+        ]
+      },
+      {
+        "code": "canvas_overflow",
+        "severity": "info",
+        "time": 28.039,
+        "selector": "#s5r0_2 > svg:nth-of-type(1) > text:nth-of-type(1)",
+        "message": "Text extends outside the composition canvas.",
+        "rect": {
+          "left": 449.51,
+          "top": -183.24,
+          "right": 485.77,
+          "bottom": -145.01,
+          "width": 36.26,
+          "height": 38.23
+        },
+        "containerSelector": "#root",
+        "text": "$",
+        "fixHint": "Move the text inward, reduce its size, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "top": 183.24
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 449.51,
+          "y": -183.24,
+          "width": 36.26,
+          "height": 38.23
+        },
+        "firstSeen": 28.039,
+        "lastSeen": 28.039,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          28.039
+        ]
+      },
+      {
+        "code": "canvas_overflow",
+        "severity": "info",
+        "time": 28.039,
+        "selector": "#s5r0_3 > svg:nth-of-type(1) > text:nth-of-type(1)",
+        "message": "Text extends outside the composition canvas.",
+        "rect": {
+          "left": 605.92,
+          "top": -175.69,
+          "right": 633.55,
+          "bottom": -123.71,
+          "width": 27.63,
+          "height": 51.98
+        },
+        "containerSelector": "#root",
+        "text": "$",
+        "fixHint": "Move the text inward, reduce its size, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "top": 175.69
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 605.92,
+          "y": -175.69,
+          "width": 27.63,
+          "height": 51.98
+        },
+        "firstSeen": 28.039,
+        "lastSeen": 28.039,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          28.039
+        ]
+      },
+      {
+        "code": "canvas_overflow",
+        "severity": "info",
+        "time": 28.039,
+        "selector": "#s5r0_4 > svg:nth-of-type(1) > text:nth-of-type(1)",
+        "message": "Text extends outside the composition canvas.",
+        "rect": {
+          "left": 727.15,
+          "top": -181.6,
+          "right": 765.75,
+          "bottom": -138.67,
+          "width": 38.6,
+          "height": 42.93
+        },
+        "containerSelector": "#root",
+        "text": "$",
+        "fixHint": "Move the text inward, reduce its size, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "top": 181.6
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 727.15,
+          "y": -181.6,
+          "width": 38.6,
+          "height": 42.93
+        },
+        "firstSeen": 28.039,
+        "lastSeen": 28.039,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          28.039
+        ]
+      },
+      {
+        "code": "canvas_overflow",
+        "severity": "info",
+        "time": 28.039,
+        "selector": "#s5r0_5 > svg:nth-of-type(1) > text:nth-of-type(1)",
+        "message": "Text extends outside the composition canvas.",
+        "rect": {
+          "left": 881.98,
+          "top": -174.21,
+          "right": 915.15,
+          "bottom": -117.19,
+          "width": 33.17,
+          "height": 57.02
+        },
+        "containerSelector": "#root",
+        "text": "$",
+        "fixHint": "Move the text inward, reduce its size, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "top": 174.21
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 881.98,
+          "y": -174.21,
+          "width": 33.17,
+          "height": 57.02
+        },
+        "firstSeen": 28.039,
+        "lastSeen": 28.039,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          28.039
+        ]
+      },
+      {
+        "code": "canvas_overflow",
+        "severity": "info",
+        "time": 28.039,
+        "selector": "#s5r0_6 > svg:nth-of-type(1) > text:nth-of-type(1)",
+        "message": "Text extends outside the composition canvas.",
+        "rect": {
+          "left": 242.81,
+          "top": -179.92,
+          "right": 283.29,
+          "bottom": -132.37,
+          "width": 40.48,
+          "height": 47.55
+        },
+        "containerSelector": "#root",
+        "text": "$",
+        "fixHint": "Move the text inward, reduce its size, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "top": 179.92
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 242.81,
+          "y": -179.92,
+          "width": 40.48,
+          "height": 47.55
+        },
+        "firstSeen": 28.039,
+        "lastSeen": 28.039,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          28.039
+        ]
+      },
+      {
+        "code": "canvas_overflow",
+        "severity": "info",
+        "time": 28.039,
+        "selector": "#s5r0_7 > svg:nth-of-type(1) > text:nth-of-type(1)",
+        "message": "Text extends outside the composition canvas.",
+        "rect": {
+          "left": 378.51,
+          "top": -185.03,
+          "right": 401.67,
+          "bottom": -148.28,
+          "width": 23.16,
+          "height": 36.75
+        },
+        "containerSelector": "#root",
+        "text": "$",
+        "fixHint": "Move the text inward, reduce its size, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "top": 185.03
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 378.51,
+          "y": -185.03,
+          "width": 23.16,
+          "height": 36.75
+        },
+        "firstSeen": 28.039,
+        "lastSeen": 28.039,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          28.039
+        ]
+      },
+      {
+        "code": "escaped_container",
+        "severity": "info",
+        "time": 28.039,
+        "selector": "#s5r0_0",
+        "message": "Positioned element renders far outside its offset parent — its coordinates were likely computed in a different frame (canvas/viewport pixels).",
+        "rect": {
+          "left": 139.32,
+          "top": -217.63,
+          "right": 238.61,
+          "bottom": -118.34,
+          "width": 99.28,
+          "height": 99.28
+        },
+        "containerSelector": "#s5cam",
+        "text": "$",
+        "fixHint": "Compute left/top in the offset parent's frame (subtract its rect), or mark intentional placement with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": -6.6,
+          "top": -2.51,
+          "right": 1076.53,
+          "bottom": 1923.06,
+          "width": 1083.13,
+          "height": 1925.57
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 139.32,
+          "y": -217.63,
+          "width": 99.28,
+          "height": 99.28
+        },
+        "firstSeen": 28.039,
+        "lastSeen": 28.039,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          28.039
+        ]
+      },
+      {
+        "code": "escaped_container",
+        "severity": "info",
+        "time": 28.039,
+        "selector": "#s5r0_1",
+        "message": "Positioned element renders far outside its offset parent — its coordinates were likely computed in a different frame (canvas/viewport pixels).",
+        "rect": {
+          "left": 289.56,
+          "top": -204.79,
+          "right": 392.25,
+          "bottom": -102.1,
+          "width": 102.69,
+          "height": 102.69
+        },
+        "containerSelector": "#s5cam",
+        "text": "$",
+        "fixHint": "Compute left/top in the offset parent's frame (subtract its rect), or mark intentional placement with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": -6.6,
+          "top": -2.51,
+          "right": 1076.53,
+          "bottom": 1923.06,
+          "width": 1083.13,
+          "height": 1925.57
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 289.56,
+          "y": -204.79,
+          "width": 102.69,
+          "height": 102.69
+        },
+        "firstSeen": 28.039,
+        "lastSeen": 28.039,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          28.039
+        ]
+      },
+      {
+        "code": "escaped_container",
+        "severity": "info",
+        "time": 28.039,
+        "selector": "#s5r0_2",
+        "message": "Positioned element renders far outside its offset parent — its coordinates were likely computed in a different frame (canvas/viewport pixels).",
+        "rect": {
+          "left": 412.59,
+          "top": -219.15,
+          "right": 522.95,
+          "bottom": -108.79,
+          "width": 110.36,
+          "height": 110.36
+        },
+        "containerSelector": "#s5cam",
+        "text": "$",
+        "fixHint": "Compute left/top in the offset parent's frame (subtract its rect), or mark intentional placement with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": -6.6,
+          "top": -2.51,
+          "right": 1076.53,
+          "bottom": 1923.06,
+          "width": 1083.13,
+          "height": 1925.57
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 412.59,
+          "y": -219.15,
+          "width": 110.36,
+          "height": 110.36
+        },
+        "firstSeen": 28.039,
+        "lastSeen": 28.039,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          28.039
+        ]
+      },
+      {
+        "code": "escaped_container",
+        "severity": "info",
+        "time": 28.039,
+        "selector": "#s5r0_3",
+        "message": "Positioned element renders far outside its offset parent — its coordinates were likely computed in a different frame (canvas/viewport pixels).",
+        "rect": {
+          "left": 560.74,
+          "top": -208.4,
+          "right": 678.68,
+          "bottom": -90.46,
+          "width": 117.94,
+          "height": 117.94
+        },
+        "containerSelector": "#s5cam",
+        "text": "$",
+        "fixHint": "Compute left/top in the offset parent's frame (subtract its rect), or mark intentional placement with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": -6.6,
+          "top": -2.51,
+          "right": 1076.53,
+          "bottom": 1923.06,
+          "width": 1083.13,
+          "height": 1925.57
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 560.74,
+          "y": -208.4,
+          "width": 117.94,
+          "height": 117.94
+        },
+        "firstSeen": 28.039,
+        "lastSeen": 28.039,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          28.039
+        ]
+      },
+      {
+        "code": "escaped_container",
+        "severity": "info",
+        "time": 28.039,
+        "selector": "#s5r0_4",
+        "message": "Positioned element renders far outside its offset parent — its coordinates were likely computed in a different frame (canvas/viewport pixels).",
+        "rect": {
+          "left": 686.18,
+          "top": -220.35,
+          "right": 806.97,
+          "bottom": -99.57,
+          "width": 120.79,
+          "height": 120.79
+        },
+        "containerSelector": "#s5cam",
+        "text": "$",
+        "fixHint": "Compute left/top in the offset parent's frame (subtract its rect), or mark intentional placement with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": -6.6,
+          "top": -2.51,
+          "right": 1076.53,
+          "bottom": 1923.06,
+          "width": 1083.13,
+          "height": 1925.57
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 686.18,
+          "y": -220.35,
+          "width": 120.79,
+          "height": 120.79
+        },
+        "firstSeen": 28.039,
+        "lastSeen": 28.039,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          28.039
+        ]
+      },
+      {
+        "code": "escaped_container",
+        "severity": "info",
+        "time": 28.039,
+        "selector": "#s5r0_5",
+        "message": "Positioned element renders far outside its offset parent — its coordinates were likely computed in a different frame (canvas/viewport pixels).",
+        "rect": {
+          "left": 831.71,
+          "top": -212.22,
+          "right": 965.32,
+          "bottom": -78.61,
+          "width": 133.61,
+          "height": 133.61
+        },
+        "containerSelector": "#s5cam",
+        "text": "$",
+        "fixHint": "Compute left/top in the offset parent's frame (subtract its rect), or mark intentional placement with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": -6.6,
+          "top": -2.51,
+          "right": 1076.53,
+          "bottom": 1923.06,
+          "width": 1083.13,
+          "height": 1925.57
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 831.71,
+          "y": -212.22,
+          "width": 133.61,
+          "height": 133.61
+        },
+        "firstSeen": 28.039,
+        "lastSeen": 28.039,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          28.039
+        ]
+      },
+      {
+        "code": "escaped_container",
+        "severity": "info",
+        "time": 28.039,
+        "selector": "#s5r0_6",
+        "message": "Positioned element renders far outside its offset parent — its coordinates were likely computed in a different frame (canvas/viewport pixels).",
+        "rect": {
+          "left": 197.97,
+          "top": -221.15,
+          "right": 328.38,
+          "bottom": -90.75,
+          "width": 130.41,
+          "height": 130.41
+        },
+        "containerSelector": "#s5cam",
+        "text": "$",
+        "fixHint": "Compute left/top in the offset parent's frame (subtract its rect), or mark intentional placement with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": -6.6,
+          "top": -2.51,
+          "right": 1076.53,
+          "bottom": 1923.06,
+          "width": 1083.13,
+          "height": 1925.57
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 197.97,
+          "y": -221.15,
+          "width": 130.41,
+          "height": 130.41
+        },
+        "firstSeen": 28.039,
+        "lastSeen": 28.039,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          28.039
+        ]
+      },
+      {
+        "code": "escaped_container",
+        "severity": "info",
+        "time": 28.039,
+        "selector": "#s5r0_7",
+        "message": "Positioned element renders far outside its offset parent — its coordinates were likely computed in a different frame (canvas/viewport pixels).",
+        "rect": {
+          "left": 345.67,
+          "top": -210.85,
+          "right": 434.42,
+          "bottom": -122.11,
+          "width": 88.75,
+          "height": 88.75
+        },
+        "containerSelector": "#s5cam",
+        "text": "$",
+        "fixHint": "Compute left/top in the offset parent's frame (subtract its rect), or mark intentional placement with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": -6.6,
+          "top": -2.51,
+          "right": 1076.53,
+          "bottom": 1923.06,
+          "width": 1083.13,
+          "height": 1925.57
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 345.67,
+          "y": -210.85,
+          "width": 88.75,
+          "height": 88.75
+        },
+        "firstSeen": 28.039,
+        "lastSeen": 28.039,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          28.039
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 32.588,
+        "selector": "#s5t1 > span:nth-of-type(2)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 276.7,
+          "top": 367.73,
+          "right": 592.1,
+          "bottom": 489.16,
+          "width": 315.4,
+          "height": 121.43
+        },
+        "containerSelector": "#s5r0_2 > svg:nth-of-type(1) > text:nth-of-type(1)",
+        "text": "بالساعة!",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 276.7,
+          "y": 367.73,
+          "width": 315.4,
+          "height": 121.43
+        },
+        "firstSeen": 32.588,
+        "lastSeen": 32.588,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          32.588
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 32.588,
+        "selector": "#s5i3 > div:nth-of-type(1) > svg:nth-of-type(1) > g:nth-of-type(1) > g:nth-of-type(1) > text:nth-of-type(1)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 610.99,
+          "top": 774.85,
+          "right": 638.84,
+          "bottom": 824.27,
+          "width": 27.85,
+          "height": 49.42
+        },
+        "containerSelector": "#s5r0_3 > svg:nth-of-type(1) > text:nth-of-type(1)",
+        "text": "$",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 610.99,
+          "y": 774.85,
+          "width": 27.85,
+          "height": 49.42
+        },
+        "firstSeen": 32.588,
+        "lastSeen": 32.588,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          32.588
+        ]
+      }
+    ],
+    "duration": 72.1,
+    "samples": [
+      4.006,
+      12.017,
+      20.028,
+      28.039,
+      36.05,
+      44.061,
+      52.072,
+      60.083,
+      68.094
+    ],
+    "transitionSamples": [],
+    "transitionSamplesDropped": 0,
+    "tolerance": 2,
+    "totalIssueCount": 29,
+    "truncated": false,
+    "faceCheck": {
+      "ran": true,
+      "candidates": 0,
+      "faces": 0
+    }
+  },
+  "motion": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": false,
+    "samples": 0
+  },
+  "contrast": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 2,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 2.59:1; WCAG AA requires 3:1.",
+        "text": "$",
+        "fg": "rgb(125,93,33)",
+        "bg": "rgb(201,164,92)",
+        "ratio": 2.59,
+        "requiredRatio": 3,
+        "suggestedColor": "rgb(112,84,30)",
+        "large": true,
+        "selector": "div > div:nth-of-type(5) > div > div:nth-of-type(4) > div > svg > g > text",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 662.9930419921875,
+          "y": 717.4168701171875,
+          "width": 38.6058349609375,
+          "height": 80.8773193359375
+        },
+        "time": 20.028,
+        "times": [
+          20.028
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 2.59:1; WCAG AA requires 3:1.",
+        "text": "$",
+        "fg": "rgb(125,93,33)",
+        "bg": "rgb(201,164,92)",
+        "ratio": 2.59,
+        "requiredRatio": 3,
+        "suggestedColor": "rgb(112,84,30)",
+        "large": true,
+        "selector": "div > div:nth-of-type(11) > div > div:nth-of-type(4) > div > svg > g > text",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 723.2445068359375,
+          "y": 885.7350463867188,
+          "width": 13.3470458984375,
+          "height": 30.3341064453125
+        },
+        "time": 52.072,
+        "times": [
+          52.072
+        ]
+      }
+    ],
+    "enabled": true,
+    "samples": [
+      4.006,
+      20.028,
+      36.05,
+      52.072,
+      68.094
+    ],
+    "checked": 53,
+    "passed": 51
+  },
+  "craft": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 5,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"$\" (1 word) is on screen 0.23 s (±0.01 s), under its 0.40 s floor: hold it about 0.5 s + 0.3 s a word (0.80 s here) before it leaves or changes; see references/motion.md.",
+        "text": "$",
+        "selector": "#s5r0_7 > svg:nth-of-type(1) > text:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 368.56,
+          "y": 50.62,
+          "width": 37.89999999999998,
+          "height": 35.410000000000004
+        },
+        "time": 32.536,
+        "words": 1,
+        "seconds": 0.234,
+        "floorSeconds": 0.4,
+        "measured": [
+          {
+            "time": 32.239,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 32.364,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 32.489,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 32.614,
+            "opacity": 1,
+            "heightPx": 35
+          },
+          {
+            "time": 32.739,
+            "opacity": 0.94,
+            "heightPx": 31
+          },
+          {
+            "time": 32.864,
+            "opacity": 0.62,
+            "heightPx": 25
+          },
+          {
+            "time": 32.989,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 33.114,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"$\" (1 word) is on screen 0.16 s (±0.01 s), under its 0.40 s floor: hold it about 0.5 s + 0.3 s a word (0.80 s here) before it leaves or changes; see references/motion.md.",
+        "text": "$",
+        "selector": "#s6i3 > div:nth-of-type(1) > svg:nth-of-type(1) > g:nth-of-type(1) > g:nth-of-type(1) > text:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 491.13,
+          "y": 550.02,
+          "width": 17.670000000000016,
+          "height": 31.539999999999964
+        },
+        "time": 37.339,
+        "words": 1,
+        "seconds": 0.164,
+        "floorSeconds": 0.4,
+        "measured": [
+          {
+            "time": 36.987,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 37.112,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 37.237,
+            "opacity": 1,
+            "heightPx": 21
+          },
+          {
+            "time": 37.362,
+            "opacity": 0.98,
+            "heightPx": 32
+          },
+          {
+            "time": 37.487,
+            "opacity": 0.66,
+            "heightPx": 35
+          },
+          {
+            "time": 37.612,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 37.737,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 37.862,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"لأنه فخ!\" (2 words) is on screen 0.27 s (±0.01 s), under its 0.40 s floor: hold it about 0.5 s + 0.3 s a word (1.10 s here) before it leaves or changes; see references/motion.md.",
+        "text": "لأنه فخ!",
+        "selector": "#s8t1",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 527.11,
+          "y": 453.99,
+          "width": 110.67999999999995,
+          "height": 104.35000000000002
+        },
+        "time": 45.601,
+        "words": 2,
+        "seconds": 0.266,
+        "floorSeconds": 0.4,
+        "measured": [
+          {
+            "time": 45.234,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 45.359,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 45.484,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 45.609,
+            "opacity": 0.53,
+            "heightPx": 104
+          },
+          {
+            "time": 45.734,
+            "opacity": 0.9,
+            "heightPx": 131
+          },
+          {
+            "time": 45.859,
+            "opacity": 0.5,
+            "heightPx": 127
+          },
+          {
+            "time": 45.984,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 46.109,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 46.234,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and 3 text elements stay under it for 0.5 s or more, the smallest \"$\" at 3 px: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "$",
+        "selector": "#s11i5 > div:nth-of-type(1) > svg:nth-of-type(1) > g:nth-of-type(1) > g:nth-of-type(1) > text:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 777.58,
+          "y": 941.34,
+          "width": 2.41,
+          "height": 3.49
+        },
+        "time": 63.353,
+        "times": [
+          47.608,
+          63.228,
+          63.353
+        ],
+        "fontPx": 2.94,
+        "floorPx": 28,
+        "seconds": 1.749,
+        "elements": [
+          {
+            "selector": "#s11i5 > div:nth-of-type(1) > svg:nth-of-type(1) > g:nth-of-type(1) > g:nth-of-type(1) > text:nth-of-type(1)",
+            "text": "$",
+            "fontPx": 2.94,
+            "time": 63.353,
+            "seconds": 1.749
+          },
+          {
+            "selector": "#s11i4 > div:nth-of-type(1) > svg:nth-of-type(1) > g:nth-of-type(1) > g:nth-of-type(1) > text:nth-of-type(1)",
+            "text": "$",
+            "fontPx": 5.88,
+            "time": 63.228,
+            "seconds": 1.874
+          },
+          {
+            "selector": "#s9i1 > div:nth-of-type(1) > svg:nth-of-type(1) > g:nth-of-type(1) > text:nth-of-type(1)",
+            "text": "$",
+            "fontPx": 12.6,
+            "time": 47.608,
+            "seconds": 4.999
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"$\" (1 word) is on screen 0.07 s (±0.01 s), under its 0.40 s floor: hold it about 0.5 s + 0.3 s a word (0.80 s here) before it leaves or changes; see references/motion.md.",
+        "text": "$",
+        "selector": "#s11i4 > div:nth-of-type(1) > svg:nth-of-type(1) > g:nth-of-type(1) > g:nth-of-type(1) > text:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 209.82,
+          "y": 929.94,
+          "width": 16.22999999999999,
+          "height": 30
+        },
+        "time": 63.47,
+        "words": 1,
+        "seconds": 0.07,
+        "floorSeconds": 0.4,
+        "measured": [
+          {
+            "time": 63.103,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 63.228,
+            "opacity": 1,
+            "heightPx": 7
+          },
+          {
+            "time": 63.353,
+            "opacity": 1,
+            "heightPx": 25
+          },
+          {
+            "time": 63.478,
+            "opacity": 1,
+            "heightPx": 30
+          },
+          {
+            "time": 63.603,
+            "opacity": 1,
+            "heightPx": 29
+          },
+          {
+            "time": 63.728,
+            "opacity": 1,
+            "heightPx": 27
+          },
+          {
+            "time": 63.853,
+            "opacity": 1,
+            "heightPx": 26
+          }
+        ]
+      }
+    ],
+    "enabled": true,
+    "step": 0.125,
+    "samples": 577
+  },
+  "audio": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "hdr": {
+    "autoPromotion": null,
+    "inspection": "available"
+  },
+  "snapshots": {
+    "enabled": false,
+    "files": [],
+    "times": [],
+    "findingFiles": []
+  }
+}

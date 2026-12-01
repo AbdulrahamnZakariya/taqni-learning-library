@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>الأب الغني ١: عقلية الثراء</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap">
+<style>
+/* Layout: a personal balance sheet. One reading column; the two-fathers ledger is the page's one wide, two-sided moment. */
+:root{
+  --bg:#f3ede1; --surface:#fbf8f2; --fg:#1c2a23; --muted:#6e6656; --line:#e1d6c1;
+  --rich:#047857; --rich-soft:#d8eee2;      /* emerald: the asset side */
+  --poor:#7a6747; --poor-soft:#ebe1cc;      /* beige-brown: the liability side */
+  --accent:#065f46; --accent-soft:#d8ece1;
+  --display:"Times New Roman",Amiri,Times,serif;
+  --body:"Times New Roman",Amiri,Times,serif;
+  --mono:"Times New Roman",Amiri,Times,serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#111a16; --surface:#19241f; --fg:#efe7d6; --muted:#b3aa92; --line:#2d3a33;
+  --rich:#34d399; --rich-soft:#0f3a2b; --poor:#d8c7a1; --poor-soft:#2e2a20;
+  --accent:#6ee7b7; --accent-soft:#133a2c; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#111a16; --surface:#19241f; --fg:#efe7d6; --muted:#b3aa92; --line:#2d3a33;
+  --rich:#34d399; --rich-soft:#0f3a2b; --poor:#d8c7a1; --poor-soft:#2e2a20;
+  --accent:#6ee7b7; --accent-soft:#133a2c; color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--body);font-size:19px;line-height:1.85}
+.wrap{max-width:820px;margin:0 auto;padding-block:48px 80px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  display:flex;flex-direction:column;gap:60px}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;line-height:1.35;margin:0}
+h1{font-size:clamp(1.9rem,5vw,2.7rem)}
+h2{font-size:1.45rem}
+h3{font-size:1.06rem}
+p{margin:0}
+a{color:var(--accent)}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+strong{font-weight:600}
+.eyebrow{font-size:.82rem;color:var(--muted);letter-spacing:.02em}
+.meta{display:flex;flex-wrap:wrap;gap:8px 18px;color:var(--muted);font-size:.92rem}
+.lead{font-size:1.15rem}
+section{display:flex;flex-direction:column;gap:18px}
+.sub{color:var(--muted);font-size:.95rem}
+.ts{font-family:var(--mono);font-size:.76rem;direction:ltr;display:inline-block;padding:1px 7px;border-radius:4px;
+  background:var(--accent-soft);color:var(--accent);text-decoration:none;vertical-align:middle;white-space:nowrap}
+.ts:hover{text-decoration:underline}
+
+/* thesis */
+.thesis{display:grid;grid-template-columns:1fr auto 1fr;gap:14px;align-items:stretch}
+.thesis div{border-radius:10px;padding:16px 18px;display:flex;flex-direction:column;gap:4px;min-width:0}
+.thesis .p{background:var(--poor-soft);color:var(--poor)}
+.thesis .r{background:var(--rich-soft);color:var(--rich)}
+.thesis b{font-family:var(--display);font-size:1.25rem}
+.thesis span{font-size:.92rem;color:var(--fg)}
+.thesis .vs{display:grid;place-items:center;font-family:var(--display);color:var(--muted);font-size:.9rem;padding:0}
+
+/* concepts */
+.concepts{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.concept{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 18px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.concept h3{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.concept p{color:var(--muted);font-size:.95rem}
+
+/* ledger */
+.ledger-box{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:.95rem}
+th,td{padding:12px 14px;text-align:right;vertical-align:top;border-bottom:1px solid var(--line)}
+tr:last-child td{border-bottom:0}
+thead th{font-family:var(--display);font-weight:700;font-size:.95rem}
+th.topic{color:var(--muted);font-weight:500;width:22%}
+thead .pc{color:var(--poor);background:var(--poor-soft)}
+thead .rc{color:var(--rich);background:var(--rich-soft)}
+td.pc{color:var(--poor)}
+td.rc{color:var(--fg);font-weight:500}
+td .ts{margin-inline-start:6px}
+
+/* framework */
+.layers{display:flex;flex-direction:column;gap:10px}
+.layer{display:grid;grid-template-columns:120px 1fr;gap:16px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 18px}
+.layer .lbl{font-family:var(--display);font-weight:700;color:var(--accent);display:flex;flex-direction:column;gap:2px}
+.layer .lbl small{font-family:var(--mono);font-weight:500;color:var(--muted);font-size:.72rem;direction:ltr;text-align:right}
+.layer ul{margin:0;padding-inline-start:18px;display:flex;flex-direction:column;gap:4px}
+.layer li{font-size:.95rem}
+.layer > div{min-width:0}
+
+/* story */
+ol.story{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;counter-reset:s}
+ol.story li{counter-increment:s;display:grid;grid-template-columns:40px 1fr;gap:14px;padding:12px 0;border-bottom:1px solid var(--line)}
+ol.story li:last-child{border-bottom:0}
+ol.story li::before{content:counter(s);font-family:var(--display);font-weight:700;width:32px;height:32px;border-radius:50%;
+  display:grid;place-items:center;background:var(--rich-soft);color:var(--rich)}
+ol.story li > div{min-width:0;display:flex;flex-direction:column;gap:2px}
+ol.story p{color:var(--muted);font-size:.95rem}
+.money{font-family:var(--mono);font-variant-numeric:tabular-nums;color:var(--rich)}
+
+/* plan */
+.horizons{display:flex;flex-direction:column;gap:16px}
+.hz{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:12px}
+.hz header{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.hz .when{font-family:var(--mono);font-size:.8rem;color:var(--muted);direction:ltr}
+.goal{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:start;padding-top:12px;border-top:1px solid var(--line)}
+.goal input{width:20px;height:20px;margin-top:5px;accent-color:var(--accent)}
+.goal label{display:flex;flex-direction:column;gap:4px;min-width:0;cursor:pointer}
+.goal .g{font-weight:600}
+.goal .m{font-size:.88rem;color:var(--muted)}
+.goal .m b{color:var(--accent);font-weight:600}
+.goal input:checked + label .g{text-decoration:line-through;color:var(--muted)}
+.auto{font-size:.78rem;font-weight:600;align-self:flex-start;padding:1px 9px;border-radius:99px;background:var(--accent-soft);color:var(--accent)}
+.progress{font-size:.9rem;color:var(--muted)}
+
+blockquote{margin:0;padding:14px 18px;border-right:3px solid var(--rich);background:var(--surface);border-radius:6px}
+.disc{font-size:.85rem;color:var(--muted);background:var(--surface);border:1px dashed var(--line);border-radius:8px;padding:12px 14px}
+footer{color:var(--muted);font-size:.85rem;border-top:1px solid var(--line);padding-top:18px;display:flex;flex-direction:column;gap:6px}
+
+@media (max-width:640px){
+  .concepts{grid-template-columns:1fr}
+  .thesis{grid-template-columns:1fr}
+  .thesis .vs{padding:2px}
+  .layer{grid-template-columns:1fr;gap:8px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header style="display:flex;flex-direction:column;gap:14px">
+  <span class="eyebrow">ما تعلمته من اليوتيوب · الأب الغني والأب الفقير · الحلقة ١ من السلسلة</span>
+  <h1>كيف تبدأ طريقك نحو الثراء</h1>
+  <p class="lead">مقدمة كتاب روبرت كيوساكي في جملة واحدة: <strong>الثراء طريقة تفكير، والفقر طريقة تفكير</strong>. الفلوس اللي معك اليوم أقل أهمية من الطريقة اللي بتشوفها فيها.</p>
+  <div class="meta">
+    <span>قناة دوباميكافين (ناصر العقيل)</span><span>25:23 دقيقة</span><span>8 فبراير 2021</span>
+    <a href="https://youtu.be/aI4PkxmYtxs" target="_blank" rel="noopener">شاهد الفيديو</a>
+  </div>
+</header>
+
+<section>
+  <h2>الفكرة الأساسية <a class="ts" href="https://youtu.be/aI4PkxmYtxs?t=84" target="_blank" rel="noopener">01:24</a></h2>
+  <div class="thesis">
+    <div class="p"><b>عقل فقير + 10 ملايين</b><span>رح يخسرها، لأن طريقة تفكيره ما تغيّرت.</span></div>
+    <div class="vs">مقابل</div>
+    <div class="r"><b>عقل ثري + 1000 ريال</b><span>بكرة بيصير مليونير، لأن تفكيره هو رأس ماله.</span></div>
+  </div>
+  <p>كيوساكي تربّى بين أبين: أبوه الحقيقي (دكتوراه، دخل عالي، مات وعليه ديون) وأبو صاحبه مايك (ما كمّل الصف الثامن، صار من أغنى أغنياء هاواي). الاثنين اشتغلوا بجد ودخلهم كان عالي. الفرق الوحيد كان <strong>طريقة التفكير بالمال</strong>. <a class="ts" href="https://youtu.be/aI4PkxmYtxs?t=129" target="_blank" rel="noopener">02:09</a></p>
+</section>
+
+<section>
+  <h2>الخلاصة التحليلية: المفاهيم الجوهرية</h2>
+  <div class="concepts">
+    <div class="concept"><h3>تعليم الحياة فوق الشهادة <a class="ts" href="https://youtu.be/aI4PkxmYtxs?t=186" target="_blank" rel="noopener">03:06</a></h3><p>الأبين أكدوا على التعليم. واحد أكاديمي بس، والثاني أكاديمي ومعه تعليم مالي وعملي.</p></div>
+    <div class="concept"><h3>«كيف أقدر؟» بدل «ما أقدر» <a class="ts" href="https://youtu.be/aI4PkxmYtxs?t=247" target="_blank" rel="noopener">04:07</a></h3><p>«ما أقدر» بتسكّر باب التفكير. «كيف أقدر؟» بتشغّل العقل حتى لو ما نفّذت.</p></div>
+    <div class="concept"><h3>إدارة المخاطر مش الهروب منها <a class="ts" href="https://youtu.be/aI4PkxmYtxs?t=332" target="_blank" rel="noopener">05:32</a></h3><p>«العب على الآمن» مقابل «تعلّم كيف تدير المخاطرة». المخاطرة مهارة بتنتعلّم.</p></div>
+    <div class="concept"><h3>البيت التزام مش أصل <a class="ts" href="https://youtu.be/aI4PkxmYtxs?t=346" target="_blank" rel="noopener">05:46</a></h3><p>بيت السكن بيطلّع من جيبك فواتير وصيانة وتكاليف، فهو التزام حتى لو سمّيناه استثمار.</p></div>
+    <div class="concept"><h3>الإفلاس مؤقت والفقر دائم <a class="ts" href="https://youtu.be/aI4PkxmYtxs?t=382" target="_blank" rel="noopener">06:22</a></h3><p>الإفلاس حالة وبتعدّي. الفقر عقلية بتلازمك العمر. خاف من الثانية مش من الأولى.</p></div>
+    <div class="concept"><h3>المال مهم، وقولها بصراحة <a class="ts" href="https://youtu.be/aI4PkxmYtxs?t=419" target="_blank" rel="noopener">06:59</a></h3><p>«المال وسخ دنيا» كذبة مريحة. لو مش مهم، ليش بتشتغل 8 ساعات لحد عمر الستين؟</p></div>
+    <div class="concept"><h3>القرار السريع يصطاد الفرصة <a class="ts" href="https://youtu.be/aI4PkxmYtxs?t=886" target="_blank" rel="noopener">14:46</a></h3><p>الفرص بتيجي وبتروح بسرعة. اللي ما بيتعلّم ياخذ قراره بسرعة، بتفوته.</p></div>
+    <div class="concept"><h3>غيّر نفسك بدل ما تلوم غيرك <a class="ts" href="https://youtu.be/aI4PkxmYtxs?t=1231" target="_blank" rel="noopener">20:31</a></h3><p>أسهل إنك تغيّر حالك من إنك تغيّر شخص ثاني. اللوم بيوقف التعلّم.</p></div>
+  </div>
+  <blockquote>الدرس الأول من الأب الغني: الوظيفة والراتب ما رح يجيبولك الثراء أبداً. <strong>الأثرياء لا يعملون من أجل المال</strong>، عندهم أموال بتشتغل عنهم. <a class="ts" href="https://youtu.be/aI4PkxmYtxs?t=1346" target="_blank" rel="noopener">22:26</a></blockquote>
+</section>
+
+<section>
+  <h2>المقارنة: عقلية الموظف مقابل عقلية المستثمر</h2>
+  <p class="sub">كل سطر جملة كان يكررها واحد من الأبين، كما وردت بالفيديو.</p>
+  <div class="ledger-box">
+    <table>
+      <thead><tr><th class="topic">المحور</th><th class="pc">الأب الفقير (عقلية الموظف)</th><th class="rc">الأب الغني (عقلية المستثمر)</th></tr></thead>
+      <tbody>
+        <tr><th class="topic">مصدر الشر</th><td class="pc">حب المال أصل كل الشرور</td><td class="rc">نقص المال أصل كل الشرور <a class="ts" href="https://youtu.be/aI4PkxmYtxs?t=220" target="_blank" rel="noopener">03:40</a></td></tr>
+        <tr><th class="topic">أمام الصعب</th><td class="pc">ما بقدر أعملها</td><td class="rc">كيف بقدر أعملها؟ <a class="ts" href="https://youtu.be/aI4PkxmYtxs?t=247" target="_blank" rel="noopener">04:07</a></td></tr>
+        <tr><th class="topic">هدف الدراسة</th><td class="pc">ادرس منيح لتلاقي شركة منيحة تشتغل فيها</td><td class="rc">ادرس منيح لتلاقي شركة منيحة تشتريها <a class="ts" href="https://youtu.be/aI4PkxmYtxs?t=299" target="_blank" rel="noopener">04:59</a></td></tr>
+        <tr><th class="topic">العائلة</th><td class="pc">عيلتي هي السبب إني ما صرت غني</td><td class="rc">عيلتي هي السبب اللي لازم أصير غني عشانه <a class="ts" href="https://youtu.be/aI4PkxmYtxs?t=310" target="_blank" rel="noopener">05:10</a></td></tr>
+        <tr><th class="topic">المخاطرة</th><td class="pc">العب على الآمن، لا تخاطر</td><td class="rc">تعلّم كيف تدير المخاطر <a class="ts" href="https://youtu.be/aI4PkxmYtxs?t=332" target="_blank" rel="noopener">05:32</a></td></tr>
+        <tr><th class="topic">البيت</th><td class="pc">أكبر استثمار وأكبر أصل</td><td class="rc">التزام بيطلّع فلوس من جيبك <a class="ts" href="https://youtu.be/aI4PkxmYtxs?t=346" target="_blank" rel="noopener">05:46</a></td></tr>
+        <tr><th class="topic">الهوية</th><td class="pc">عمري ما رح أصير غني</td><td class="rc">أنا غني، والأغنياء ما بيعملوا هيك <a class="ts" href="https://youtu.be/aI4PkxmYtxs?t=362" target="_blank" rel="noopener">06:02</a></td></tr>
+        <tr><th class="topic">الأزمة</th><td class="pc">الإفلاس كارثة</td><td class="rc">الإفلاس مؤقت، الفقر هو الدائم <a class="ts" href="https://youtu.be/aI4PkxmYtxs?t=382" target="_blank" rel="noopener">06:22</a></td></tr>
+        <tr><th class="topic">التعليم</th><td class="pc">محاضرات وكلام</td><td class="rc">تعلّم بالشغل زي ما بتعلّمك الحياة <a class="ts" href="https://youtu.be/aI4PkxmYtxs?t=1186" target="_blank" rel="noopener">19:46</a></td></tr>
+        <tr><th class="topic">الراتب القليل</th><td class="pc">اطلب زيادة أو استقيل وروح دوّر وظيفة</td><td class="rc">استخدم عقلك: الحل جوا راسك <a class="ts" href="https://youtu.be/aI4PkxmYtxs?t=1338" target="_blank" rel="noopener">22:18</a></td></tr>
+        <tr><th class="topic">مصدر الدخل</th><td class="pc">يشتغل عشان المال</td><td class="rc">المال يشتغل عنه <a class="ts" href="https://youtu.be/aI4PkxmYtxs?t=1426" target="_blank" rel="noopener">23:46</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section>
+  <h2>القصة اللي بتشرح كل إشي: هاواي 1956</h2>
+  <ol class="story">
+    <li><div><h3>«بابا، علّمني كيف أصير غني» <a class="ts" href="https://youtu.be/aI4PkxmYtxs?t=501" target="_blank" rel="noopener">08:21</a></h3><p>روبرت عمره 9 سنين، صاحبه جيمي عنده بيت عالشط للويكند بس. الأب الفقير جاوب: «استخدم عقلك» وسكت.</p></div></li>
+    <li><div><h3>مصنع العملة المزورة <a class="ts" href="https://youtu.be/aI4PkxmYtxs?t=630" target="_blank" rel="noopener">10:30</a></h3><p>روبرت ومايك فهموا «make money» حرفياً: جمعوا علب ومعجون أسنان وصبّوا عملات معدنية بالكراج. «هذا تزوير يا ابني».</p></div></li>
+    <li><div><h3>«روحوا لأبو مايك» <a class="ts" href="https://youtu.be/aI4PkxmYtxs?t=751" target="_blank" rel="noopener">12:31</a></h3><p>الأب الفقير نفسه اعترف: أبو جيمي عنده راتب عالي، بس أبو مايك بيعرف كيف يحوّل المال لثروة.</p></div></li>
+    <li><div><h3>العرض: اقبل أو ارفض <a class="ts" href="https://youtu.be/aI4PkxmYtxs?t=857" target="_blank" rel="noopener">14:17</a></h3><p>بلا أسئلة: 3 ساعات كل سبت مقابل <span class="money">10 سنت/ساعة</span>. «إذا ما تعلّمت تاخذ قرارك بسرعة، عمرك ما رح تتعلّم تكسب المال».</p></div></li>
+    <li><div><h3>4 أسابيع بلا ولا كلمة <a class="ts" href="https://youtu.be/aI4PkxmYtxs?t=961" target="_blank" rel="noopener">16:01</a></h3><p>تنظيف رفوف مقابل <span class="money">30 سنت</span> بتروح على 3 مجلات. الأب الفقير: «هذا استغلال، اطلب زيادة أو اطلع».</p></div></li>
+    <li><div><h3>الطابور مرتين <a class="ts" href="https://youtu.be/aI4PkxmYtxs?t=1124" target="_blank" rel="noopener">18:44</a></h3><p>روبرت بكى: «إنت ما علّمتني إشي». الجواب: «بالعكس، صرت زي أغلب موظفيني بأقل من شهر».</p></div></li>
+    <li><div><h3>الدرس <a class="ts" href="https://youtu.be/aI4PkxmYtxs?t=1356" target="_blank" rel="noopener">22:36</a></h3><p>كيف كان شعورك وإنت واقف بالطابور تطلب شغل، وبعدها تطلب زيادة؟ هيك رح تعيش لعمر 60 إذا ضليت موظف وبس.</p></div></li>
+    <li><div><h3>ارجع اشتغل… بلا راتب <a class="ts" href="https://youtu.be/aI4PkxmYtxs?t=1457" target="_blank" rel="noopener">24:17</a></h3><p>جاء يطلب زيادة أو يستقيل، وطلع موافق يشتغل ببلاش ليتعلّم أكثر. هون بتنتهي المقدمة.</p></div></li>
+  </ol>
+</section>
+
+<section>
+  <h2>الخارطة الذهنية للعمل</h2>
+  <p class="sub">إطار عملي من ثلاث طبقات: ما بتنتقل للتنفيذ قبل ما تتغيّر الطبقة اللي فوقها.</p>
+  <div class="layers">
+    <div class="layer"><div class="lbl">العقلية<small>MINDSET</small></div><div><ul>
+      <li>استبدل «ما بقدر» بـ«كيف بقدر؟» في كل قرار مالي.</li>
+      <li>اعترف إن المال مهم، وإن من حقك تبني ثروة.</li>
+      <li>المسؤولية عليك: وقّف لوم المدير والراتب والظروف.</li>
+    </ul></div></div>
+    <div class="layer"><div class="lbl">الفهم<small>LITERACY</small></div><div><ul>
+      <li>فرّق بين الأصل (بيدخّل فلوس) والالتزام (بيطلّع فلوس).</li>
+      <li>تعلّم إدارة المخاطرة بدل ما تتجنّبها.</li>
+      <li>شوف الإفلاس كحالة مؤقتة، والفقر كعقلية لازم تتغيّر.</li>
+    </ul></div></div>
+    <div class="layer"><div class="lbl">التنفيذ<small>ACTION</small></div><div><ul>
+      <li>اتعلّم وانت شغّال: اختار شغل أو مشروع بيعلّمك، حتى لو العائد قليل.</li>
+      <li>تدرّب على القرار السريع: حدّد مهلة لكل قرار.</li>
+      <li>ابنِ مصدر دخل لا يعتمد على ساعاتك.</li>
+    </ul></div></div>
+  </div>
+</section>
+
+<section>
+  <h2>خطة التطبيق التدريجي (SMART)</h2>
+  <p class="sub">علّم على الأهداف اللي خلّصتها، وبتنحفظ على هالجهاز. <span class="progress" id="progress"></span></p>
+  <div class="horizons">
+    <div class="hz">
+      <header><h3>المدى القصير</h3><span class="when">0 – 30 days</span></header>
+      <div class="goal"><input type="checkbox" id="g1"><label for="g1"><span class="g">جرد مالي: كل أصل وكل التزام عندك بجدول واحد</span><span class="m">القياس: <b>جدول فيه دخل، مصاريف، أصول، التزامات</b> خلال 7 أيام</span></label></div>
+      <div class="goal"><input type="checkbox" id="g2"><label for="g2"><span class="g">تتبّع كل مصروف لمدة 30 يوم</span><span class="m">القياس: <b>30 يوم متواصل</b> بتطبيق ميزانية أو شيت · <span class="auto">أتمتة</span> ربط إشعارات البنك بالتطبيق</span></label></div>
+      <div class="goal"><input type="checkbox" id="g3"><label for="g3"><span class="g">تحويل تلقائي للادخار يوم نزول الراتب</span><span class="m">القياس: <b>10% من الدخل</b> بتنتقل لحساب منفصل بلا تدخّل منك · <span class="auto">أتمتة</span> أمر تحويل ثابت</span></label></div>
+      <div class="goal"><input type="checkbox" id="g4"><label for="g4"><span class="g">دفتر «كيف بقدر؟»</span><span class="m">القياس: كل ما تقول «ما بقدر»، اكتب <b>3 طرق</b> ممكنة. هدف: 20 مدخل بالشهر</span></label></div>
+    </div>
+    <div class="hz">
+      <header><h3>المدى المتوسط</h3><span class="when">1 – 6 months</span></header>
+      <div class="goal"><input type="checkbox" id="g5"><label for="g5"><span class="g">صندوق طوارئ</span><span class="m">القياس: <b>3 أشهر من المصاريف الأساسية</b> بحساب منفصل</span></label></div>
+      <div class="goal"><input type="checkbox" id="g6"><label for="g6"><span class="g">خطة لتصفير الالتزامات الاستهلاكية</span><span class="m">القياس: ترتيب الديون من الأعلى فائدة، و<b>سداد واحد منها بالكامل</b> قبل نهاية الشهر 6</span></label></div>
+      <div class="goal"><input type="checkbox" id="g7"><label for="g7"><span class="g">تعليم مالي أسبوعي</span><span class="m">القياس: <b>ساعتين بالأسبوع</b>، كتاب مالي كل شهر (ابدأ بتكملة السلسلة)</span></label></div>
+      <div class="goal"><input type="checkbox" id="g8"><label for="g8"><span class="g">تجربة دخل جانبي من مهارة تقنية</span><span class="m">القياس: <b>أول دخل حقيقي</b> من خدمة أو منتج رقمي، حتى لو صغير · <span class="auto">أتمتة</span> قالب عروض وفواتير جاهز</span></label></div>
+    </div>
+    <div class="hz">
+      <header><h3>المدى البعيد</h3><span class="when">1 – 5 years</span></header>
+      <div class="goal"><input type="checkbox" id="g9"><label for="g9"><span class="g">عمود الأصول أكبر من عمود الالتزامات</span><span class="m">القياس: <b>صافي ثروة موجب ومتصاعد</b> بمراجعة كل 3 أشهر · <span class="auto">أتمتة</span> لوحة صافي ثروة بتتحدّث شهرياً</span></label></div>
+      <div class="goal"><input type="checkbox" id="g10"><label for="g10"><span class="g">دخل من أصول بيغطّي جزء ثابت من مصاريفك</span><span class="m">القياس: <b>نسبة الدخل غير المرتبط بساعاتك</b> بتطلع كل سنة (مثلاً 10% ثم 25% ثم 50%)</span></label></div>
+      <div class="goal"><input type="checkbox" id="g11"><label for="g11"><span class="g">نظام مالي يشتغل لحاله</span><span class="m">القياس: ادخار وسداد واستثمار <b>مؤتمتة بالكامل</b>، ومراجعتك ساعة واحدة بالشهر</span></label></div>
+    </div>
+  </div>
+  <p class="disc">الخطة تطبيق تعليمي لأفكار الفيديو، مش استشارة مالية أو استثمارية شخصية. قبل أي قرار استثماري ارجع لمختص مرخّص.</p>
+</section>
+
+<footer>
+  <span>الملفات المرافقة بنفس الفولدر: الملخص، الدورة من الألف للياء، الخطة العملية، البرومبتات والقوالب، والنص الكامل للفيديو.</span>
+  <span>النص مأخوذ بتفريغ صوتي آلي لأن الفيديو بلا ترجمة، فممكن يكون فيه أخطاء بسيطة بالكلمات. الجزء الثاني: «الأثرياء لا يعملون من أجل المال».</span>
+</footer>
+</div>
+<script>
+(function(){
+  var KEY='rd1-goals', boxes=[].slice.call(document.querySelectorAll('.goal input')), out=document.getElementById('progress'), st={};
+  try{st=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+  function upd(){var n=boxes.filter(function(b){return b.checked}).length;out.textContent='('+n+' من '+boxes.length+')'}
+  boxes.forEach(function(b){b.checked=!!st[b.id];b.addEventListener('change',function(){st[b.id]=b.checked;try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}upd()})});
+  upd();
+})();
+</script>
+</body>
+</html>

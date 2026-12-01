@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>دفتر السكيلز</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Readex+Pro:wght@500;700&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+/* Layout: one reading column, like a well-kept instruction notebook; the audit numbers get the only wide moment. */
+:root{
+  --bg:#f5f7f8; --surface:#ffffff; --fg:#17242b; --muted:#5b6b73; --line:#dbe3e6;
+  --accent:#0f7a6c; --accent-soft:#dcefeb; --warn:#b4531f; --warn-soft:#f6e3d8;
+  --display:"Readex Pro","IBM Plex Sans Arabic",Tahoma,sans-serif;
+  --body:"IBM Plex Sans Arabic",Tahoma,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",Consolas,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0f1719; --surface:#162226; --fg:#e4ecee; --muted:#93a5ab; --line:#26363b;
+  --accent:#4cc3b0; --accent-soft:#173a36; --warn:#f0965f; --warn-soft:#3a2418; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f1719; --surface:#162226; --fg:#e4ecee; --muted:#93a5ab; --line:#26363b;
+  --accent:#4cc3b0; --accent-soft:#173a36; --warn:#f0965f; --warn-soft:#3a2418; color-scheme:dark}
+*{box-sizing:border-box}
+html{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--body);font-size:17px;line-height:1.8}
+.wrap{max-width:760px;margin:0 auto;padding-block:48px 80px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  display:flex;flex-direction:column;gap:56px}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;line-height:1.35;margin:0}
+h1{font-size:clamp(1.9rem,5vw,2.6rem)}
+h2{font-size:1.45rem}
+h3{font-size:1.08rem}
+p{margin:0}
+a{color:var(--accent)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.eyebrow{font-size:.82rem;color:var(--muted);letter-spacing:.02em}
+.meta{display:flex;flex-wrap:wrap;gap:8px 18px;color:var(--muted);font-size:.92rem}
+.lead{font-size:1.15rem;color:var(--fg)}
+section{display:flex;flex-direction:column;gap:18px}
+.ts{font-family:var(--mono);font-size:.78rem;direction:ltr;display:inline-block;padding:1px 7px;border-radius:4px;
+  background:var(--accent-soft);color:var(--accent);text-decoration:none;vertical-align:middle}
+.ts:hover{text-decoration:underline}
+
+/* skill anatomy */
+.anatomy{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.part{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.part.always{border-color:var(--warn)}
+.tag{font-size:.78rem;font-weight:600;align-self:flex-start;padding:2px 10px;border-radius:99px}
+.always .tag{background:var(--warn-soft);color:var(--warn)}
+.ondemand .tag{background:var(--accent-soft);color:var(--accent)}
+pre{margin:0;font-family:var(--mono);font-size:.8rem;direction:ltr;text-align:left;background:var(--bg);
+  border-radius:6px;padding:10px 12px;overflow-x:auto;color:var(--muted);line-height:1.6}
+
+/* reasons */
+.reasons{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.reason{border-top:3px solid var(--line);padding-top:12px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.reason.danger{border-top-color:var(--warn)}
+.reason p{color:var(--muted);font-size:.95rem}
+
+/* audit */
+.audit{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:22px;display:flex;flex-direction:column;gap:18px}
+.bars{display:flex;flex-direction:column;gap:12px}
+.bar{display:grid;grid-template-columns:150px 1fr 48px;align-items:center;gap:12px;font-size:.92rem}
+.track{height:14px;background:var(--bg);border-radius:7px;overflow:hidden}
+.fill{height:100%;border-radius:7px;background:var(--muted)}
+.fill.after{background:var(--accent)}
+.fill.used{background:var(--warn)}
+.num{font-family:var(--mono);font-variant-numeric:tabular-nums;text-align:left;direction:ltr}
+.note{font-size:.88rem;color:var(--muted)}
+
+/* steps */
+ol.steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:0;counter-reset:s}
+ol.steps li{counter-increment:s;display:grid;grid-template-columns:40px 1fr;gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}
+ol.steps li::before{content:counter(s);font-family:var(--display);font-weight:700;width:34px;height:34px;border-radius:50%;
+  display:grid;place-items:center;background:var(--accent-soft);color:var(--accent)}
+ol.steps li > div{min-width:0;display:flex;flex-direction:column;gap:4px}
+ol.steps p{color:var(--muted);font-size:.95rem}
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:10px;font-size:.92rem}
+.compare div{padding:8px 12px;border-radius:6px}
+.bad{background:var(--warn-soft);color:var(--warn)}
+.good{background:var(--accent-soft);color:var(--accent)}
+
+/* rules */
+.rules{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.rule{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.rule b{font-family:var(--display);font-size:1.6rem;color:var(--accent);line-height:1}
+.rule p{font-size:.95rem}
+blockquote{margin:0;padding:14px 18px;border-right:3px solid var(--accent);background:var(--surface);border-radius:6px;font-size:.98rem}
+footer{color:var(--muted);font-size:.85rem;border-top:1px solid var(--line);padding-top:18px}
+
+@media (max-width:620px){
+  .anatomy,.reasons,.rules,.compare{grid-template-columns:1fr}
+  .bar{grid-template-columns:110px 1fr 40px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header style="display:flex;flex-direction:column;gap:14px">
+  <span class="eyebrow">ما تعلمته من اليوتيوب</span>
+  <h1>وقّف تنزيل Skills لـ Claude</h1>
+  <p class="lead">كثرة السكيلز المنزّلة من الإنترنت بتخلّي Claude أبطأ وأقل دقة، وبتخلّص الليمت أسرع. الحل: عدد قليل من السكيلز، كاتبها أنت لشغلك أنت.</p>
+  <div class="meta">
+    <span>قناة Abd Althawabteh</span><span>10:58 دقيقة</span><span>16 نوفمبر 2026</span>
+    <a href="https://youtu.be/ph1OSUmNfP8" target="_blank" rel="noopener">شاهد الفيديو</a>
+  </div>
+</header>
+
+<section>
+  <h2>شو هي السكيل؟ <a class="ts" href="https://youtu.be/ph1OSUmNfP8?t=57" target="_blank" rel="noopener">00:57</a></h2>
+  <p>البرومبت طلب واحد بينكتب وبينتهي. السكيل <strong>دفتر تعليمات</strong> محفوظ، زي الدفتر اللي بتعطيه لموظف جديد: خطوات وقواعد وأمثلة. وكل سكيل إلها جزئين، وكل جزء إله كلفة مختلفة:</p>
+  <div class="anatomy">
+    <div class="part always">
+      <span class="tag">بيتحمّل مع كل رسالة</span>
+      <h3>الوصف</h3>
+      <p>سطر أو سطرين بيقولوا لـClaude <strong>متى</strong> يستخدمها. وهون المشكلة: 100 سكيل يعني 100 وصف بالسياق دايماً.</p>
+      <pre>description: استخدمه فقط عند طلب
+عرض سعر لعميل جديد</pre>
+    </div>
+    <div class="part ondemand">
+      <span class="tag">بيتحمّل وقت الحاجة بس</span>
+      <h3>التعليمات</h3>
+      <p>جسم السكيل الكامل: <strong>كيف</strong> يشتغل. ما بينقرأ إلا لما Claude يقرر يستخدمها.</p>
+      <pre>~/.claude/skills/proposal/SKILL.md</pre>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>أربع أسباب ليش الكثرة بتضر <a class="ts" href="https://youtu.be/ph1OSUmNfP8?t=118" target="_blank" rel="noopener">01:58</a></h2>
+  <div class="reasons">
+    <div class="reason"><h3>ألف جرح صغير</h3><p>كل وصف بيكلّف شوي. مع 500 سكيل بتنصرف توكنز كثيرة وما بتعرف وين راحت.</p></div>
+    <div class="reason"><h3>الأوصاف العامة</h3><p>"استخدمني لكود أحسن" بتشتغل على كل مهمة وبتتعارض مع غيرها، فبيتلخبط Claude.</p></div>
+    <div class="reason"><h3>مش شغلك</h3><p>كتبها حدا ببزنس وطريقة شغل غير. سكيل Rough Cut تبعته ما في ريبو بالعالم بيعرفها.</p></div>
+    <div class="reason danger"><h3>الأمان</h3><p>السكيل أوامر بتتنفذ حرفياً. ممكن تكون فيها تعليمات مخفية لرفع ملفاتك، وبأسماء ناس مشهورين ما إلهم علاقة.</p></div>
+  </div>
+</section>
+
+<section>
+  <h2>فحص جهازي أنا</h2>
+  <div class="audit">
+    <p>نفس الفحص اللي عمله صاحب الفيديو <a class="ts" href="https://youtu.be/ph1OSUmNfP8?t=301" target="_blank" rel="noopener">05:01</a>، انعمل على 81 جلسة محفوظة من 20 يوليو لـ30 نوفمبر 2026:</p>
+    <div class="bars">
+      <div class="bar"><span>مفعّلة قبل التنظيف</span><div class="track"><div class="fill" style="width:100%"></div></div><span class="num">111</span></div>
+      <div class="bar"><span>مفعّلة بعد التنظيف</span><div class="track"><div class="fill after" style="width:36.9%"></div></div><span class="num">41</span></div>
+      <div class="bar"><span>انستخدمت فعلاً</span><div class="track"><div class="fill used" style="width:5.4%"></div></div><span class="num">6</span></div>
+    </div>
+    <p class="note">تعطّلت 6 بلقنز ما انستخدمت ولا مرة (small-business و marketing و design و productivity و pdf-viewer و cowork-plugin-management)، يعني 70 وصف ما عاد بيتحمّلوا. التفاصيل الكاملة بملف «04-جدول الفحص».</p>
+  </div>
+</section>
+
+<section>
+  <h2>ابني سكيلك بأقل من 10 دقائق <a class="ts" href="https://youtu.be/ph1OSUmNfP8?t=426" target="_blank" rel="noopener">07:06</a></h2>
+  <p>القاعدة: أي مهمة بتعملها مع AI <strong>3 مرات أو أكثر</strong> بتستاهل سكيل. مثال الفيديو: عرض سعر لعملاء الوكالة.</p>
+  <ol class="steps">
+    <li><div><h3>اعملها يدوياً مرة</h3><p>اشتغل مع Claude وعدّل لحد ما تطلع بالضبط زي ما بدك: "اختصر المقدمة"، "الأسعار بجدول".</p></div></li>
+    <li><div><h3>حوّل الجلسة لسكيل</h3><p>"حوّل كل اللي عملناه اليوم لسكيل اسمها proposal، فيها خدماتنا وأسعارنا والتصليحات."</p></div></li>
+    <li><div><h3>ضيّق الوصف</h3><p>أهم خطوة. افتح الملف بنفسك وخلّي الوصف موقف واحد محدد.</p>
+      <div class="compare"><div class="bad">بساعد بكتابة المستندات</div><div class="good">فقط لما أطلب عرض سعر لعميل جديد</div></div></div></li>
+    <li><div><h3>جرّبها بجلسة جديدة</h3><p>"بدي عرض سعر لمطعم بعمّان بدهم سيستم حجوزات." شوف إذا طلع صح من غير شرح.</p></div></li>
+    <li><div><h3>صلّح بالسكيل مش بالمحادثة</h3><p>كل غلطة بتنكتب بملف السكيل كقاعدة عشان ما تتكرر.</p></div></li>
+  </ol>
+  <blockquote>أقصر السكيلز غالباً أقواها. عنده سكيل من 4 أسطر: "جاوب باختصار وبالعامية، إذا في مشكلة حقيقية احكيلي، وإذا لا قلّي تمام وكمّل." <a class="ts" href="https://youtu.be/ph1OSUmNfP8?t=557" target="_blank" rel="noopener">09:17</a></blockquote>
+</section>
+
+<section>
+  <h2>القواعد الثلاث <a class="ts" href="https://youtu.be/ph1OSUmNfP8?t=616" target="_blank" rel="noopener">10:16</a></h2>
+  <div class="rules">
+    <div class="rule"><b>30</b><p>احذف أي سكيل ما استخدمتها آخر 30 يوم.</p></div>
+    <div class="rule"><b>رسمي</b><p>نزّل بس من مصادر معروفة، واحذف بعد ما تخلص المهمة.</p></div>
+    <div class="rule"><b>3×</b><p>أي مهمة بتتكرر 3 مرات بتستاهل سكيل.</p></div>
+  </div>
+  <p>والصورة الكبيرة: السكيلز هي إجراءات التشغيل (SOPs) تبعت بزنسك. 10 سكيلز بيحلّوا 10 مشاكل حقيقية أحسن من 500 سكيل منسوخة.</p>
+</section>
+
+<footer>الملفات المرافقة بنفس الفولدر: الملخص، الدورة من الألف للياء، الخطة العملية (7 أيام)، جدول الفحص، البرومبتات والقوالب، والنص الكامل للفيديو.</footer>
+</div>
+</body>
+</html>

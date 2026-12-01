@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>سكربتات ريلز: الأب الغني والأب الفقير</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap">
+<style>
+:root{
+  --bg:#f3ede1; --surface:#fbf8f2; --fg:#1c2a23; --muted:#6e6656; --line:#e1d6c1;
+  --em:#047857; --em-soft:#d8eee2; --sand:#7a6747; --sand-soft:#ebe1cc;
+  --serif:"Times New Roman",Amiri,Times,serif;
+  --spoken:1.5rem;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#111a16; --surface:#19241f; --fg:#efe7d6; --muted:#b3aa92; --line:#2d3a33;
+  --em:#34d399; --em-soft:#0f3a2b; --sand:#d8c7a1; --sand-soft:#2e2a20; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#111a16; --surface:#19241f; --fg:#efe7d6; --muted:#b3aa92; --line:#2d3a33;
+  --em:#34d399; --em-soft:#0f3a2b; --sand:#d8c7a1; --sand-soft:#2e2a20; color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--serif);font-size:19px;line-height:1.8}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--surface)}
+.wrap{max-width:820px;margin:0 auto;padding-block:32px 96px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  display:flex;flex-direction:column;gap:40px}
+h1,h2,h3{margin:0;text-wrap:balance;line-height:1.3}
+h1{font-size:clamp(1.8rem,5vw,2.5rem)}
+p{margin:0}
+.eyebrow{color:var(--muted);font-size:.9rem}
+.lead{color:var(--muted)}
+button{font:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:2px solid var(--em);outline-offset:3px}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--surface);border-bottom:1px solid var(--line)}
+.bar-in{max-width:820px;margin:0 auto;padding-block:10px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.eps{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px;min-width:0;flex:1 1 300px}
+.eps a{flex:none;width:34px;height:34px;display:grid;place-items:center;border-radius:50%;text-decoration:none;
+  color:var(--em);background:var(--em-soft);font-weight:700;font-variant-numeric:tabular-nums}
+.tools{display:flex;gap:6px;flex:none}
+.tools button{border:1px solid var(--line);background:var(--bg);color:var(--fg);border-radius:8px;padding:4px 12px;font-size:.95rem}
+.tools button[aria-pressed="true"]{background:var(--em);border-color:var(--em);color:var(--surface)}
+.ep{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:18px;scroll-margin-top:72px}
+.ep-head{display:flex;gap:14px;align-items:flex-start}
+.ep-num{flex:none;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:var(--em);color:var(--surface);font-size:1.4rem;font-weight:700}
+.ep-head > div{min-width:0;display:flex;flex-direction:column;gap:4px}
+.meta{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.88rem;color:var(--muted)}
+.dur{color:var(--em);font-weight:700}
+.screen-hook{align-self:flex-start;background:var(--sand-soft);color:var(--sand);border-radius:8px;padding:4px 12px;font-weight:700}
+.beat{display:grid;grid-template-columns:92px 1fr;gap:14px;padding-top:14px;border-top:1px solid var(--line)}
+.beat:first-of-type{border-top:0;padding-top:0}
+.when{display:flex;flex-direction:column;font-size:.82rem;color:var(--muted);line-height:1.4}
+.when b{color:var(--em);font-size:.95rem}
+.beat-body{min-width:0;display:flex;flex-direction:column;gap:8px}
+.spoken{font-size:var(--spoken);line-height:1.7;display:flex;flex-direction:column;gap:6px}
+.dir{display:flex;flex-wrap:wrap;gap:6px;font-size:.85rem}
+.dir span{border-radius:6px;padding:2px 10px}
+.shot{background:var(--bg);color:var(--muted)}
+.ost{background:var(--em-soft);color:var(--em);font-weight:700}
+.extra{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.box{background:var(--bg);border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.box h3{font-size:1rem;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.box p,.box li{font-size:.95rem;white-space:pre-line}
+.box ul{margin:0;padding-inline-start:18px}
+.tags{color:var(--em);font-size:.9rem;word-break:break-word}
+.copy{border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:6px;padding:0 10px;font-size:.85rem}
+body.read .dir,body.read .extra,body.read .meta,body.read .screen-hook{display:none}
+body.read{--spoken:2.1rem}
+body.read .when{font-size:.75rem}
+footer{color:var(--muted);font-size:.85rem}
+@media (max-width:640px){
+  .beat{grid-template-columns:1fr;gap:4px}
+  .when{flex-direction:row;gap:8px;align-items:baseline}
+  .extra{grid-template-columns:1fr}
+  .ep{padding:16px}
+  :root{--spoken:1.3rem} body.read{--spoken:1.7rem}
+}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style>
+</head>
+<body>
+<div class="bar"><div class="bar-in">
+  <nav class="eps" aria-label="الحلقات"><a href="#ep1" aria-label="الحلقة 1">1</a><a href="#ep2" aria-label="الحلقة 2">2</a><a href="#ep3" aria-label="الحلقة 3">3</a><a href="#ep4" aria-label="الحلقة 4">4</a><a href="#ep5" aria-label="الحلقة 5">5</a><a href="#ep6" aria-label="الحلقة 6">6</a><a href="#ep7" aria-label="الحلقة 7">7</a><a href="#ep8" aria-label="الحلقة 8">8</a><a href="#ep9" aria-label="الحلقة 9">9</a><a href="#ep10" aria-label="الحلقة 10">10</a></nav>
+  <div class="tools">
+    <button type="button" id="read" aria-pressed="false">وضع القراءة</button>
+    <button type="button" id="minus" aria-label="تصغير الخط">أ−</button>
+    <button type="button" id="plus" aria-label="تكبير الخط">أ+</button>
+  </div>
+</div></div>
+<div class="wrap">
+  <header style="display:flex;flex-direction:column;gap:10px">
+    <span class="eyebrow">سلسلة ريلز وشورتس · 10 حلقات · 30–50 ثانية</span>
+    <h1>الأب الغني والأب الفقير</h1>
+    <p class="lead">الكلام الكبير هو اللي بتحكيه. الصغير تحته: اللقطة 🎬 والنص اللي بينكتب على الشاشة. «وضع القراءة» بيخفي كل إشي غير الكلام ويكبّره.</p>
+  </header>
+  
+<article class="ep" id="ep1">
+  <div class="ep-head"><span class="ep-num">1</span><div>
+    <h2>أبين ونهايتين</h2>
+    <div class="meta"><span class="dur">~35 ثانية</span><span>84 كلمة</span><span>تناقض</span><span>المصدر: ep1 02:09</span></div>
+  </div></div>
+  <span class="screen-hook">على الشاشة: دكتوراه… ومات بالديون</span>
+  <div class="beat"><div class="when"><b>الهوك</b><span dir="ltr">0–3s</span></div><div class="beat-body"><div class="spoken"><p>واحد معه دكتوراه… ومات وعليه ديون.</p><p>والثاني ما كمّل الصف الثامن… وترك ملايين.</p></div><div class="dir"><span class="shot">🎬 لقطة قريبة على وجهك، بدون مقدمة</span><span class="ost">دكتوراه… ومات بالديون</span></div></div></div><div class="beat"><div class="when"><b>التمهيد</b><span dir="ltr">3–8s</span></div><div class="beat-body"><div class="spoken"><p>هذه قصة روبرت كيوساكي. كان عنده أبوان: أبوه الحقيقي، ووالد صديقه مايك.</p></div><div class="dir"><span class="shot">🎬 غلاف كتاب «الأب الغني والأب الفقير»</span><span class="ost">أبوين. نهايتين.</span></div></div></div><div class="beat"><div class="when"><b>التصعيد</b><span dir="ltr">8–25s</span></div><div class="beat-body"><div class="spoken"><p>الاثنان عملا بجد. والاثنان دخلهما عالٍ.</p><p>بس استنى… الفرق ما كان بالشهادة، ولا بالراتب.</p><p>الأول كلما رأى شيئاً صعباً قال: «ما بقدر أعملها».</p><p>والثاني قال: «كيف بقدر أعملها؟»</p></div><div class="dir"><span class="shot">🎬 قطع سريع بين يدين: يد بتسكّر دفتر، ويد بتفتحه</span><span class="ost">«ما بقدر» ضد «كيف بقدر؟»</span></div></div></div><div class="beat"><div class="when"><b>الانقلاب</b><span dir="ltr">25–38s</span></div><div class="beat-body"><div class="spoken"><p>الأول قال لابنه: ادرس جيداً لتجد شركة تعمل فيها.</p><p>والثاني قال: ادرس جيداً… لتجد شركة تشتريها.</p></div><div class="dir"><span class="shot">🎬 ارجع للكاميرا، وقفة ثانية قبل «تشتريها»</span><span class="ost">تشتغل فيها ← تشتريها</span></div></div></div><div class="beat"><div class="when"><b>الدرس</b><span dir="ltr">38–45s</span></div><div class="beat-body"><div class="spoken"><p>الثراء مش رقم بحسابك. الثراء طريقة تفكير.</p></div><div class="dir"><span class="shot">🎬 قريب، صوت أهدى</span><span class="ost">الثراء طريقة تفكير</span></div></div></div><div class="beat"><div class="when"><b>الإغلاق</b><span dir="ltr">آخر 3s</span></div><div class="beat-body"><div class="spoken"><p>وعشان هيك… واحد معه دكتوراه، مات وعليه ديون.</p></div><div class="dir"><span class="shot">🎬 نفس كادر البداية بالضبط ليصير لوب</span><span class="ost">1/10</span></div></div></div>
+  <div class="extra">
+    <div class="box"><h3>الكابشن <button class="copy" type="button" data-target="cap1">نسخ</button></h3>
+      <div id="cap1"><p>شهادة الدكتوراه ما أنقذته من الديون، والصف الثامن ما منع الثاني من الملايين.
+الفرق كان جملة وحدة بيكررها كل يوم.
+انت أي جملة بتقول أكثر؟ 👇</p><p class="tags">#دروس_الأب_الغني #الأب_الغني_والأب_الفقير #روبرت_كيوساكي #ثقافة_مالية #كتب #تطوير_الذات #ريلز</p></div></div>
+    <div class="box"><h3>ملاحظات تصوير</h3><ul><li>الهوك بلا أي حركة قبله. أول فريم هو أول كلمة.</li><li>«تشتريها» قولها أبطأ، هي قلب الحلقة.</li></ul></div>
+  </div>
+</article>
+<article class="ep" id="ep2">
+  <div class="ep-head"><span class="ep-num">2</span><div>
+    <h2>رفضوا 5 دولار بالساعة</h2>
+    <div class="meta"><span class="dur">~44 ثانية</span><span>106 كلمة</span><span>صدمة رقم</span><span>المصدر: ep2 06:42</span></div>
+  </div></div>
+  <span class="screen-hook">على الشاشة: $5 بالساعة سنة 1956… ورفض</span>
+  <div class="beat"><div class="when"><b>الهوك</b><span dir="ltr">0–3s</span></div><div class="beat-body"><div class="spoken"><p>عرضوا على طفل خمسة دولار بالساعة، سنة 1956… ورفض.</p></div><div class="dir"><span class="shot">🎬 قريب، نبرة مستغربة</span><span class="ost">$5 بالساعة… ورفض</span></div></div></div><div class="beat"><div class="when"><b>التمهيد</b><span dir="ltr">3–8s</span></div><div class="beat-body"><div class="spoken"><p>روبرت وصديقه مايك، عمرهما تسع سنوات، يعملان في متجر بلا أجر. وبعد ثلاثة أسابيع، يأخذهما الأب الغني لتناول الآيس كريم.</p></div><div class="dir"><span class="shot">🎬 B-roll: آيس كريم، حديقة</span><span class="ost">3 أسابيع ببلاش</span></div></div></div><div class="beat"><div class="when"><b>التصعيد</b><span dir="ltr">8–25s</span></div><div class="beat-body"><div class="spoken"><p>يسألهما: شو رأيكم براتب؟ خمسة وعشرين سنت بالساعة. يرفضان.</p><p>دولار بالساعة. يرفضان.</p><p>وهون صار الجنون: خمسة دولار بالساعة.</p><p>رجال كبار لم يكونوا يأخذون هذا المبلغ. والآيس كريم ذاب في أيديهما.</p></div><div class="dir"><span class="shot">🎬 كل رقم بقطع جديد وزوم أقرب</span><span class="ost">25¢ ← $1 ← $5</span></div></div></div><div class="beat"><div class="when"><b>الانقلاب</b><span dir="ltr">25–38s</span></div><div class="beat-body"><div class="spoken"><p>ورفضا. لماذا؟ لأنهما عرفا أنه فخ.</p><p>نفس الفخ الذي وقعت فيه مديرة المتجر: عمرها فوق الخامسة والأربعين، وما زالت تقف في الطابور كل سبت.</p></div><div class="dir"><span class="shot">🎬 ارجع للكاميرا</span><span class="ost">الراتب فخ</span></div></div></div><div class="beat"><div class="when"><b>الدرس</b><span dir="ltr">38–45s</span></div><div class="beat-body"><div class="spoken"><p>الأغنياء لا يعملون من أجل المال. المال يعمل من أجلهم.</p></div><div class="dir"><span class="shot">🎬 قريب جداً</span><span class="ost">المال يعمل من أجلهم</span></div></div></div><div class="beat"><div class="when"><b>الإغلاق</b><span dir="ltr">آخر 3s</span></div><div class="beat-body"><div class="spoken"><p>طيب كيف خلّوا المال يشتغل عنهم وهم بعمر تسع سنين؟ الجواب بحلقة 6.</p></div><div class="dir"><span class="shot">🎬 إشارة لتحت</span><span class="ost">2/10</span></div></div></div>
+  <div class="extra">
+    <div class="box"><h3>الكابشن <button class="copy" type="button" data-target="cap2">نسخ</button></h3>
+      <div id="cap2"><p>طفلين رفضوا راتب ما كان ياخذه رجال كبار سنة 1956.
+مش غباء… فهموا إشي معظمنا ما فهمه لليوم.
+لو انعرض عليك، كنت رفضت؟ 👇</p><p class="tags">#دروس_الأب_الغني #الأب_الغني_والأب_الفقير #روبرت_كيوساكي #ثقافة_مالية #الراتب #ريلز #كتب</p></div></div>
+    <div class="box"><h3>ملاحظات تصوير</h3><ul><li>خلّي الأرقام الثلاث بإيقاع متصاعد، كأنك بتعدّ.</li><li>«ورفضا» بعد وقفة نص ثانية.</li></ul></div>
+  </div>
+</article>
+<article class="ep" id="ep3">
+  <div class="ep-head"><span class="ep-num">3</span><div>
+    <h2>مصنع فلوس بالكراج</h2>
+    <div class="meta"><span class="dur">~40 ثانية</span><span>96 كلمة</span><span>من قلب الحدث</span><span>المصدر: ep1 10:25</span></div>
+  </div></div>
+  <span class="screen-hook">على الشاشة: 9 سنين… وبيصنع فلوس</span>
+  <div class="beat"><div class="when"><b>الهوك</b><span dir="ltr">0–3s</span></div><div class="beat-body"><div class="spoken"><p>طفل عمره تسع سنين… فتح مصنع فلوس بكراج بيتهم.</p></div><div class="dir"><span class="shot">🎬 قريب، همس كأنه سر</span><span class="ost">9 سنين… وبيصنع فلوس</span></div></div></div><div class="beat"><div class="when"><b>التمهيد</b><span dir="ltr">3–8s</span></div><div class="beat-body"><div class="spoken"><p>هاواي، 1956. روبرت يسأل أباه: كيف أصبح غنياً؟ فيجيبه: استخدم عقلك. ويسكت.</p></div><div class="dir"><span class="shot">🎬 B-roll: جريدة، كرسي</span><span class="ost">«استخدم عقلك»</span></div></div></div><div class="beat"><div class="when"><b>التصعيد</b><span dir="ltr">8–25s</span></div><div class="beat-body"><div class="spoken"><p>فيقرر روبرت وصديقه مايك أن «يصنعا» المال حرفياً.</p><p>يطرقان أبواب الجيران. يجمعان بقايا أنابيب معجون الأسنان، وعلب الحليب.</p><p>ويحوّلان الكراج إلى خط إنتاج.</p><p>بس استنى… أول عملة معدنية طلعت.</p></div><div class="dir"><span class="shot">🎬 لقطات سريعة: باب، معجون أسنان، عملة</span><span class="ost">خط إنتاج بالكراج</span></div></div></div><div class="beat"><div class="when"><b>الانقلاب</b><span dir="ltr">25–38s</span></div><div class="beat-body"><div class="spoken"><p>الأب يمسكها، ويبتسم، ثم يضحك: «هذا تزوير يا ابني.»</p><p>انهارت أحلامهما. لكنه قال جملة غيّرت حياة روبرت:</p><p>«إذا بدك تتعلّم كيف تعمل فلوس… روح لأبو مايك.»</p></div><div class="dir"><span class="shot">🎬 ارجع للكاميرا</span><span class="ost">«روح لأبو مايك»</span></div></div></div><div class="beat"><div class="when"><b>الدرس</b><span dir="ltr">38–45s</span></div><div class="beat-body"><div class="spoken"><p>أصدق نصيحة أحياناً: تعلّم من الشخص الصح.</p></div><div class="dir"><span class="shot">🎬 قريب</span><span class="ost">تعلّم من الشخص الصح</span></div></div></div><div class="beat"><div class="when"><b>الإغلاق</b><span dir="ltr">آخر 3s</span></div><div class="beat-body"><div class="spoken"><p>وأبو مايك؟ صار من أغنى رجال هاواي. وأول درس منه كان… 30 سنت.</p></div><div class="dir"><span class="shot">🎬 ابتسامة خفيفة</span><span class="ost">3/10</span></div></div></div>
+  <div class="extra">
+    <div class="box"><h3>الكابشن <button class="copy" type="button" data-target="cap3">نسخ</button></h3>
+      <div id="cap3"><p>أول «بزنس» لروبرت كيوساكي كان مصنع عملات مزوّرة بعمر 9 سنين 😅
+بس النهاية علّمته أهم درس بحياته.
+مين الشخص اللي بتتعلّم منه عن المال؟ 👇</p><p class="tags">#دروس_الأب_الغني #الأب_الغني_والأب_الفقير #روبرت_كيوساكي #ثقافة_مالية #قصص #ريلز #كتب</p></div></div>
+    <div class="box"><h3>ملاحظات تصوير</h3><ul><li>الهوك بنبرة سر، كأنك بتحكي نكتة.</li><li>إذا عندك عملة معدنية قديمة، امسكها بإيدك وانت بتحكي.</li></ul></div>
+  </div>
+</article>
+<article class="ep" id="ep4">
+  <div class="ep-head"><span class="ep-num">4</span><div>
+    <h2>4 أسابيع بـ30 سنت</h2>
+    <div class="meta"><span class="dur">~38 ثانية</span><span>92 كلمة</span><span>من قلب الحدث</span><span>المصدر: ep1 14:17</span></div>
+  </div></div>
+  <span class="screen-hook">على الشاشة: 4 أسابيع… وطلع يبكي</span>
+  <div class="beat"><div class="when"><b>الهوك</b><span dir="ltr">0–3s</span></div><div class="beat-body"><div class="spoken"><p>اشتغل أربع أسابيع بثلاثين سنت… وطلع يبكي قدام مديره.</p></div><div class="dir"><span class="shot">🎬 قريب</span><span class="ost">4 أسابيع… وطلع يبكي</span></div></div></div><div class="beat"><div class="when"><b>التمهيد</b><span dir="ltr">3–8s</span></div><div class="beat-body"><div class="spoken"><p>الأب الغني يعرض على روبرت: ثلاث ساعات كل سبت، بعشرة سنتات للساعة. اقبل أو ارفض، بدون أسئلة. فيترك روبرت كرة القدم… ويقبل.</p></div><div class="dir"><span class="shot">🎬 B-roll: كرة قدم مركونة</span><span class="ost">اقبل أو ارفض</span></div></div></div><div class="beat"><div class="when"><b>التصعيد</b><span dir="ltr">8–25s</span></div><div class="beat-body"><div class="spoken"><p>ينظّف الرفوف. يأخذ ثلاثين سنتاً، ويشتري بها ثلاث مجلات.</p><p>أربعة أسابيع، ولا مرة يرى الأب الغني.</p><p>وأبوه يقول له: هذا استغلال. اطلب زيادة أو استقيل.</p><p>فيدخل روبرت عليه وهو يبكي: «ما علّمتني ولا إشي!»</p></div><div class="dir"><span class="shot">🎬 قطع أسرع مع كل جملة</span><span class="ost">30¢ / 4 أسابيع / «استغلال»</span></div></div></div><div class="beat"><div class="when"><b>الانقلاب</b><span dir="ltr">25–38s</span></div><div class="beat-body"><div class="spoken"><p>فيبتسم الأب الغني ويقول: «بالعكس. بأقل من شهر… صرت زي أغلب موظفيني.»</p></div><div class="dir"><span class="shot">🎬 وقفة، نظرة للكاميرا</span><span class="ost">«صرت زي أغلب موظفيني»</span></div></div></div><div class="beat"><div class="when"><b>الدرس</b><span dir="ltr">38–45s</span></div><div class="beat-body"><div class="spoken"><p>الحياة ما بتشرحلك الدرس. بتحطك فيه… وبتستنى تفهم.</p></div><div class="dir"><span class="shot">🎬 قريب</span><span class="ost">الحياة بتعلّمك بدون ما تحكي</span></div></div></div><div class="beat"><div class="when"><b>الإغلاق</b><span dir="ltr">آخر 3s</span></div><div class="beat-body"><div class="spoken"><p>طيب شو كان الدرس بالضبط؟ الحلقة الجاية.</p></div><div class="dir"><span class="ost">4/10</span></div></div></div>
+  <div class="extra">
+    <div class="box"><h3>الكابشن <button class="copy" type="button" data-target="cap4">نسخ</button></h3>
+      <div id="cap4"><p>اشتغل ببلاش تقريباً، وزعل، وبكى… وطلع إنه هاد هو الدرس.
+كم مرة حسّيت إنك «بتنستغل» بشغلك؟ 👇</p><p class="tags">#دروس_الأب_الغني #الأب_الغني_والأب_الفقير #روبرت_كيوساكي #ثقافة_مالية #وظيفة #ريلز #كتب</p></div></div>
+    <div class="box"><h3>ملاحظات تصوير</h3><ul><li>جملة «صرت زي أغلب موظفيني» هي الذروة. خلّيها لحالها بكادر ثابت.</li></ul></div>
+  </div>
+</article>
+<article class="ep" id="ep5">
+  <div class="ep-head"><span class="ep-num">5</span><div>
+    <h2>الطابور مرتين</h2>
+    <div class="meta"><span class="dur">~35 ثانية</span><span>83 كلمة</span><span>سؤال مباشر</span><span>المصدر: ep1 22:36</span></div>
+  </div></div>
+  <span class="screen-hook">على الشاشة: بأي طابور واقف؟</span>
+  <div class="beat"><div class="when"><b>الهوك</b><span dir="ltr">0–3s</span></div><div class="beat-body"><div class="spoken"><p>بتذكر شعورك وانت واقف بالطابور تطلب وظيفة؟ وبعدين بطابور ثاني… تطلب زيادة؟</p></div><div class="dir"><span class="shot">🎬 قريب، نبرة هادية</span><span class="ost">طابور الوظيفة… وطابور الزيادة</span></div></div></div><div class="beat"><div class="when"><b>التمهيد</b><span dir="ltr">3–8s</span></div><div class="beat-body"><div class="spoken"><p>هذا السؤال وجّهه الأب الغني لطفل عمره تسع سنوات، دخل عليه يطلب زيادة… أو يستقيل.</p></div><div class="dir"><span class="shot">🎬 B-roll: ناس واقفة بصف</span><span class="ost">زيادة أو استقالة</span></div></div></div><div class="beat"><div class="when"><b>التصعيد</b><span dir="ltr">8–25s</span></div><div class="beat-body"><div class="spoken"><p>قال له: هذا بالضبط ما يفعله نصف الناس. يطلبون زيادة، وإن لم يأخذوها، يستقيلون ويبحثون عن وظيفة أخرى.</p><p>والنصف الثاني؟ يسكتون ويرضون.</p><p>فسأله روبرت: طيب شو الحل؟</p><p>فضربه على رأسه بلطف.</p></div><div class="dir"><span class="shot">🎬 قطع مع «النصف الثاني»</span><span class="ost">نص بيستقيل · نص بيسكت</span></div></div></div><div class="beat"><div class="when"><b>الانقلاب</b><span dir="ltr">25–38s</span></div><div class="beat-body"><div class="spoken"><p>«الحل هون. استخدم عقلك. الوظيفة والراتب… ما رح يجيبولك الثراء أبداً.»</p></div><div class="dir"><span class="shot">🎬 أشّر على راسك</span><span class="ost">الحل هون 🧠</span></div></div></div><div class="beat"><div class="when"><b>الدرس</b><span dir="ltr">38–45s</span></div><div class="beat-body"><div class="spoken"><p>إذا ضليت موظف وبس، رح تقضي عمرك بين طابورين.</p></div><div class="dir"><span class="shot">🎬 قريب</span><span class="ost">عمرك بين طابورين</span></div></div></div><div class="beat"><div class="when"><b>الإغلاق</b><span dir="ltr">آخر 3s</span></div><div class="beat-body"><div class="spoken"><p>وانت هلأ… بأي طابور واقف؟</p></div><div class="dir"><span class="shot">🎬 نفس كادر البداية</span><span class="ost">5/10</span></div></div></div>
+  <div class="extra">
+    <div class="box"><h3>الكابشن <button class="copy" type="button" data-target="cap5">نسخ</button></h3>
+      <div id="cap5"><p>طابور تطلب فيه شغل، وطابور تطلب فيه زيادة.
+الأب الغني قال إن هاد مصير أغلب الموظفين لعمر الستين.
+انت بأي طابور هلأ؟ 👇</p><p class="tags">#دروس_الأب_الغني #الأب_الغني_والأب_الفقير #روبرت_كيوساكي #ثقافة_مالية #موظف #ريلز #كتب</p></div></div>
+    <div class="box"><h3>ملاحظات تصوير</h3><ul><li>الهوك سؤال، فاحكيه للكاميرا مباشرة كأنك بتسأل شخص واحد.</li><li>الإغلاق نفس سؤال البداية تقريباً، فبيصير لوب طبيعي.</li></ul></div>
+  </div>
+</article>
+<article class="ep" id="ep6">
+  <div class="ep-head"><span class="ep-num">6</span><div>
+    <h2>مكتبة تحت الدرج</h2>
+    <div class="meta"><span class="dur">~40 ثانية</span><span>96 كلمة</span><span>صدمة رقم</span><span>المصدر: ep2 12:17</span></div>
+  </div></div>
+  <span class="screen-hook">على الشاشة: 9 سنين… و$9 بالأسبوع</span>
+  <div class="beat"><div class="when"><b>الهوك</b><span dir="ltr">0–3s</span></div><div class="beat-body"><div class="spoken"><p>طفلين عمرهم تسع سنين… صاروا يكسبوا تسع دولارات بالأسبوع، بدون ما يشتغلوا.</p></div><div class="dir"><span class="shot">🎬 قريب</span><span class="ost">9 سنين… و$9 بالأسبوع</span></div></div></div><div class="beat"><div class="when"><b>التمهيد</b><span dir="ltr">3–8s</span></div><div class="beat-body"><div class="spoken"><p>شاحنة توصل مجلات للمتجر، ومعها صندوق مجلات مجانية للدعاية. ممنوع بيعها، ومصيرها المستودع.</p></div><div class="dir"><span class="shot">🎬 B-roll: كومة مجلات</span><span class="ost">ممنوع البيع</span></div></div></div><div class="beat"><div class="when"><b>التصعيد</b><span dir="ltr">8–25s</span></div><div class="beat-body"><div class="spoken"><p>روبرت ومايك يطلبان المجلات، ويأخذانها إلى بيت مايك.</p><p>يرتّبانها في المكان المهمل تحت الدرج… ويفتحان مكتبة.</p><p>الطفل يدفع عشرة سنتات، ويقرأ ما يشاء لمدة ساعتين.</p><p>نفس الطفل كان يدفع عشرة سنتات ثمن مجلة واحدة!</p></div><div class="dir"><span class="shot">🎬 لقطة تحت درج حقيقي إذا متاح</span><span class="ost">10¢ = ساعتين قراءة</span></div></div></div><div class="beat"><div class="when"><b>الانقلاب</b><span dir="ltr">25–38s</span></div><div class="beat-body"><div class="spoken"><p>الإقبال كان كبيراً، فوظّفا أخت مايك أمينة للمكتبة، بدولار في الأسبوع.</p><p>وهما؟ رجعا يعملان في المتجر ببلاش… والمكتبة تعمل عنهما.</p></div><div class="dir"><span class="shot">🎬 ارجع للكاميرا</span><span class="ost">المكتبة بتشتغل عنهم</span></div></div></div><div class="beat"><div class="when"><b>الدرس</b><span dir="ltr">38–45s</span></div><div class="beat-body"><div class="spoken"><p>ما باعوا المجلات. باعوا تجربة. وهذا أول أصل امتلكوه.</p></div><div class="dir"><span class="shot">🎬 قريب</span><span class="ost">أول أصل</span></div></div></div><div class="beat"><div class="when"><b>الإغلاق</b><span dir="ltr">آخر 3s</span></div><div class="beat-body"><div class="spoken"><p>شو «المجلات المجانية» اللي عندك… وما حدا مستغلّها؟</p></div><div class="dir"><span class="ost">6/10</span></div></div></div>
+  <div class="extra">
+    <div class="box"><h3>الكابشن <button class="copy" type="button" data-target="cap6">نسخ</button></h3>
+      <div id="cap6"><p>مجلات مجانية ممنوع بيعها… صارت مشروع بيدخّل $9 بالأسبوع لطفلين.
+عندك مهارة أو إشي مرمي ممكن يصير «مكتبتك»؟ 👇</p><p class="tags">#دروس_الأب_الغني #الأب_الغني_والأب_الفقير #روبرت_كيوساكي #ثقافة_مالية #مشاريع #دخل_إضافي #ريلز</p></div></div>
+    <div class="box"><h3>ملاحظات تصوير</h3><ul><li>إذا عندك درج بالبيت، صوّر جملة «تحت الدرج» قدامه.</li><li>المشروع سكّر بعد 3 أشهر (خلاف بين الأولاد). احكيها بالتعليق المثبّت إذا حد سأل، مش جوا الريل.</li></ul></div>
+  </div>
+</article>
+<article class="ep" id="ep7">
+  <div class="ep-head"><span class="ep-num">7</span><div>
+    <h2>إذا انقطع راتبك بكرة</h2>
+    <div class="meta"><span class="dur">~39 ثانية</span><span>94 كلمة</span><span>سؤال مباشر</span><span>المصدر: ep2 08:07</span></div>
+  </div></div>
+  <span class="screen-hook">على الشاشة: انقطع راتبك… شو بتعمل؟</span>
+  <div class="beat"><div class="when"><b>الهوك</b><span dir="ltr">0–3s</span></div><div class="beat-body"><div class="spoken"><p>إذا انقطع راتبك بكرة الصبح… شو أول إشي بتعمله؟</p></div><div class="dir"><span class="shot">🎬 قريب، سؤال حقيقي</span><span class="ost">انقطع راتبك… شو بتعمل؟</span></div></div></div><div class="beat"><div class="when"><b>التمهيد</b><span dir="ltr">3–8s</span></div><div class="beat-body"><div class="spoken"><p>يقول الأب الغني في كتاب كيوساكي: كل الناس تريد المال بسبب عاطفتين. الرغبة… والخوف.</p></div><div class="dir"><span class="shot">🎬 B-roll: غلاف الكتاب</span><span class="ost">الرغبة · الخوف</span></div></div></div><div class="beat"><div class="when"><b>التصعيد</b><span dir="ltr">8–25s</span></div><div class="beat-body"><div class="spoken"><p>الرغبة: بيت، سيارة، سفر.</p><p>والخوف: أولاد، التزامات، وخوف الحاجة.</p><p>العاطفتان عند الغني والفقير. بس الفرق مش هون.</p><p>الفرق في ردّة الفعل.</p></div><div class="dir"><span class="shot">🎬 قطع مع كل كلمة</span><span class="ost">الفرق بردّة الفعل</span></div></div></div><div class="beat"><div class="when"><b>الانقلاب</b><span dir="ltr">25–38s</span></div><div class="beat-body"><div class="spoken"><p>اسأل أغلب الناس سؤالي الأول. الجواب: «بدوّر وظيفة».</p><p>ندرس ستة عشر عاماً أو أكثر… وأول ما نفعله: نبحث عن وظيفة.</p><p>المشكلة مش بالوظيفة. المشكلة إنا بنحسبها الدخل الآمن.</p><p>أما الغني فيجيب: «بدوّر إشي أبيعه.»</p></div><div class="dir"><span class="shot">🎬 ارجع للكاميرا</span><span class="ost">«بدوّر إشي أبيعه»</span></div></div></div><div class="beat"><div class="when"><b>الدرس</b><span dir="ltr">38–45s</span></div><div class="beat-body"><div class="spoken"><p>الوظيفة جسر… مش بيت تسكن فيه لعمر الستين.</p></div><div class="dir"><span class="shot">🎬 قريب</span><span class="ost">الوظيفة جسر</span></div></div></div><div class="beat"><div class="when"><b>الإغلاق</b><span dir="ltr">آخر 3s</span></div><div class="beat-body"><div class="spoken"><p>فرجعنا للسؤال: إذا انقطع راتبك بكرة… شو بتعمل؟</p></div><div class="dir"><span class="shot">🎬 نفس كادر البداية</span><span class="ost">7/10</span></div></div></div>
+  <div class="extra">
+    <div class="box"><h3>الكابشن <button class="copy" type="button" data-target="cap7">نسخ</button></h3>
+      <div id="cap7"><p>سؤال واحد بيكشف إذا تفكيرك تفكير موظف أو تفكير مستثمر.
+جاوب بصراحة بالتعليقات: إذا انقطع راتبك بكرة، شو أول إشي بتعمله؟ 👇</p><p class="tags">#دروس_الأب_الغني #الأب_الغني_والأب_الفقير #روبرت_كيوساكي #ثقافة_مالية #وظيفة #ريلز #كتب</p></div></div>
+    <div class="box"><h3>ملاحظات تصوير</h3><ul><li>الفكرة مش «استقيل». إذا حسّيت إنها ممكن تنفهم هيك، زيد بالتعليق المثبّت: «الوظيفة مش عيب، العيب تعتبرها الأمان الوحيد».</li></ul></div>
+  </div>
+</article>
+<article class="ep" id="ep8">
+  <div class="ep-head"><span class="ep-num">8</span><div>
+    <h2>خسر 3 مليون ونام بالسيارة</h2>
+    <div class="meta"><span class="dur">~37 ثانية</span><span>88 كلمة</span><span>رهان كبير</span><span>المصدر: ep2 10:28</span></div>
+  </div></div>
+  <span class="screen-hook">على الشاشة: 3 مليون دولار… ونام بالسيارة</span>
+  <div class="beat"><div class="when"><b>الهوك</b><span dir="ltr">0–3s</span></div><div class="beat-body"><div class="spoken"><p>خسر ثلاثة مليون دولار… ونام بالسيارة مع مرته.</p></div><div class="dir"><span class="shot">🎬 قريب، جدّي</span><span class="ost">3 مليون… ونام بالسيارة</span></div></div></div><div class="beat"><div class="when"><b>التمهيد</b><span dir="ltr">3–8s</span></div><div class="beat-body"><div class="spoken"><p>صاحب أشهر كتاب عن المال، روبرت كيوساكي، يحكي في كتابه «الأعمال في القرن الحادي والعشرين» أن مشروعه انهار بعد أن وصلت ثروته ثلاثة ملايين.</p></div><div class="dir"><span class="shot">🎬 B-roll: سيارة بالليل</span><span class="ost">روبرت كيوساكي</span></div></div></div><div class="beat"><div class="when"><b>التصعيد</b><span dir="ltr">8–25s</span></div><div class="beat-body"><div class="spoken"><p>صار مفلساً، بلا بيت.</p><p>أصدقاؤه قالوا له: سيرتك الذاتية قوية، اشتغلت بشركات كبيرة. روح توظّف، سهلة.</p><p>زوجته قالت: لا. وهو قال: لا.</p></div><div class="dir"><span class="shot">🎬 قطع مع كل «لا»</span><span class="ost">«روح توظّف» ❌</span></div></div></div><div class="beat"><div class="when"><b>الانقلاب</b><span dir="ltr">25–38s</span></div><div class="beat-body"><div class="spoken"><p>عاشا في السيارة فترة. لم يبحثا عن وظيفة، بحثا عن مشروع يبدأ من الصفر.</p><p>ولقوه. وبعد عشر سنين… رجعوا أغنياء.</p></div><div class="dir"><span class="shot">🎬 ارجع للكاميرا</span><span class="ost">بعد 10 سنين… رجعوا أغنياء</span></div></div></div><div class="beat"><div class="when"><b>الدرس</b><span dir="ltr">38–45s</span></div><div class="beat-body"><div class="spoken"><p>الإفلاس مؤقت. الفقر طريقة تفكير، وهو اللي بيدوم.</p></div><div class="dir"><span class="shot">🎬 قريب</span><span class="ost">الإفلاس مؤقت. الفقر دائم.</span></div></div></div><div class="beat"><div class="when"><b>الإغلاق</b><span dir="ltr">آخر 3s</span></div><div class="beat-body"><div class="spoken"><p>لو كنت مكانه… كنت رجعت للوظيفة؟</p></div><div class="dir"><span class="ost">8/10</span></div></div></div>
+  <div class="extra">
+    <div class="box"><h3>الكابشن <button class="copy" type="button" data-target="cap8">نسخ</button></h3>
+      <div id="cap8"><p>من 3 مليون دولار للنوم بالسيارة… ورفض يرجع للوظيفة.
+قرار مجنون ولا قرار ذكي؟ 👇</p><p class="tags">#دروس_الأب_الغني #روبرت_كيوساكي #الأب_الغني_والأب_الفقير #ثقافة_مالية #إفلاس #ريلز #قصص_نجاح</p></div></div>
+    <div class="box"><h3>ملاحظات تصوير</h3><ul><li>لا تبالغ بالدراما. القصة قوية لحالها، والنبرة الهادية بتخدمها أكثر.</li><li>انتبه: هاي قصة من حياة كيوساكي ورأيه، مش نصيحة لحدا يترك شغله.</li></ul></div>
+  </div>
+</article>
+<article class="ep" id="ep9">
+  <div class="ep-head"><span class="ep-num">9</span><div>
+    <h2>البيت مش أصل</h2>
+    <div class="meta"><span class="dur">~35 ثانية</span><span>83 كلمة</span><span>ضد المعتقد</span><span>المصدر: ep1 05:46</span></div>
+  </div></div>
+  <span class="screen-hook">على الشاشة: بيتك… مش استثمار</span>
+  <div class="beat"><div class="when"><b>الهوك</b><span dir="ltr">0–3s</span></div><div class="beat-body"><div class="spoken"><p>البيت اللي دفعت عليه عمرك… مش استثمار.</p></div><div class="dir"><span class="shot">🎬 قريب، ثقة</span><span class="ost">بيتك… مش استثمار</span></div></div></div><div class="beat"><div class="when"><b>التمهيد</b><span dir="ltr">3–8s</span></div><div class="beat-body"><div class="spoken"><p>هذه ليست جملتي. هذه جملة الأب الغني، في كتاب «الأب الغني والأب الفقير».</p></div><div class="dir"><span class="shot">🎬 غلاف الكتاب</span><span class="ost">مش أنا اللي قلتها 😅</span></div></div></div><div class="beat"><div class="when"><b>التصعيد</b><span dir="ltr">8–25s</span></div><div class="beat-body"><div class="spoken"><p>الأب الفقير كان يقول: البيت أكبر استثمار، وأكبر أصل ممكن تملكه.</p><p>والأب الغني كان يقول العكس تماماً. لماذا؟</p><p>لأن البيت كل شهر… بيطلّع فلوس من جيبك.</p><p>فواتير. صيانة. تكاليف.</p></div><div class="dir"><span class="shot">🎬 B-roll: فواتير، مفتاح بيت</span><span class="ost">فواتير · صيانة · تكاليف</span></div></div></div><div class="beat"><div class="when"><b>الانقلاب</b><span dir="ltr">25–38s</span></div><div class="beat-body"><div class="spoken"><p>عند الأب الغني القاعدة بسيطة:</p><p>اللي بيدخّل فلوس لجيبك… أصل.</p><p>واللي بيطلّع فلوس من جيبك… التزام.</p><p>حتى لو سمّيته بيت أحلامك.</p></div><div class="dir"><span class="shot">🎬 إيد بتحط فلوس بالجيبة، وإيد بتطلّع</span><span class="ost">بيدخّل = أصل · بيطلّع = التزام</span></div></div></div><div class="beat"><div class="when"><b>الدرس</b><span dir="ltr">38–45s</span></div><div class="beat-body"><div class="spoken"><p>مش كل إشي بتملكه بيخلّيك أغنى.</p></div><div class="dir"><span class="shot">🎬 قريب</span><span class="ost">مش كل ملك… ثروة</span></div></div></div><div class="beat"><div class="when"><b>الإغلاق</b><span dir="ltr">آخر 3s</span></div><div class="beat-body"><div class="spoken"><p>اعمل جرد هلأ… كم أصل عندك فعلاً؟</p></div><div class="dir"><span class="ost">9/10</span></div></div></div>
+  <div class="extra">
+    <div class="box"><h3>الكابشن <button class="copy" type="button" data-target="cap9">نسخ</button></h3>
+      <div id="cap9"><p>الأب الفقير: «البيت أكبر استثمار». الأب الغني: «البيت التزام».
+مين معه حق برأيك؟ 👇</p><p class="tags">#دروس_الأب_الغني #الأب_الغني_والأب_الفقير #روبرت_كيوساكي #ثقافة_مالية #أصول #ريلز #كتب</p></div></div>
+    <div class="box"><h3>ملاحظات تصوير</h3><ul><li>هالحلقة رح تجيب نقاش وتعليقات معارضة، وهاد منيح للوصول. رد على أول التعليقات بسرعة.</li><li>القصد بيت السكن اللي بيطلّع مصاريف، مش العقار اللي بيأجّر ويدخّل.</li></ul></div>
+  </div>
+</article>
+<article class="ep" id="ep10">
+  <div class="ep-head"><span class="ep-num">10</span><div>
+    <h2>الشغّيل والكسلان نفس الراتب</h2>
+    <div class="meta"><span class="dur">~37 ثانية</span><span>88 كلمة</span><span>تناقض</span><span>المصدر: ep2 16:48</span></div>
+  </div></div>
+  <span class="screen-hook">على الشاشة: نفس الراتب… ليش؟</span>
+  <div class="beat"><div class="when"><b>الهوك</b><span dir="ltr">0–3s</span></div><div class="beat-body"><div class="spoken"><p>بفريقك واحد بيشتغل ليل نهار… وواحد ما بيعمل ولا إشي. وآخر الشهر؟ نفس الراتب.</p></div><div class="dir"><span class="shot">🎬 قريب، نبرة مستفزة</span><span class="ost">نفس الراتب… ليش؟</span></div></div></div><div class="beat"><div class="when"><b>التمهيد</b><span dir="ltr">3–8s</span></div><div class="beat-body"><div class="spoken"><p>ليش؟ لأن الراتب ليس ثمن شغلك.</p></div><div class="dir"><span class="shot">🎬 وقفة</span><span class="ost">الراتب ≠ ثمن شغلك</span></div></div></div><div class="beat"><div class="when"><b>التصعيد</b><span dir="ltr">8–25s</span></div><div class="beat-body"><div class="spoken"><p>الشركة لا تشتري إنجازك. تشتري وقتك.</p><p>ثماني ساعات في اليوم. يعني ثلث عمرك.</p><p>وهنا تأتي جملة الأب الغني: الأثرياء لا يعملون من أجل المال.</p></div><div class="dir"><span class="shot">🎬 B-roll: ساعة حائط</span><span class="ost">8 ساعات = ثلث عمرك</span></div></div></div><div class="beat"><div class="when"><b>الانقلاب</b><span dir="ltr">25–38s</span></div><div class="beat-body"><div class="spoken"><p>ناصر العقيل، اللي شرح هذا الكتاب على يوتيوب، قرر يبيع وقته لنفسه.</p><p>صوّر محتوى. والفيديو الواحد كان يجيبله دولار واحد بالأسبوع.</p><p>دولار واحد. بس الفيديو بيضل يشتغل… وهو نايم.</p></div><div class="dir"><span class="shot">🎬 ارجع للكاميرا</span><span class="ost">$1 بالأسبوع… وهو نايم</span></div></div></div><div class="beat"><div class="when"><b>الدرس</b><span dir="ltr">38–45s</span></div><div class="beat-body"><div class="spoken"><p>لا تستهين بأي مشروع صغير. اسقيه… وبيكبر.</p></div><div class="dir"><span class="shot">🎬 قريب</span><span class="ost">نظرية المزرعة 🌱</span></div></div></div><div class="beat"><div class="when"><b>الإغلاق</b><span dir="ltr">آخر 3s</span></div><div class="beat-body"><div class="spoken"><p>فانت شو بتبيع: وقتك… ولا إشي بيشتغل بدونك؟</p></div><div class="dir"><span class="ost">10/10</span></div></div></div>
+  <div class="extra">
+    <div class="box"><h3>الكابشن <button class="copy" type="button" data-target="cap10">نسخ</button></h3>
+      <div id="cap10"><p>الشغّيل والكسلان بنفس الفريق بياخذوا نفس الراتب، لأنك مش بتبيع شغل… بتبيع وقت.
+انت شو بتبيع؟ 👇</p><p class="tags">#دروس_الأب_الغني #الأب_الغني_والأب_الفقير #روبرت_كيوساكي #ثقافة_مالية #دخل_إضافي #ريلز #صناعة_محتوى</p></div></div>
+    <div class="box"><h3>ملاحظات تصوير</h3><ul><li>آخر حلقة بالسلسلة: بالتعليق المثبّت اسأل الناس إذا بدهم جزء ثاني من الكتاب.</li><li>اذكر قناة دوباميكافين بالتعليق كمصدر الشرح.</li></ul></div>
+  </div>
+</article>
+  <footer>المدة محسوبة على 2.4 كلمة بالثانية. الأرقام والقصص من نص الفيديوهات الأصلية.</footer>
+</div>
+<script>
+(function(){
+  var b=document.body, rd=document.getElementById('read'), plus=document.getElementById('plus'), minus=document.getElementById('minus');
+  var size=0;
+  function apply(){document.documentElement.style.setProperty('--spoken-scale',size);
+    document.querySelectorAll('.spoken').forEach(function(s){s.style.fontSize='calc(var(--spoken) + '+(size*0.2)+'rem)'})}
+  rd.addEventListener('click',function(){var on=b.classList.toggle('read');rd.setAttribute('aria-pressed',on);try{localStorage.setItem('reels-read',on?'1':'')}catch(e){}});
+  plus.addEventListener('click',function(){if(size<4){size++;apply()}});
+  minus.addEventListener('click',function(){if(size>-2){size--;apply()}});
+  try{if(localStorage.getItem('reels-read')){b.classList.add('read');rd.setAttribute('aria-pressed','true')}}catch(e){}
+  document.querySelectorAll('.copy').forEach(function(btn){btn.addEventListener('click',function(){
+    var t=document.getElementById(btn.dataset.target).innerText;
+    function done(){var o=btn.textContent;btn.textContent='تم النسخ';setTimeout(function(){btn.textContent=o},1500)}
+    if(navigator.clipboard){navigator.clipboard.writeText(t).then(done,function(){sel()})}else{sel()}
+    function sel(){var r=document.createRange();r.selectNodeContents(document.getElementById(btn.dataset.target));var s=getSelection();s.removeAllRanges();s.addRange(r)}
+  })});
+})();
+</script>
+</body>
+</html>

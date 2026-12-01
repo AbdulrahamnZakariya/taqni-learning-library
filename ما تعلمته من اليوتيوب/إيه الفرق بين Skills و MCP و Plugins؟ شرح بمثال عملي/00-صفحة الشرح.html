@@ -1,0 +1,459 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>حقيبة المهارة والتوصيلة والإضافة</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap">
+<style>
+/* Layout: a printed training manual. One reading column; the agenda and comparison tables are the only wide moments. */
+:root{
+  --bg:#F4EFE6; --surface:#FBF8F2; --fg:#13251F; --muted:#5E6A62; --line:#E3D9C6;
+  --accent:#13553F; --accent-2:#1D6B52; --accent-soft:#DCEBE3;
+  --warm:#9A6A0C; --warm-soft:#F7E9C6; --gold:#E5A91B;
+  --serif:"Times New Roman",Amiri,Times,serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0E1A16; --surface:#15241F; --fg:#F1EBDF; --muted:#A9B3AA; --line:#263A32;
+  --accent:#6FD0A8; --accent-2:#4FB88E; --accent-soft:#173A2E; --warm:#F0B93A; --warm-soft:#3A2F14; --gold:#F0B93A; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0E1A16; --surface:#15241F; --fg:#F1EBDF; --muted:#A9B3AA; --line:#263A32;
+  --accent:#6FD0A8; --accent-2:#4FB88E; --accent-soft:#173A2E; --warm:#F0B93A; --warm-soft:#3A2F14; --gold:#F0B93A; color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--serif);font-size:19px;line-height:1.85}
+.wrap{max-width:820px;margin:0 auto;padding-block:48px 80px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  display:flex;flex-direction:column;gap:64px}
+h1,h2,h3,h4{font-family:var(--serif);text-wrap:balance;line-height:1.35;margin:0}
+h1{font-size:clamp(2rem,5.5vw,2.8rem)}
+h2{font-size:1.55rem;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+h2 .no{font-size:.85rem;color:var(--muted);font-weight:400;font-variant-numeric:tabular-nums}
+h3{font-size:1.2rem}
+h4{font-size:1rem;color:var(--accent)}
+p{margin:0}
+a{color:var(--accent)}
+a:focus-visible,summary:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+section{display:flex;flex-direction:column;gap:18px}
+.sub{color:var(--muted);font-size:.95rem}
+.ts{font-size:.8rem;direction:ltr;display:inline-block;padding:0 8px;border-radius:4px;background:var(--accent-soft);
+  color:var(--accent);text-decoration:none;vertical-align:middle;white-space:nowrap;font-variant-numeric:tabular-nums}
+.ts:hover{text-decoration:underline}
+.en{direction:ltr;unicode-bidi:isolate;font-style:italic;color:var(--muted)}
+
+/* cover */
+.cover{display:flex;flex-direction:column;gap:16px;border-bottom:2px solid var(--accent);padding-bottom:28px}
+.eyebrow{font-size:.85rem;color:var(--muted);letter-spacing:.02em}
+.lead{font-size:1.2rem}
+.credit{display:flex;flex-wrap:wrap;gap:6px 18px;color:var(--muted);font-size:.92rem}
+
+/* kit card */
+.card-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--line);border-radius:10px;background:var(--surface);overflow:hidden}
+.card-grid div{padding:14px 16px;border-bottom:1px solid var(--line);border-left:1px solid var(--line);display:flex;flex-direction:column;gap:2px;min-width:0}
+.card-grid dt{font-size:.8rem;color:var(--muted)}
+.card-grid dd{margin:0;font-weight:700}
+
+/* objectives */
+ol.obj{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px}
+ol.obj li{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:baseline}
+.bloom{font-size:.78rem;padding:1px 10px;border-radius:99px;background:var(--accent-soft);color:var(--accent);white-space:nowrap}
+
+/* tables */
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:.95rem}
+th,td{padding:11px 14px;text-align:right;vertical-align:top;border-bottom:1px solid var(--line)}
+tr:last-child td{border-bottom:0}
+thead th{background:var(--accent-soft);color:var(--accent);font-weight:700}
+td.num{font-variant-numeric:tabular-nums;white-space:nowrap;direction:ltr;text-align:right}
+tfoot td{font-weight:700;border-top:2px solid var(--line)}
+
+/* questions */
+ol.q{margin:0;padding-inline-start:22px;display:flex;flex-direction:column;gap:8px}
+details{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:12px 16px}
+details + details{margin-top:10px}
+summary{cursor:pointer;font-weight:700}
+details p{margin-top:8px;color:var(--fg)}
+details .why{color:var(--muted);font-size:.93rem}
+
+/* modules */
+.module{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:22px;display:flex;flex-direction:column;gap:14px}
+.module header{display:flex;flex-direction:column;gap:4px}
+.module .tag{font-size:.82rem;color:var(--muted)}
+.opener{font-size:1.08rem;color:var(--accent);font-weight:700}
+.analogy{border-right:3px solid var(--warm);background:var(--warm-soft);padding:10px 14px;border-radius:6px}
+.analogy b{color:var(--warm)}
+.box{display:flex;flex-direction:column;gap:6px;min-width:0}
+.activity{border:1px dashed var(--accent-2);border-radius:8px;padding:12px 14px}
+.trainer-note{font-size:.92rem;color:var(--muted);border-top:1px solid var(--line);padding-top:10px}
+ul.tight{margin:0;padding-inline-start:20px;display:flex;flex-direction:column;gap:4px}
+.addon{font-size:.82rem;padding:1px 8px;border-radius:4px;background:var(--warm-soft);color:var(--warm);margin-inline-end:6px}
+
+/* diagram */
+figure{margin:0;display:flex;flex-direction:column;gap:8px}
+figure svg{width:100%;height:auto;max-width:100%}
+figcaption{font-size:.9rem;color:var(--muted);text-align:center}
+
+/* transfer */
+.task{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:start;padding:10px 0;border-bottom:1px solid var(--line)}
+.task input{width:20px;height:20px;margin-top:6px;accent-color:var(--accent)}
+.task label{cursor:pointer}
+.task input:checked + label{text-decoration:line-through;color:var(--muted)}
+
+/* references */
+.refs{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ref{display:flex;gap:12px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px;text-decoration:none;color:var(--fg);min-width:0}
+.ref:hover{border-color:var(--accent)}
+.ref img,.ref .mono{width:28px;height:28px;border-radius:6px;flex:none}
+.ref .mono{display:grid;place-items:center;background:var(--accent-soft);color:var(--accent);font-weight:700}
+.ref span{display:flex;flex-direction:column;min-width:0}
+.ref small{color:var(--muted);font-size:.85rem}
+
+/* trainer guide */
+.guide{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.guide > div{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:8px;min-width:0}
+footer{color:var(--muted);font-size:.85rem;border-top:1px solid var(--line);padding-top:18px}
+
+
+/* brand bar (تقني واعي) */
+.brandbar{display:flex;align-items:center;gap:12px;justify-content:space-between;flex-wrap:wrap}
+.brandbar .who{display:flex;align-items:center;gap:12px}
+.brandbar svg{width:40px;height:40px;flex:none}
+.brandbar b{display:block;font-size:1.15rem;line-height:1.2}
+.brandbar small{color:var(--muted);font-size:.88rem}
+.brandbar .kind{font-size:.82rem;padding:1px 12px;border-radius:99px;background:var(--warm-soft);color:var(--warm)}
+.cover{border-bottom-color:var(--gold)!important}
+h2 .no{color:var(--warm)!important;font-weight:700!important}
+footer .fb{display:flex;align-items:center;gap:8px;color:var(--fg);font-weight:700;margin-bottom:6px}
+footer .fb svg{width:22px;height:22px}
+
+@media (max-width:640px){
+  .card-grid{grid-template-columns:1fr 1fr}
+  .refs,.guide{grid-template-columns:1fr}
+  .module{padding:16px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="brandbar"><div class="who"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="تقني واعي"><rect width="64" height="64" rx="14" fill="#13553F"/><rect x="15.75" y="15.75" width="32.5" height="32.5" rx="7.5" fill="none" stroke="#F5F1EA" stroke-width="5"/><rect x="26.9" y="22.5" width="5.6" height="19" rx="1.5" fill="#E5A91B"/></svg><div><b>تقني واعي</b><small>إعداد وتقديم: م. عبدالرحمن زكريا</small></div></div><span class="kind">حقيبة تدريبية</span></div>
+
+<!-- 1. COVER -->
+<header class="cover" id="cover">
+  <span class="eyebrow">حقيبة تدريبية · مكتبة التعلم من اليوتيوب</span>
+  <h1>المهارة والتوصيلة والإضافة: كيف يخرج الذكاء الاصطناعي من صندوق المحادثة</h1>
+  <p class="lead">النموذج وحده موظف ذكي في غرفة مغلقة. ليؤدي عملاً حقيقياً يحتاج ثلاثة أشياء: <strong>دفتر إجراءات</strong> يعلّمه طريقتك، و<strong>توصيلة</strong> تصله بأدواتك، و<strong>حقيبة</strong> تجمع الاثنين لمهمة كاملة.</p>
+  <div class="credit">
+    <span>المصدر: «إيه الفرق بين Skills و MCP و Plugins؟ شرح بمثال عملي»</span>
+    <span>قناة كود بالكلام (Code Bel Kalam)</span><span>6:14 دقيقة</span><span>1 نوفمبر 2026</span>
+    <a href="https://youtu.be/I9U8P4l5R04" target="_blank" rel="noopener">شاهد الفيديو</a>
+  </div>
+</header>
+
+<!-- 2. KIT CARD -->
+<section id="kit-card">
+  <h2><span class="no">01</span>بطاقة الحقيبة</h2>
+  <dl class="card-grid">
+    <div><dt>الفئة المستهدفة</dt><dd>مستخدمو أدوات الذكاء الاصطناعي في العمل</dd></div>
+    <div><dt>المستوى</dt><dd>مبتدئ إلى متوسط</dd></div>
+    <div><dt>المدة</dt><dd>75 دقيقة</dd></div>
+    <div><dt>المتطلبات المسبقة</dt><dd>استخدام محادثة ذكاء اصطناعي ولو مرة</dd></div>
+    <div><dt>الأدوات</dt><dd>حساب Claude + بريد تجريبي</dd></div>
+    <div><dt>أسلوب التقديم</dt><dd>حضوري أو عن بُعد، تطبيقي</dd></div>
+  </dl>
+</section>
+
+<!-- 3. OBJECTIVES -->
+<section id="objectives">
+  <h2><span class="no">02</span>الأهداف التعليمية</h2>
+  <p class="sub">في نهاية الجلسة يستطيع المتدرب أن:</p>
+  <ol class="obj">
+    <li><span class="bloom">تذكّر</span><span><strong>يعرّف</strong> المهارة (Skill) والتوصيلة (Connector) والمعيار (MCP) والإضافة (Plugin) بجملة واحدة لكل منها.</span></li>
+    <li><span class="bloom">فهم</span><span><strong>يميّز</strong> بين المفاهيم الأربعة بتصنيف 6 مواقف عملية، بدقة 5 من 6 على الأقل.</span></li>
+    <li><span class="bloom">تطبيق</span><span><strong>يكتب</strong> مهارة قصيرة لمتابعة بريد جهة معينة، فيها خطوات واضحة وممنوعات صريحة.</span></li>
+    <li><span class="bloom">تحليل</span><span><strong>يقارن</strong> نتيجة الطلب نفسه بدون مهارة ومعها، ويحدد ما الذي تغيّر وسببه.</span></li>
+    <li><span class="bloom">تقييم</span><span><strong>يحكم</strong> على شاشة صلاحيات توصيلة، ويقرر هل يوافق عليها وما القيد الذي يضيفه.</span></li>
+  </ol>
+</section>
+
+<!-- 4. AGENDA -->
+<section id="agenda">
+  <h2><span class="no">03</span>خريطة الجلسة</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>الوقت</th><th>المحتوى</th><th>الأسلوب</th><th>الدقائق</th></tr></thead>
+    <tbody>
+      <tr><td class="num">0:00–0:05</td><td>افتتاح: قصة 33 رسالة + الاختبار القبلي</td><td>قصة، أسئلة</td><td class="num">5</td></tr>
+      <tr><td class="num">0:05–0:13</td><td>الوحدة 1: الموظف في الغرفة المغلقة</td><td>شرح، عرض</td><td class="num">8</td></tr>
+      <tr><td class="num">0:13–0:30</td><td>الوحدة 2: المهارة (دفتر الإجراءات)</td><td>شرح، نشاط كتابة</td><td class="num">17</td></tr>
+      <tr><td class="num">0:30–0:44</td><td>الوحدة 3: MCP والتوصيلة</td><td>عرض، نشاط تقييم</td><td class="num">14</td></tr>
+      <tr><td class="num">0:44–0:52</td><td>الوحدة 4: الإضافة (الحقيبة)</td><td>شرح، نشاط تصنيف</td><td class="num">8</td></tr>
+      <tr><td class="num">0:52–1:05</td><td>الوحدة 5: التجربة بدون مهارة ومعها</td><td>تطبيق عملي</td><td class="num">13</td></tr>
+      <tr><td class="num">1:05–1:10</td><td>الوحدة 6: الأمان والمفاتيح</td><td>نقاش</td><td class="num">5</td></tr>
+      <tr><td class="num">1:10–1:15</td><td>الاختبار البعدي + خطة نقل الأثر</td><td>تقييم</td><td class="num">5</td></tr>
+    </tbody>
+    <tfoot><tr><td colspan="3">المجموع</td><td class="num">75</td></tr></tfoot>
+  </table></div>
+</section>
+
+<!-- 5. PRE-TEST -->
+<section id="pre-test">
+  <h2><span class="no">04</span>اختبار قبلي</h2>
+  <p class="sub">ثلاث دقائق، بلا إجابات صحيحة أو خاطئة. الهدف أن يعرف المدرب نقطة البداية.</p>
+  <ol class="q">
+    <li>لو طلبت من محادثة الذكاء الاصطناعي «تابع بريدي»، ماذا تتوقع أن يحدث؟ ولماذا؟</li>
+    <li>هل سمعت بكلمة MCP أو Plugin من قبل؟ ماذا تظن معناها؟</li>
+    <li>ما المهمة التي تشرحها للذكاء الاصطناعي كل مرة من جديد؟</li>
+  </ol>
+</section>
+
+<!-- 6. MODULES -->
+<section id="modules">
+  <h2><span class="no">05</span>الوحدات</h2>
+
+  <figure>
+    <svg viewBox="0 0 720 300" role="img" aria-labelledby="dg-t">
+      <title id="dg-t">النموذج في المنتصف، يقرأ من رف المهارات ويتصل بالأدوات عبر MCP، والإضافة تجمع الكل</title>
+      <rect x="10" y="10" width="700" height="280" rx="18" fill="none" stroke="var(--warm)" stroke-width="2" stroke-dasharray="8 6"/>
+      <text x="690" y="40" text-anchor="end" font-size="17" fill="var(--warm)" font-family="Times New Roman, Amiri, serif" font-weight="700">الإضافة (Plugin) = الحقيبة التي تجمع الكل</text>
+      <rect x="275" y="110" width="170" height="90" rx="12" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
+      <text x="360" y="150" text-anchor="middle" font-size="20" fill="var(--accent)" font-family="Times New Roman, Amiri, serif" font-weight="700">النموذج</text>
+      <text x="360" y="178" text-anchor="middle" font-size="14" fill="var(--muted)" font-family="Times New Roman, Amiri, serif">الموظف خلف الشباك</text>
+      <rect x="500" y="80" width="180" height="160" rx="10" fill="var(--surface)" stroke="var(--line)" stroke-width="2"/>
+      <text x="590" y="108" text-anchor="middle" font-size="16" fill="var(--fg)" font-family="Times New Roman, Amiri, serif" font-weight="700">رف المهارات (Skills)</text>
+      <rect x="520" y="122" width="26" height="100" rx="3" fill="var(--accent-2)"/>
+      <rect x="552" y="122" width="26" height="100" rx="3" fill="var(--warm)"/>
+      <rect x="584" y="122" width="26" height="100" rx="3" fill="var(--accent)"/>
+      <rect x="616" y="122" width="26" height="100" rx="3" fill="var(--muted)"/>
+      <line x1="500" y1="160" x2="445" y2="160" stroke="var(--muted)" stroke-width="2" stroke-dasharray="4 4"/>
+      <text x="472" y="150" text-anchor="middle" font-size="12" fill="var(--muted)" font-family="Times New Roman, Amiri, serif">يقرأ العناوين</text>
+      <rect x="40" y="80" width="170" height="160" rx="10" fill="var(--surface)" stroke="var(--line)" stroke-width="2"/>
+      <text x="125" y="108" text-anchor="middle" font-size="16" fill="var(--fg)" font-family="Times New Roman, Amiri, serif" font-weight="700">المكاتب الأخرى</text>
+      <rect x="60" y="125" width="130" height="36" rx="6" fill="var(--bg)" stroke="var(--line)"/>
+      <text x="125" y="149" text-anchor="middle" font-size="15" fill="var(--fg)" font-family="Times New Roman, Amiri, serif">Gmail</text>
+      <rect x="60" y="175" width="130" height="36" rx="6" fill="var(--bg)" stroke="var(--line)"/>
+      <text x="125" y="199" text-anchor="middle" font-size="15" fill="var(--fg)" font-family="Times New Roman, Amiri, serif">Google Drive</text>
+      <line x1="190" y1="143" x2="275" y2="150" stroke="var(--accent)" stroke-width="2.5"/>
+      <line x1="190" y1="193" x2="275" y2="170" stroke="var(--accent)" stroke-width="2.5"/>
+      <circle cx="232" cy="160" r="15" fill="var(--accent)"/>
+      <text x="232" y="165" text-anchor="middle" font-size="11" fill="var(--bg)" font-family="Times New Roman, Amiri, serif" font-weight="700">MCP</text>
+      <text x="232" y="262" text-anchor="middle" font-size="13" fill="var(--muted)" font-family="Times New Roman, Amiri, serif">كل خط = توصيلة (Connector)</text>
+    </svg>
+    <figcaption>الصورة الكاملة: المكتب، والموظف، ورف الدفاتر، والفيشة الموحدة، والحقيبة.</figcaption>
+  </figure>
+
+  <article class="module">
+    <header><span class="tag">الوحدة 1 · 8 دقائق · الهدف 1</span><h3>الموظف في الغرفة المغلقة</h3></header>
+    <p class="opener">لماذا لم يستطع الذكاء الاصطناعي قراءة بريدي رغم أنه «ذكي»؟</p>
+    <div class="box">
+      <h4>الشرح</h4>
+      <p>المحادثة العادية لا ترى بريدك ولا ملفاتك. حين طُلب منها متابعة الرسائل، بحثت عن طريقة للوصول، فاقترحت ربط Gmail. النموذج وحده لا يعرف أين بياناتك ولا كيف تريد ترتيبها.</p>
+    </div>
+    <div class="analogy"><b>التشبيه من الفيديو:</b> المكتب. الشباك هو المحادثة، والموظف خلف الشباك هو النموذج. موظف ممتاز، لكن ينقصه ثلاثة أشياء: أن يعرف طريقة العمل عندنا، وأن يصل إلى المكاتب الأخرى، وأن يستلم عُدّة جاهزة لكل مهمة.</div>
+    <div class="box"><h4>من الفيديو</h4>
+      <p>الجملة نفسها في محادثة غير موصولة <a class="ts" href="https://youtu.be/I9U8P4l5R04?t=49" target="_blank" rel="noopener">0:49</a> · الاحتياجات الثلاثة <a class="ts" href="https://youtu.be/I9U8P4l5R04?t=79" target="_blank" rel="noopener">1:19</a></p></div>
+    <div class="activity"><h4>نشاط (3 دقائق)</h4><p>اكتب مهمة واحدة من عملك، ثم حدد: ما الذي يحتاج النموذج أن <em>يعرفه</em>؟ وما الذي يحتاج أن <em>يصل إليه</em>؟</p></div>
+    <p><strong>تحقق سريع:</strong> ما الأشياء الثلاثة التي تنقص الموظف؟</p>
+    <p class="trainer-note"><strong>ملاحظة للمدرب:</strong> كثيرون يظنون أن المشكلة في «ذكاء» النموذج. ركّز على أن المشكلة في الوصول والتعليمات، لا في الذكاء.</p>
+  </article>
+
+  <article class="module">
+    <header><span class="tag">الوحدة 2 · 17 دقيقة · الأهداف 1 و3</span><h3>المهارة (Skill): دفتر الإجراءات</h3></header>
+    <p class="opener">ما المهمة التي شرحتها للذكاء الاصطناعي ثلاث مرات هذا الشهر؟</p>
+    <div class="box">
+      <h4>الشرح</h4>
+      <p>المهارة ملف تعليمات تكتبه مرة واحدة، تشرح فيه كيف تُنجز مهمة معينة. بعدها يرجع النموذج إلى الملف وحده كلما جاءت المهمة، دون أن تذكّره.</p>
+      <p>ملف المهارة كلام عادي، بلا سطر برمجة واحد. وفيه نوعان من التعليمات: <strong>افعل</strong> (الخطوات) و<strong>لا تفعل</strong> (الممنوعات).</p>
+    </div>
+    <div class="analogy"><b>التشبيه من الفيديو:</b> رف عليه دفاتر إجراءات، وعلى ظهر كل دفتر عنوان صغير: «متابعة مرسل»، «الرد على الرسائل»، «تقرير الأسبوع». الموظف لا يقرأ الدفاتر كلها كل مرة. ينظر إلى العناوين فقط، ثم يسحب الدفتر المناسب ويتبعه خطوة خطوة. لهذا يمكن أن تملك دفاتر كثيرة دون أن تزدحم ذاكرته.</div>
+    <div class="box"><h4>من الفيديو: مهارة «متابعة مرسل» (Sender Tracker)</h4>
+      <ul class="tight">
+        <li>قسّم الرسائل إلى أربع مجموعات.</li>
+        <li>اكتب بجانب كل رسالة موعدها وتكلفتها.</li>
+        <li>رتّبها من الأقرب موعداً.</li>
+        <li>اترك خانة فارغة لقراري.</li>
+        <li><strong>ممنوع:</strong> لا ترد، ولا تحذف. أنت تقرأ فقط.</li>
+      </ul>
+      <p>الرف والعناوين <a class="ts" href="https://youtu.be/I9U8P4l5R04?t=105" target="_blank" rel="noopener">1:45</a> · رفع المهارة وفحص الأمان <a class="ts" href="https://youtu.be/I9U8P4l5R04?t=128" target="_blank" rel="noopener">2:08</a> · متى تصنع مهارة <a class="ts" href="https://youtu.be/I9U8P4l5R04?t=154" target="_blank" rel="noopener">2:34</a></p>
+    </div>
+    <p><strong>القاعدة:</strong> إذا وجدت نفسك تشرح الشيء نفسه للمرة الثالثة، فمكانه مهارة.</p>
+    <div class="activity"><h4>نشاط (10 دقائق)</h4><p>اكتب مهارة من 6 أسطر لمتابعة رسائل جهة تصلك منها رسائل كثيرة: 4 خطوات + سطران «ممنوع». استخدم القالب في مجلد «برومبتات وقوالب جاهزة».</p></div>
+    <p><strong>تحقق سريع:</strong> لماذا لا تزدحم ذاكرة النموذج مع دفاتر كثيرة؟</p>
+    <p class="trainer-note"><span class="addon">إضافة من المدرب</span>العنوان على ظهر الدفتر هو «الوصف» (description). النموذج يقرأ كل العناوين مع كل رسالة، لذلك عشرات المهارات غير المستخدمة تستهلك جزءاً من المساحة. ناقش هذا مع المتدربين، وارجع إلى <a href="../وقّف تنزيل Skills لـ Claude (شوف هاد أول)/00-صفحة الشرح.html">صفحة «وقّف تنزيل Skills»</a> في المكتبة.</p>
+  </article>
+
+  <article class="module">
+    <header><span class="tag">الوحدة 3 · 14 دقيقة · الأهداف 1 و5</span><h3>MCP والتوصيلة (Connector): الفيشة الموحدة</h3></header>
+    <p class="opener">لو كان لكل جهاز في بيتك فيشة بشكل مختلف، كم محوّلاً ستحتاج؟</p>
+    <div class="box">
+      <h4>الشرح</h4>
+      <p><strong>MCP</strong> معيار موحّد لربط النموذج بالأدوات. أي أداة تلتزم به يستطيع أي نموذج يدعمه أن يتصل بها.</p>
+      <p><strong>التوصيلة (Connector)</strong> خط جاهز يصلك بمكان محدد، مثل Gmail أو Google Drive، ويعمل عبر MCP.</p>
+      <p>MCP ليس خاصاً بشركة واحدة. تستخدمه برامج مختلفة مثل Claude وChatGPT، فما تتعلمه هنا ينفعك في غيرها.</p>
+    </div>
+    <div class="analogy"><b>التشبيه من الفيديو:</b> قديماً كان لكل مكتب فيشة مختلفة، وكل توصيلة تحتاج من يصنعها خصيصاً. فاتفقوا على فيشة واحدة موحّدة. هذه الفيشة هي MCP، والخط الذي يصلك بمكتب معيّن هو التوصيلة.</div>
+    <div class="box"><h4>من الفيديو: شاشة الصلاحيات</h4>
+      <p>عند ربط Gmail ظهرت شاشة تقول ما الذي سيستطيع فعله: قراءة الرسائل، وكتابة مسودات، و<strong>إرسال رسائل</strong> أيضاً. اقرأها قبل أن توافق. الموافقة تشبه إعطاء الموظف مفتاح مكتبك.</p>
+      <p>الفيشة الموحدة <a class="ts" href="https://youtu.be/I9U8P4l5R04?t=174" target="_blank" rel="noopener">2:54</a> · ربط Gmail <a class="ts" href="https://youtu.be/I9U8P4l5R04?t=195" target="_blank" rel="noopener">3:15</a> · الصلاحيات <a class="ts" href="https://youtu.be/I9U8P4l5R04?t=206" target="_blank" rel="noopener">3:26</a></p>
+    </div>
+    <div class="activity"><h4>نشاط (6 دقائق)</h4><p>اعرض شاشة صلاحيات أي توصيلة. يكتب كل متدرب: ما الصلاحية التي لا يحتاجها لمهمته؟ وما السطر الذي سيضيفه في المهارة ليقيّدها؟</p></div>
+    <p><strong>تحقق سريع:</strong> ما الفرق بين MCP والتوصيلة في جملة؟</p>
+    <p class="trainer-note"><strong>ملاحظة للمدرب:</strong> الخلط الأشهر: «MCP هو Gmail». صحّحه بالتشبيه: MCP شكل الفيشة، وGmail هو المكتب، والتوصيلة هي السلك بينهما.</p>
+  </article>
+
+  <article class="module">
+    <header><span class="tag">الوحدة 4 · 8 دقائق · الهدفان 1 و2</span><h3>الإضافة (Plugin): الحقيبة الجاهزة</h3></header>
+    <p class="opener">لماذا تشتري «طقم أدوات» بدل شراء كل أداة وحدها؟</p>
+    <div class="box">
+      <h4>الشرح</h4>
+      <p>الإضافة ليست شيئاً جديداً. هي حقيبة تجمع ما شرحناه: مهارات وتوصيلات جاهزة لمهمة معينة، مثل المبيعات أو التسويق. بدلاً من جمعها واحدة واحدة، تركّب الحقيبة مرة واحدة.</p>
+    </div>
+    <div class="analogy"><b>التشبيه من الفيديو:</b> حقيبة تصل إلى المكتب جاهزة لعمل معيّن. تفتحها فتجد فيها دفاتر إجراءات (مهارات) وخطوطاً جاهزة للمكاتب (توصيلات).</div>
+    <div class="box"><h4>من الفيديو</h4>
+      <p>إضافة لبناء مواقع الشرح والتوثيق: <strong>مهارة واحدة وتوصيلتان</strong>. وفي ملفاتها مجلد للمهارات وملف للتوصيلات. <a class="ts" href="https://youtu.be/I9U8P4l5R04?t=230" target="_blank" rel="noopener">3:50</a> <a class="ts" href="https://youtu.be/I9U8P4l5R04?t=255" target="_blank" rel="noopener">4:15</a></p>
+    </div>
+    <div class="activity"><h4>نشاط تصنيف (4 دقائق)</h4><p>صنّف كل عنصر: مهارة، توصيلة، MCP، أم إضافة؟ «قالب عرض سعر» · «ربط Google Drive» · «حزمة التسويق» · «المعيار الذي تفهمه كل الأدوات» · «تعليمات كتابة تقرير الأسبوع» · «ربط Slack».</p></div>
+    <p><strong>تحقق سريع:</strong> مم تتكون الإضافة؟</p>
+    <p class="trainer-note"><strong>ملاحظة للمدرب:</strong> الإضافة تفيد عند البدء، لكنها قد تجلب مهارات كثيرة لا تحتاجها. علّم المتدربين أن يفتحوا الحقيبة ويروا ما بداخلها قبل تركيبها.</p>
+  </article>
+
+  <article class="module">
+    <header><span class="tag">الوحدة 5 · 13 دقيقة · الهدف 4</span><h3>التجربة: الطلب نفسه بدون مهارة ومعها</h3></header>
+    <p class="opener">إذا كانت التوصيلة تعمل في المرتين، فما الذي سيتغير؟</p>
+    <div class="tbl"><table>
+      <thead><tr><th>بدون المهارة</th><th>مع المهارة</th></tr></thead>
+      <tbody>
+        <tr><td>وجد الرسائل</td><td>فتح ملف المهارة وقرأه أولاً</td></tr>
+        <tr><td>قسّمها على مزاجه</td><td>بدأ بسطر واحد: رسالة واحدة تحتاج قراري، وأقرب موعد اليوم</td></tr>
+        <tr><td>لا يوجد موعد بجانب أي رسالة</td><td>بجانب كل ندوة موعدها، والفائت مكتوب «فات»</td></tr>
+        <tr><td>—</td><td>خانة القرار فارغة تنتظرني</td></tr>
+      </tbody>
+    </table></div>
+    <p><strong>الخلاصة:</strong> التوصيلة أوصلته إلى البريد. والمهارة جعلته يعمل بطريقتي. <a class="ts" href="https://youtu.be/I9U8P4l5R04?t=279" target="_blank" rel="noopener">4:39</a> <a class="ts" href="https://youtu.be/I9U8P4l5R04?t=306" target="_blank" rel="noopener">5:06</a></p>
+    <div class="activity"><h4>تطبيق عملي (10 دقائق)</h4><p>بريد تجريبي موصول. أرسل الجملة نفسها مرتين: مرة بدون مهارتك، ومرة معها. اكتب ثلاثة فروق لاحظتها.</p></div>
+    <p><strong>تحقق سريع:</strong> أيهما يوصل، وأيهما يعلّم؟</p>
+    <p class="trainer-note"><span class="addon">إضافة من المدرب</span>استخدم بريداً تجريبياً في القاعة، لا بريد المتدربين الشخصي.</p>
+  </article>
+
+  <article class="module">
+    <header><span class="tag">الوحدة 6 · 5 دقائق · الهدف 5</span><h3>الأمان: كل تركيب مفتاح</h3></header>
+    <p class="opener">لمن تعطي مفتاح مكتبك؟</p>
+    <div class="box">
+      <p>صاحب الفيديو ربط بريده الشخصي، والصلاحيات تسمح بالإرسال. فكتب في المهارة أن يقرأ فقط. كل مهارة أو توصيلة أو إضافة تركّبها تشبه إعطاء شخص مفتاحاً. ركّب فقط من مصدر تعرفه. <a class="ts" href="https://youtu.be/I9U8P4l5R04?t=310" target="_blank" rel="noopener">5:10</a></p>
+    </div>
+    <div class="activity"><h4>نقاش (4 دقائق)</h4><p>ما أخطر صلاحية رأيتها اليوم؟ وكيف تقيّدها بسطر واحد في المهارة؟</p></div>
+    <p class="trainer-note"><strong>ملاحظة للمدرب:</strong> السطر المكتوب في المهارة تعليمات للنموذج، وليس قفلاً تقنياً. الحماية الأقوى أن تختار أقل صلاحية ممكنة عند الربط.</p>
+  </article>
+</section>
+
+<!-- 7. COMPARE -->
+<section id="compare">
+  <h2><span class="no">06</span>جدول المقارنة</h2>
+  <div class="tbl"><table>
+    <thead><tr><th></th><th>المهارة Skill</th><th>التوصيلة Connector</th><th>MCP</th><th>الإضافة Plugin</th></tr></thead>
+    <tbody>
+      <tr><th>التشبيه</th><td>دفتر إجراءات على رف</td><td>خط إلى مكتب معيّن</td><td>الفيشة الموحّدة</td><td>حقيبة جاهزة</td></tr>
+      <tr><th>تجيب عن</th><td>كيف يعمل؟</td><td>إلى أين يصل؟</td><td>كيف يتصل أي شيء بأي شيء؟</td><td>ماذا أركّب دفعة واحدة؟</td></tr>
+      <tr><th>شكلها</th><td>ملف نصي</td><td>ربط بحساب</td><td>معيار مفتوح</td><td>مجلد يضم مهارات وتوصيلات</td></tr>
+      <tr><th>مثال</th><td>متابعة مرسل</td><td>Gmail، Drive</td><td>يعمل في Claude وChatGPT</td><td>إضافة مواقع التوثيق</td></tr>
+      <tr><th>انتبه إلى</th><td>ما بداخل الملف</td><td>شاشة الصلاحيات</td><td>—</td><td>كل ما بداخل الحقيبة</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<!-- 8. GLOSSARY -->
+<section id="glossary">
+  <h2><span class="no">07</span>المصطلحات</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>المصطلح</th><th>بالعربية</th><th>التعريف</th></tr></thead>
+    <tbody>
+      <tr><td><span class="en">Model</span></td><td>النموذج</td><td>العقل الذي يفهم ويكتب، ويعمل خلف المحادثة.</td></tr>
+      <tr><td><span class="en">Skill</span></td><td>المهارة</td><td>ملف تعليمات يشرح طريقة إنجاز مهمة، يُكتب مرة ويُستخدم تلقائياً.</td></tr>
+      <tr><td><span class="en">Description</span></td><td>الوصف</td><td>العنوان على ظهر الدفتر، يحدد متى تُستخدم المهارة.</td></tr>
+      <tr><td><span class="en">MCP</span></td><td>بروتوكول سياق النموذج</td><td>معيار مفتوح لربط النماذج بالأدوات والبيانات.</td></tr>
+      <tr><td><span class="en">Connector</span></td><td>التوصيلة</td><td>ربط جاهز بخدمة معينة يعمل عبر MCP.</td></tr>
+      <tr><td><span class="en">Plugin</span></td><td>الإضافة</td><td>حزمة تجمع مهارات وتوصيلات لمهمة واحدة.</td></tr>
+      <tr><td><span class="en">Permissions</span></td><td>الصلاحيات</td><td>ما يُسمح للنموذج بفعله داخل الخدمة الموصولة.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<!-- 9. POST-TEST -->
+<section id="post-test">
+  <h2><span class="no">08</span>الاختبار البعدي</h2>
+  <p class="sub">اضغط على السؤال لرؤية الإجابة والسبب.</p>
+  <div>
+    <details><summary>1. ربطت Gmail لكن النتائج مرتبة بطريقة لا تريدها. ماذا ينقصك؟</summary><p>مهارة.</p><p class="why">التوصيلة أوصلت النموذج إلى البريد، لكن طريقة الترتيب تأتي من المهارة.</p></details>
+    <details><summary>2. «المعيار الذي يجعل أي أداة تتصل بأي نموذج يدعمه». ما هو؟</summary><p>MCP.</p><p class="why">هو الفيشة الموحّدة، وليس خدمة بعينها.</p></details>
+    <details><summary>3. حزمة فيها مهارتان وثلاث توصيلات لفريق المبيعات. ما اسمها؟</summary><p>إضافة (Plugin).</p><p class="why">الإضافة حقيبة تجمع المهارات والتوصيلات.</p></details>
+    <details><summary>4. متى تصنع مهارة جديدة؟</summary><p>عندما تشرح الشيء نفسه للمرة الثالثة.</p><p class="why">التكرار علامة على أن الشرح يستحق أن يُكتب مرة ويُحفظ.</p></details>
+    <details><summary>5. شاشة الصلاحيات تقول «قراءة، مسودات، إرسال» ومهمتك قراءة فقط. ماذا تفعل؟</summary><p>تقرأ الشاشة قبل الموافقة، وتكتب في المهارة «اقرأ فقط، لا ترد ولا تحذف»، وتختار أقل صلاحية تتيحها الخدمة.</p><p class="why">كل صلاحية مفتاح. أعطِ المفتاح الذي تحتاجه فقط.</p></details>
+    <details><summary>6. لماذا لا تزدحم ذاكرة النموذج مع رف عليه دفاتر كثيرة؟</summary><p>لأنه يقرأ العناوين فقط، ويفتح الدفتر المناسب عند الحاجة.</p><p class="why">لكن العناوين نفسها تُقرأ كل مرة، لذلك احذف الدفاتر التي لا تستخدمها.</p></details>
+  </div>
+</section>
+
+<!-- 10. TRANSFER -->
+<section id="transfer">
+  <h2><span class="no">09</span>خطة نقل الأثر (7 أيام)</h2>
+  <div>
+    <div class="task"><input type="checkbox" id="t1"><label for="t1"><strong>اليوم 1:</strong> اختر جهة تصلك منها رسائل كثيرة.</label></div>
+    <div class="task"><input type="checkbox" id="t2"><label for="t2"><strong>اليوم 2:</strong> اربط بريدك، واقرأ شاشة الصلاحيات كاملة قبل الموافقة.</label></div>
+    <div class="task"><input type="checkbox" id="t3"><label for="t3"><strong>اليوم 3:</strong> اكتب مهارة «متابعة مرسل» بخطواتك وممنوعاتك.</label></div>
+    <div class="task"><input type="checkbox" id="t4"><label for="t4"><strong>اليوم 4:</strong> جرّب الطلب نفسه بدون المهارة ومعها، وسجّل الفروق.</label></div>
+    <div class="task"><input type="checkbox" id="t5"><label for="t5"><strong>اليوم 5:</strong> صحّح خطأً واحداً في ملف المهارة، لا في المحادثة.</label></div>
+    <div class="task"><input type="checkbox" id="t6"><label for="t6"><strong>اليوم 6:</strong> افتح إضافة واحدة مركّبة عندك وصنّف ما بداخلها.</label></div>
+    <div class="task"><input type="checkbox" id="t7"><label for="t7"><strong>اليوم 7:</strong> اشرح الفرق بين المفاهيم الأربعة لشخص آخر في دقيقتين.</label></div>
+  </div>
+</section>
+
+<!-- 11. REFERENCES -->
+<section id="references">
+  <h2><span class="no">10</span>المصادر</h2>
+  <div class="refs">
+    <a class="ref" href="https://youtu.be/I9U8P4l5R04" target="_blank" rel="noopener"><img src="https://www.google.com/s2/favicons?domain=youtube.com&amp;sz=64" alt="" width="28" height="28" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'mono',textContent:'Y'}))"><span><b>YouTube · كود بالكلام</b><small>الفيديو الأصلي</small></span></a>
+    <a class="ref" href="https://modelcontextprotocol.io" target="_blank" rel="noopener"><img src="https://www.google.com/s2/favicons?domain=modelcontextprotocol.io&amp;sz=64" alt="" width="28" height="28" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'mono',textContent:'M'}))"><span><b>Model Context Protocol</b><small>الموقع الرسمي لمعيار MCP</small></span></a>
+    <a class="ref" href="https://www.anthropic.com/news/model-context-protocol" target="_blank" rel="noopener"><img src="https://www.google.com/s2/favicons?domain=anthropic.com&amp;sz=64" alt="" width="28" height="28" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'mono',textContent:'A'}))"><span><b>Anthropic</b><small>إعلان إطلاق MCP</small></span></a>
+    <a class="ref" href="https://docs.claude.com/en/docs/agents-and-tools/agent-skills/overview" target="_blank" rel="noopener"><img src="https://www.google.com/s2/favicons?domain=claude.com&amp;sz=64" alt="" width="28" height="28" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'mono',textContent:'C'}))"><span><b>Claude Docs · Skills</b><small>التوثيق الرسمي للمهارات</small></span></a>
+    <a class="ref" href="https://docs.claude.com/en/docs/claude-code/plugins" target="_blank" rel="noopener"><img src="https://www.google.com/s2/favicons?domain=claude.com&amp;sz=64" alt="" width="28" height="28" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'mono',textContent:'C'}))"><span><b>Claude Docs · Plugins</b><small>التوثيق الرسمي للإضافات</small></span></a>
+    <a class="ref" href="https://support.claude.com/en/articles/11175166-getting-started-with-custom-connectors-using-remote-mcp" target="_blank" rel="noopener"><img src="https://www.google.com/s2/favicons?domain=claude.com&amp;sz=64" alt="" width="28" height="28" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'mono',textContent:'C'}))"><span><b>Claude Help Center</b><small>البدء مع التوصيلات (Connectors)</small></span></a>
+  </div>
+</section>
+
+<!-- 12. TRAINER GUIDE -->
+<section id="trainer">
+  <h2><span class="no">11</span>دليل المدرب</h2>
+  <div class="guide">
+    <div><h4>قبل الجلسة</h4><ul class="tight">
+      <li>حساب Claude يعمل، وبريد تجريبي فيه 20 رسالة على الأقل من جهة واحدة.</li>
+      <li>مهارة «متابعة مرسل» جاهزة لعرض التجربة.</li>
+      <li>مقاطع الفيديو مفتوحة على التوقيتات المذكورة.</li>
+    </ul></div>
+    <div><h4>إدارة الوقت</h4><ul class="tight">
+      <li>الوحدة 2 هي قلب الجلسة. لا تختصر نشاط الكتابة.</li>
+      <li>إن ضاق الوقت، اختصر الوحدة 4 إلى نشاط التصنيف فقط.</li>
+    </ul></div>
+    <div><h4>أخطاء شائعة وتصحيحها</h4><ul class="tight">
+      <li>«MCP هو Gmail» ← MCP الفيشة، وGmail المكتب.</li>
+      <li>«الإضافة شيء جديد» ← هي حقيبة لما تعرفه أصلاً.</li>
+      <li>«سطر الممنوع يحميني تماماً» ← هو تعليمات، والحماية الأقوى أقل صلاحية.</li>
+    </ul></div>
+    <div><h4>أسئلة نقاش</h4><ul class="tight">
+      <li>ما المهمة التي تستحق مهارة في عملك؟</li>
+      <li>متى تفضّل إضافة جاهزة على بناء مهارتك؟</li>
+      <li>ما الصلاحية التي لن تعطيها أبداً؟</li>
+    </ul></div>
+    <div><h4>تقييم الأثر (Kirkpatrick)</h4><ul class="tight">
+      <li><strong>الانطباع:</strong> سؤال واحد في الختام: ما أوضح فكرة اليوم؟</li>
+      <li><strong>التعلّم:</strong> الاختبار القبلي مقابل البعدي.</li>
+      <li><strong>السلوك:</strong> إنجاز خطة الأيام السبعة.</li>
+      <li><strong>النتائج:</strong> وقت متابعة البريد أسبوعياً قبل وبعد.</li>
+    </ul></div>
+    <div><h4>ربط بمادة سابقة</h4><p>صفحة <a href="../وقّف تنزيل Skills لـ Claude (شوف هاد أول)/00-صفحة الشرح.html">«وقّف تنزيل Skills»</a> تكمل الوحدة 2: متى تحذف المهارات، وكيف تكتب وصفاً ضيقاً.</p></div>
+  </div>
+</section>
+
+<footer><div class="fb"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="تقني واعي"><rect width="64" height="64" rx="14" fill="#13553F"/><rect x="15.75" y="15.75" width="32.5" height="32.5" rx="7.5" fill="none" stroke="#F5F1EA" stroke-width="5"/><rect x="26.9" y="22.5" width="5.6" height="19" rx="1.5" fill="#E5A91B"/></svg>© تقني واعي</div>أُعدّت هذه الحقيبة من فيديو قناة «كود بالكلام» لأغراض التعلّم والتدريب. الأفكار والتشبيهات والتجربة لصاحب الفيديو. الفقرات المعلَّمة «إضافة من المدرب» من إعداد المكتبة.</footer>
+</div>
+</body>
+</html>

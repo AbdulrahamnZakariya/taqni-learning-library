@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="UTF-8"/>
+<meta name="viewport" content="width=1080, height=1920"/>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<style>
+@font-face{font-family:"TNR";src:url("assets/fonts/times.ttf");font-weight:400}
+@font-face{font-family:"TNR";src:url("assets/fonts/timesbd.ttf");font-weight:700}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#0d2620}
+#root{width:1080px;height:1920px;position:relative;overflow:hidden;font-family:"TNR";color:#efe6d2;direction:rtl;
+ background:radial-gradient(ellipse 1000px 1200px at 50% 45%,#1b4a3c,#0d2620 62%,#071712)}
+.scene{position:absolute;inset:0}
+.cam{position:absolute;inset:0;transform-origin:50% 45%}
+.title{position:absolute;left:130px;right:200px;text-align:center;font-weight:700;line-height:1.2}
+.title .tw{display:inline-block}
+.t1{font-size:84px;color:#efe6d2;text-shadow:0 6px 24px rgba(0,0,0,.45)}
+.t2{font-size:64px;color:#e3bd6a}
+.t3{font-size:104px;color:#e3bd6a;text-shadow:0 0 40px rgba(227,189,106,.35)}
+.hook{font-size:100px;color:#fff6e2;text-shadow:0 8px 30px rgba(0,0,0,.6)}
+.hook .tw:nth-child(odd){color:#e3bd6a}
+.it{position:absolute}
+.it .in{width:100%;height:100%;position:relative}
+.it svg{display:block;filter:drop-shadow(0 14px 18px rgba(0,0,0,.35))}
+.ilab{position:absolute;left:-80px;right:-80px;top:100%;margin-top:6px;text-align:center;font-size:42px;font-weight:700}
+.lbl{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-weight:700;text-align:center}
+.pt{position:absolute;border-radius:50%;background:#e3bd6a}
+.cap{position:absolute;left:140px;right:200px;top:1120px;text-align:center}
+.capin{font-size:56px;font-weight:700;line-height:1.35;text-shadow:0 4px 16px rgba(0,0,0,.7);background:rgba(7,23,18,.55);display:inline-block;padding:8px 26px;border-radius:18px}
+.w{display:inline-block}
+.vig{position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 58%,rgba(0,0,0,.5));pointer-events:none}
+</style></head><body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="{{D}}" data-width="1080" data-height="1920">
+<svg width="0" height="0" style="position:absolute"><defs><radialGradient id="glowg"><stop offset="0" stop-color="#f1d99a" stop-opacity=".55"/><stop offset="1" stop-color="#f1d99a" stop-opacity="0"/></radialGradient></defs></svg>
+<div id="particles" style="position:absolute;inset:0">{{PTS}}</div>
+{{SCENES}}
+<div id="captions" data-track-kind="captions" style="position:absolute;inset:0">
+{{CAPS}}</div>
+<div class="vig"></div>
+{{AUDIO}}
+</div>
+<script>
+window.__timelines = window.__timelines || {};
+const tl = gsap.timeline({paused:true});
+{{JS}}
+window.__timelines["main"] = tl;
+</script></body></html>
