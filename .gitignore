@@ -1,6 +1,6 @@
 # caches and build leftovers
-.hyperframes/cache/
-.hyperframes/artifacts/
+**/.hyperframes/cache/
+**/.hyperframes/artifacts/
 __pycache__/
 node_modules/
 *.tmp
