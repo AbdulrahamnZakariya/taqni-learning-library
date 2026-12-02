@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>الأصول والالتزامات</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap">
+<style>
+/* Layout: a printed training manual. One reading column; the agenda and comparison tables are the only wide moments. */
+:root{
+  --bg:#F4EFE6; --surface:#FBF8F2; --fg:#13251F; --muted:#5E6A62; --line:#E3D9C6;
+  --accent:#13553F; --accent-2:#1D6B52; --accent-soft:#DCEBE3;
+  --warm:#9A6A0C; --warm-soft:#F7E9C6; --gold:#E5A91B;
+  --serif:"Times New Roman",Amiri,Times,serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0E1A16; --surface:#15241F; --fg:#F1EBDF; --muted:#A9B3AA; --line:#263A32;
+  --accent:#6FD0A8; --accent-2:#4FB88E; --accent-soft:#173A2E; --warm:#F0B93A; --warm-soft:#3A2F14; --gold:#F0B93A; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0E1A16; --surface:#15241F; --fg:#F1EBDF; --muted:#A9B3AA; --line:#263A32;
+  --accent:#6FD0A8; --accent-2:#4FB88E; --accent-soft:#173A2E; --warm:#F0B93A; --warm-soft:#3A2F14; --gold:#F0B93A; color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--serif);font-size:19px;line-height:1.85}
+.wrap{max-width:820px;margin:0 auto;padding-block:48px 80px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  display:flex;flex-direction:column;gap:64px}
+h1,h2,h3,h4{font-family:var(--serif);text-wrap:balance;line-height:1.35;margin:0}
+h1{font-size:clamp(2rem,5.5vw,2.8rem)}
+h2{font-size:1.55rem;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+h2 .no{font-size:.85rem;color:var(--muted);font-weight:400;font-variant-numeric:tabular-nums}
+h3{font-size:1.2rem}
+h4{font-size:1rem;color:var(--accent)}
+p{margin:0}
+a{color:var(--accent)}
+a:focus-visible,summary:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+section{display:flex;flex-direction:column;gap:18px}
+.sub{color:var(--muted);font-size:.95rem}
+.ts{font-size:.8rem;direction:ltr;display:inline-block;padding:0 8px;border-radius:4px;background:var(--accent-soft);
+  color:var(--accent);text-decoration:none;vertical-align:middle;white-space:nowrap;font-variant-numeric:tabular-nums}
+.ts:hover{text-decoration:underline}
+.en{direction:ltr;unicode-bidi:isolate;font-style:italic;color:var(--muted)}
+
+/* cover */
+.cover{display:flex;flex-direction:column;gap:16px;border-bottom:2px solid var(--accent);padding-bottom:28px}
+.eyebrow{font-size:.85rem;color:var(--muted);letter-spacing:.02em}
+.lead{font-size:1.2rem}
+.credit{display:flex;flex-wrap:wrap;gap:6px 18px;color:var(--muted);font-size:.92rem}
+
+/* kit card */
+.card-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--line);border-radius:10px;background:var(--surface);overflow:hidden}
+.card-grid div{padding:14px 16px;border-bottom:1px solid var(--line);border-left:1px solid var(--line);display:flex;flex-direction:column;gap:2px;min-width:0}
+.card-grid dt{font-size:.8rem;color:var(--muted)}
+.card-grid dd{margin:0;font-weight:700}
+
+/* objectives */
+ol.obj{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px}
+ol.obj li{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:baseline}
+.bloom{font-size:.78rem;padding:1px 10px;border-radius:99px;background:var(--accent-soft);color:var(--accent);white-space:nowrap}
+
+/* tables */
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:.95rem}
+th,td{padding:11px 14px;text-align:right;vertical-align:top;border-bottom:1px solid var(--line)}
+tr:last-child td{border-bottom:0}
+thead th{background:var(--accent-soft);color:var(--accent);font-weight:700}
+td.num{font-variant-numeric:tabular-nums;white-space:nowrap;direction:ltr;text-align:right}
+tfoot td{font-weight:700;border-top:2px solid var(--line)}
+
+/* questions */
+ol.q{margin:0;padding-inline-start:22px;display:flex;flex-direction:column;gap:8px}
+details{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:12px 16px}
+details + details{margin-top:10px}
+summary{cursor:pointer;font-weight:700}
+details p{margin-top:8px;color:var(--fg)}
+details .why{color:var(--muted);font-size:.93rem}
+
+/* modules */
+.module{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:22px;display:flex;flex-direction:column;gap:14px}
+.module header{display:flex;flex-direction:column;gap:4px}
+.module .tag{font-size:.82rem;color:var(--muted)}
+.opener{font-size:1.08rem;color:var(--accent);font-weight:700}
+.analogy{border-right:3px solid var(--warm);background:var(--warm-soft);padding:10px 14px;border-radius:6px}
+.analogy b{color:var(--warm)}
+.box{display:flex;flex-direction:column;gap:6px;min-width:0}
+.activity{border:1px dashed var(--accent-2);border-radius:8px;padding:12px 14px}
+.trainer-note{font-size:.92rem;color:var(--muted);border-top:1px solid var(--line);padding-top:10px}
+ul.tight{margin:0;padding-inline-start:20px;display:flex;flex-direction:column;gap:4px}
+.addon{font-size:.82rem;padding:1px 8px;border-radius:4px;background:var(--warm-soft);color:var(--warm);margin-inline-end:6px}
+
+/* diagram */
+figure{margin:0;display:flex;flex-direction:column;gap:8px}
+figure svg{width:100%;height:auto;max-width:100%}
+figcaption{font-size:.9rem;color:var(--muted);text-align:center}
+
+/* transfer */
+.task{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:start;padding:10px 0;border-bottom:1px solid var(--line)}
+.task input{width:20px;height:20px;margin-top:6px;accent-color:var(--accent)}
+.task label{cursor:pointer}
+.task input:checked + label{text-decoration:line-through;color:var(--muted)}
+
+/* references */
+.refs{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ref{display:flex;gap:12px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px;text-decoration:none;color:var(--fg);min-width:0}
+.ref:hover{border-color:var(--accent)}
+.ref img,.ref .mono{width:28px;height:28px;border-radius:6px;flex:none}
+.ref .mono{display:grid;place-items:center;background:var(--accent-soft);color:var(--accent);font-weight:700}
+.ref span{display:flex;flex-direction:column;min-width:0}
+.ref small{color:var(--muted);font-size:.85rem}
+
+/* trainer guide */
+.guide{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.guide > div{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:8px;min-width:0}
+footer{color:var(--muted);font-size:.85rem;border-top:1px solid var(--line);padding-top:18px}
+
+
+/* brand bar (تقني واعي) */
+.brandbar{display:flex;align-items:center;gap:12px;justify-content:space-between;flex-wrap:wrap}
+.brandbar .who{display:flex;align-items:center;gap:12px}
+.brandbar svg{width:40px;height:40px;flex:none}
+.brandbar b{display:block;font-size:1.15rem;line-height:1.2}
+.brandbar small{color:var(--muted);font-size:.88rem}
+.brandbar .kind{font-size:.82rem;padding:1px 12px;border-radius:99px;background:var(--warm-soft);color:var(--warm)}
+.cover{border-bottom-color:var(--gold)!important}
+h2 .no{color:var(--warm)!important;font-weight:700!important}
+footer .fb{display:flex;align-items:center;gap:8px;color:var(--fg);font-weight:700;margin-bottom:6px}
+footer .fb svg{width:22px;height:22px}
+
+@media (max-width:640px){
+  .card-grid{grid-template-columns:1fr 1fr}
+  .refs,.guide{grid-template-columns:1fr}
+  .module{padding:16px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<body>
+<div class="wrap">
+<div class="brandbar"><div class="who"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="تقني واعي"><rect width="64" height="64" rx="14" fill="#13553F"/><rect x="15.75" y="15.75" width="32.5" height="32.5" rx="7.5" fill="none" stroke="#F5F1EA" stroke-width="5"/><rect x="26.9" y="22.5" width="5.6" height="19" rx="1.5" fill="#E5A91B"/></svg><div><b>تقني واعي</b><small>إعداد وتقديم: م. عبدالرحمن زكريا</small></div></div><span class="kind">حقيبة تدريبية</span></div>
+
+<header class="cover" id="cover">
+  <span class="eyebrow">حقيبة تدريبية · مكتبة التعلم من اليوتيوب · الأب الغني والأب الفقير (3)</span>
+  <h1>الأصول والالتزامات: أين يذهب دخلك أولاً؟</h1>
+  <p class="lead">الأصل هو كل ما تملكه ويُدخل عليك مالاً، وما عداه التزام أو نفقة. الأثرياء يقتطعون جزءاً من كل دخل لأصولهم قبل أي دفع، فتكبر الأصول حتى تصبح مصدر دخلهم الأول.</p>
+  <div class="credit">
+    <span>المصدر: «كيف ينفق الأثرياء أموالهم - الأب الغني والأب الفقير - الجزء الثالث»</span><span>قناة دوباميكافين (ناصر العقيل)</span><span>17 دقيقة</span><span>6 مارس 2021</span>
+    <a href="https://youtu.be/VYfSnCzLnkQ" target="_blank" rel="noopener">شاهد الفيديو</a>
+  </div>
+</header>
+
+<section id="kit-card">
+  <h2><span class="no">01</span>بطاقة الحقيبة</h2>
+  <dl class="card-grid">
+    <div><dt>الفئة المستهدفة</dt><dd>موظفون وأصحاب دخل ثابت وروّاد أعمال مبتدئون</dd></div>
+    <div><dt>المستوى</dt><dd>مبتدئ</dd></div>
+    <div><dt>المدة</dt><dd>150 دقيقة</dd></div>
+    <div><dt>المتطلبات المسبقة</dt><dd>لا شيء. يُفضَّل حضور الجزأين الأول والثاني</dd></div>
+    <div><dt>الأدوات</dt><dd>ورقة وقلم، آلة حاسبة، كشف حساب شهري (اختياري)</dd></div>
+    <div><dt>أسلوب التقديم</dt><dd>حضوري أو عن بُعد، ورشة تطبيقية</dd></div>
+  </dl>
+</section>
+
+<section id="objectives">
+  <h2><span class="no">02</span>الأهداف التعليمية</h2>
+  <p class="sub">في نهاية الجلسة يستطيع المتدرب أن:</p>
+  <ol class="obj">
+    <li><span class="bloom">تذكّر</span><span><strong>يعرّف</strong> المفردات الأربع (الدخل، الأصل، النفقة، الالتزام) بتعريف الفيديو، دون الرجوع للمادة.</span></li>
+    <li><span class="bloom">فهم</span><span><strong>يميّز</strong> بين الأصل والالتزام بتصنيف 10 أمثلة من حياته، بدقة 8 من 10.</span></li>
+    <li><span class="bloom">تحليل</span><span><strong>يحلّل</strong> مسار دخله الشهري ويحدّد الطبقة التي يشبهها نمطه (فقير، متوسط، ثري).</span></li>
+    <li><span class="bloom">تطبيق</span><span><strong>يطبّق</strong> قاعدة «ادفع لأصولك أولاً» بتحديد نسبة اقتطاع ومبلغها من دخله الفعلي.</span></li>
+    <li><span class="bloom">تقييم</span><span><strong>يقارن</strong> بين سيناريو «الشراء الآن» وسيناريو «أصل أولاً» لقرار مالي كبير خلال 3–5 سنوات، ويختار مع التبرير.</span></li>
+  </ol>
+</section>
+
+<section id="agenda">
+  <h2><span class="no">03</span>خريطة الجلسة</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>الوقت</th><th>المحتوى</th><th>الأسلوب</th><th>الدقائق</th></tr></thead>
+    <tbody>
+      <tr><td class="num">0:00–0:10</td><td>افتتاح: سؤال «سيارتك أصل؟» وربط بالجزأين السابقين</td><td>نقاش</td><td class="num">10</td></tr>
+      <tr><td class="num">0:10–0:15</td><td>الاختبار القبلي</td><td>نشاط فردي</td><td class="num">5</td></tr>
+      <tr><td class="num">0:15–0:35</td><td>الوحدة 1: الدخل والأصل</td><td>شرح + نشاط</td><td class="num">20</td></tr>
+      <tr><td class="num">0:35–0:50</td><td>الوحدة 2: النفقات والالتزامات</td><td>شرح + نشاط</td><td class="num">15</td></tr>
+      <tr><td class="num">0:50–1:10</td><td>الوحدة 3: مسار المال عند الطبقات الثلاث</td><td>عرض + نشاط</td><td class="num">20</td></tr>
+      <tr><td class="num">1:10–1:30</td><td>الوحدة 4: ادفع لأصولك أولاً</td><td>شرح + حساب</td><td class="num">20</td></tr>
+      <tr><td class="num">1:30–1:50</td><td>الوحدة 5: قصة المرسيدس والبيت الذي تسكنه</td><td>عرض + نقاش</td><td class="num">20</td></tr>
+      <tr><td class="num">1:50–2:10</td><td>الوحدة 6: قرار المليون (سيناريوهان)</td><td>نشاط جماعي</td><td class="num">20</td></tr>
+      <tr><td class="num">2:10–2:20</td><td>الوحدة 7: لا تلوم الظروف</td><td>نقاش</td><td class="num">10</td></tr>
+      <tr><td class="num">2:20–2:30</td><td>الاختبار البعدي وخطة نقل الأثر</td><td>تقييم</td><td class="num">10</td></tr>
+    </tbody>
+    <tfoot><tr><td colspan="3">المجموع</td><td class="num">150</td></tr></tfoot>
+  </table></div>
+</section>
+
+<section id="pre-test">
+  <h2><span class="no">04</span>اختبار قبلي</h2>
+  <p class="sub">ثلاث دقائق، بلا إجابات صحيحة أو خاطئة. الهدف أن يعرف المدرب نقطة البداية.</p>
+  <ol class="q">
+    <li>اكتب ثلاثة أشياء تعتبرها «أصولاً» تملكها الآن.</li>
+    <li>هل البيت الذي تسكنه أصل؟ لماذا؟</li>
+    <li>حين ينزل راتبك، ما أول شيء تدفعه؟</li>
+  </ol>
+</section>
+
+<section id="modules">
+  <h2><span class="no">05</span>الوحدات</h2>
+
+  <figure>
+    <svg viewBox="0 0 720 300" role="img" aria-label="مسار المال عند الفقير والمتوسط والثري" font-family="Times New Roman, Amiri, serif" font-size="17">
+      <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--muted)"/></marker></defs>
+      <g text-anchor="middle">
+        <text x="660" y="60" font-weight="700" fill="var(--fg)">الفقير</text>
+        <text x="660" y="160" font-weight="700" fill="var(--fg)">المتوسط</text>
+        <text x="660" y="260" font-weight="700" fill="var(--fg)">الثري</text>
+        <rect x="470" y="35" width="120" height="40" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="530" y="61" fill="var(--fg)">دخل</text>
+        <rect x="290" y="35" width="120" height="40" rx="8" fill="var(--warm-soft)" stroke="var(--warm)"/><text x="350" y="61" fill="var(--warm)">نفقات</text>
+        <line x1="468" y1="55" x2="414" y2="55" stroke="var(--muted)" stroke-width="2" marker-end="url(#ar)"/>
+        <rect x="470" y="135" width="120" height="40" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="530" y="161" fill="var(--fg)">راتب</text>
+        <rect x="290" y="135" width="120" height="40" rx="8" fill="var(--warm-soft)" stroke="var(--warm)"/><text x="350" y="161" fill="var(--warm)">التزامات</text>
+        <rect x="110" y="135" width="120" height="40" rx="8" fill="var(--warm-soft)" stroke="var(--warm)"/><text x="170" y="161" fill="var(--warm)">نفقات</text>
+        <line x1="468" y1="155" x2="414" y2="155" stroke="var(--muted)" stroke-width="2" marker-end="url(#ar)"/>
+        <line x1="288" y1="155" x2="234" y2="155" stroke="var(--muted)" stroke-width="2" marker-end="url(#ar)"/>
+        <text x="50" y="161" fill="var(--muted)" font-size="15">صفر</text>
+        <rect x="470" y="235" width="120" height="40" rx="8" fill="var(--accent-soft)" stroke="var(--accent)"/><text x="530" y="261" fill="var(--accent)" font-weight="700">أصول</text>
+        <rect x="290" y="235" width="120" height="40" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="350" y="261" fill="var(--fg)">دخل</text>
+        <rect x="110" y="235" width="120" height="40" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="170" y="252" fill="var(--fg)" font-size="14">التزامات</text><text x="170" y="269" fill="var(--fg)" font-size="14">ونفقات</text>
+        <line x1="468" y1="255" x2="414" y2="255" stroke="var(--muted)" stroke-width="2" marker-end="url(#ar)"/>
+        <line x1="288" y1="255" x2="234" y2="255" stroke="var(--muted)" stroke-width="2" marker-end="url(#ar)"/>
+        <path d="M350,233 C350,200 530,200 530,231" fill="none" stroke="var(--accent)" stroke-width="2.5" marker-end="url(#ar)"/>
+        <text x="440" y="203" fill="var(--accent)" font-size="15" font-weight="700">جزء يعود للأصول أولاً</text>
+      </g>
+    </svg>
+    <figcaption>مسار المال كما يصفه الفيديو: الفرق في مصدر الدخل وفي أول وجهة له.</figcaption>
+  </figure>
+
+  <article class="module">
+    <header><span class="tag">الوحدة 1 · 20 دقيقة · الهدف 1، 2</span><h3>الدخل والأصل: تعريف يقلب الحسابات</h3></header>
+    <p class="opener">لو بعت كل ما تملكه اليوم، كم شيئاً منه كان يُدخل عليك مالاً كل شهر؟</p>
+    <div class="box"><h4>الشرح</h4><p>المال الذي يدخل حسابك ليس رقماً فقط؛ له اسم ومصدر. <strong>الدخل (Income)</strong> هو كل مبلغ يدخل عليك: راتب، مكافأة، أرباح مشروع، أرباح أسهم. أما <strong>الأصل (Asset)</strong> فأغلب الناس يعرّفونه بأنه «كل ما أملكه»: البيت، السيارة، الجوال. تعريف الأثرياء أضيق وأدق: الأصل هو <strong>ما تملكه ويُدخل عليك مالاً</strong>. أمثلة الفيديو: أسهم توزّع أرباحاً كل ربع سنة، عقار مؤجَّر، كتاب يُباع، فيديو يوتيوب يبقى يُدرّ مالاً.</p></div>
+    <div class="analogy"><b>التشبيه من الفيديو:</b> الدخل هو «البوابة المالية» التي يدخل منها المال. والسؤال الحاسم عن أي شيء تملكه: هل يفتح لك بوابة جديدة؟</div>
+    <div class="box"><h4>من الفيديو</h4><p>تعريف الأصل عند الفقير والمتوسط مقابل الثري، مع أمثلة الأسهم والعقار المؤجَّر والملكية الفكرية. <a class="ts" href="https://youtu.be/VYfSnCzLnkQ?t=139" target="_blank" rel="noopener">02:19</a></p></div>
+    <div class="activity"><h4>نشاط (8 دقائق)</h4><p>كل متدرب يكتب 10 أشياء يملكها. بجانب كل واحد: «يُدخل مالاً شهرياً؟» نعم/لا. ثم يعدّ: كم أصلاً حقيقياً عنده؟ يشارك ثلاثة متطوعين أرقامهم.</p></div>
+    <p><strong>تحقق سريع:</strong> جهاز لابتوب تستخدمه لتنفيذ مشاريع مدفوعة لعملاء: أصل أم لا؟ (ناقش: الجهاز لا يُدخل مالاً وحده؛ المشروع والمهارة هما الأصل).</p>
+    <p class="trainer-note"><strong>ملاحظة للمدرب:</strong> بعض المتدربين يعترض: «لكن البيت يرتفع سعره». ذكّرهم أن التعريف هنا عن <em>التدفق الشهري</em> لا القيمة السوقية؛ ولا تدخل في جدال الاستثمار العقاري.</p>
+  </article>
+
+  <article class="module">
+    <header><span class="tag">الوحدة 2 · 15 دقيقة · الهدف 1، 2</span><h3>النفقات والالتزامات: أين يخرج المال</h3></header>
+    <p class="opener">كم اشتراكاً شهرياً تدفعه الآن؟ هل تعرف الرقم بدون أن تفتح هاتفك؟</p>
+    <div class="box"><h4>الشرح</h4><p><strong>النفقات (Expenses)</strong> هي المعيشة اليومية: أكل، شرب، ملابس، ترفيه، سفر. <strong>الالتزامات (Liabilities)</strong> هي كل مبلغ أنت ملتزم بسداده بانتظام: قرض، إيجار، قسط سيارة، اشتراكات PlayStation Plus وNetflix، فواتير الكهرباء والماء، صيانة دورية للبيت والسيارة. الالتزام أخطر من النفقة لأنه يتكرر تلقائياً ولا تقرره كل شهر من جديد.</p></div>
+    <div class="analogy"><b>التشبيه من الفيديو:</b> النفقات هي «معيشتك اليومية»، والالتزامات هي ما «تكون أنت ملتزماً دائماً بتسديده»، أسبوعياً أو شهرياً أو سنوياً.</div>
+    <div class="box"><h4>من الفيديو</h4><p>تعريف المفردتين وقائمة أمثلة الالتزامات من القروض إلى الاشتراكات والفواتير. <a class="ts" href="https://youtu.be/VYfSnCzLnkQ?t=185" target="_blank" rel="noopener">03:05</a></p></div>
+    <div class="activity"><h4>نشاط (7 دقائق)</h4><p>كل متدرب يكتب التزاماته الشهرية مع المبلغ، ويجمعها، ويقسمها على دخله الشهري. النتيجة: نسبة الدخل الذاهبة للالتزامات قبل أي قرار.</p></div>
+    <p><strong>تحقق سريع:</strong> صنّف: فاتورة الجوال الشهرية، عشاء مطعم، قسط سيارة، تذكرة سينما.</p>
+    <p class="trainer-note"><strong>ملاحظة للمدرب:</strong> المحاسبون في القاعة سيقولون إن «الالتزام» محاسبياً دَين لا مصروف. <span class="addon">إضافة من المدرب</span> وضّح أن كيوساكي يستعمل معنى عملياً مبسّطاً: كل ما يُخرج المال من جيبك بانتظام.</p>
+  </article>
+
+  <article class="module">
+    <header><span class="tag">الوحدة 3 · 20 دقيقة · الهدف 3</span><h3>مسار المال عند الطبقات الثلاث</h3></header>
+    <p class="opener">موظفان بنفس الراتب: واحد مرتاح بعد خمس سنوات وواحد «عايش على الخنقة». ما الفرق؟</p>
+    <div class="box"><h4>الشرح</h4><p><strong>الفقير:</strong> دخل من راتب أو معونة يذهب مباشرة للنفقات. <strong>المتوسط:</strong> الراتب يذهب للالتزامات والنفقات، ولا أصول تُدرّ دخلاً، فيبقى آخر الشهر بلا شيء. <strong>الثري:</strong> دخله الأول والأهم من أصوله: شركات، أسهم، سندات، عقارات، ملكيات فكرية. عنده التزامات ونفقات أيضاً، لكنه لا يعتمد على الراتب. الفرق إذن في <em>مصدر</em> الدخل و<em>أول وجهة</em> له، لا في حجمه.</p></div>
+    <div class="analogy"><b>التشبيه من الفيديو:</b> المتوسط «عايش على قدّ الدخل»: يدخل فيذهب، وآخر الشهر لا يبقى شيء.</div>
+    <div class="box"><h4>من الفيديو</h4><p>مقارنة الطبقات الثلاث خطوة بخطوة. <a class="ts" href="https://youtu.be/VYfSnCzLnkQ?t=231" target="_blank" rel="noopener">03:51</a> ثم دخل الثري من الأصول <a class="ts" href="https://youtu.be/VYfSnCzLnkQ?t=323" target="_blank" rel="noopener">05:23</a></p></div>
+    <div class="activity"><h4>نشاط (10 دقائق)</h4><p>كل متدرب يرسم مسار راتبه الأخير بالأسهم كما في الرسم أعلاه. في مجموعات ثنائية: كل واحد يحدد لزميله «أي مسار يشبه؟» ويقترح عليه تغييراً واحداً.</p></div>
+    <p><strong>تحقق سريع:</strong> موظف براتب مرتفع يذهب كله لقسط بيت وسيارتين: أي مسار؟</p>
+    <p class="trainer-note"><strong>ملاحظة للمدرب:</strong> تجنّب الإيحاء بأن «الفقير» وصمة. التقسيم هنا وصف لنمط حركة المال، لا للأشخاص. الهدف أن يرى كل متدرب نمطه هو.</p>
+  </article>
+
+  <article class="module">
+    <header><span class="tag">الوحدة 4 · 20 دقيقة · الهدف 4</span><h3>ادفع لأصولك أولاً</h3></header>
+    <p class="opener">لو انتظرت «ما يتبقى آخر الشهر» لتستثمره، كم استثمرت فعلاً السنة الماضية؟</p>
+    <div class="box"><h4>الشرح</h4><p>قبل أن يدفع الثري أي التزام أو نفقة، يقتطع مبلغاً من الدخل ويضعه في الأصول، ثم يسدد الالتزامات، ويعيش بالباقي. المثال في الفيديو: من دخل 10,000 يحوّل 3,000 أولاً لحساب الأصول. مع الوقت تكبر الأصول وتبدأ تُدخل ألفاً، ثم 3–4 آلاف، إلى أن تصبح مصدر الدخل الأكبر، وقد تتجاوز الراتب بأضعاف. ويضرب مثالاً حياً: قنوات ألعاب على يوتيوب يُدرّ محتواها دخلاً لسنوات لأنه ملكية فكرية.</p></div>
+    <div class="analogy"><b>التشبيه من الفيديو:</b> «نظرية المزرعة»: ما تزرعه من دخلك اليوم يكبر ويُثمر، وتعيد زرع جزء من الثمر، حتى يصبح الحقل هو مصدر عيشك.</div>
+    <div class="box"><h4>من الفيديو</h4><p>ترتيب الدفع عند الثري ومثال الـ10 آلاف («مثال يا صديقي، لا تناقش المثال»). <a class="ts" href="https://youtu.be/VYfSnCzLnkQ?t=369" target="_blank" rel="noopener">06:09</a> ومثال قنوات الألعاب <a class="ts" href="https://youtu.be/VYfSnCzLnkQ?t=416" target="_blank" rel="noopener">06:56</a></p></div>
+    <div class="activity"><h4>نشاط (10 دقائق)</h4><p>كل متدرب يختار نسبة واقعية (5%، 10%، 30%)، ويحسب مبلغها من دخله، ويكتب: «يوم نزول الراتب أحوّل ___ إلى حساب الأصول تلقائياً». ثم يحدد من أي التزام أو نفقة سيأتي هذا المبلغ.</p></div>
+    <p><strong>تحقق سريع:</strong> رتّب: نفقات، أصول، التزامات، كما يفعل الثري.</p>
+    <p class="trainer-note"><strong>ملاحظة للمدرب:</strong> أكثر اعتراض متوقع: «راتبي ما بكفي». ناصر نفسه توقّع هذا الاعتراض عن رقم 10 آلاف. الرقم للتوضيح؛ المهم الترتيب ولو بنسبة صغيرة. وإن لم يبقَ شيء فعلاً، انقل النقاش إلى الوحدة 7 (زيادة الدخل).</p>
+  </article>
+
+  <article class="module">
+    <header><span class="tag">الوحدة 5 · 20 دقيقة · الهدف 2، 5</span><h3>الأصل يشتري الكماليات: قصة المرسيدس والبيت</h3></header>
+    <p class="opener">أول راتب: سيارة جديدة بالقرض، أم شيء آخر؟ وماذا لو كان هناك خيار ثالث؟</p>
+    <div class="box"><h4>الشرح</h4><p>يعترف ناصر أن أول ما كان يفكر فيه مع كل مبلغ: ساعة، خاتم، عطر، وأنه ندم على قرض السيارة، لا على السيارة نفسها بل على طريقة تفكيره. ثم يروي قصة كيوساكي: ربح من صفقة وأراد أن يُهدي زوجته مرسيدس. بدل الشراء مباشرة اشترى أصلاً، بناه أربع سنوات، ثم اشترى السيارة من دخل الأصل. النتيجة: سيارة <em>ودخل</em>. وبالمنطق نفسه: البيت الذي تسكنه وتدفع عليه فواتير وصيانة <strong>التزام</strong>، والبيت الذي تؤجّره <strong>أصل</strong>.</p></div>
+    <div class="analogy"><b>التشبيه من الفيديو:</b> «الأصل هو اللي شرى السيارة». لا تحرم نفسك من الالتزام؛ اجعل أصلاً يدفع ثمنه.</div>
+    <div class="box"><h4>من الفيديو</h4><p>قرض السيارة والندم <a class="ts" href="https://youtu.be/VYfSnCzLnkQ?t=507" target="_blank" rel="noopener">08:27</a> · قصة المرسيدس <a class="ts" href="https://youtu.be/VYfSnCzLnkQ?t=598" target="_blank" rel="noopener">09:58</a> · البيت ليس أصلاً <a class="ts" href="https://youtu.be/VYfSnCzLnkQ?t=644" target="_blank" rel="noopener">10:44</a></p></div>
+    <div class="activity"><h4>نشاط (10 دقائق)</h4><p>كل متدرب يكتب أكبر شيء يريد شراءه هذه السنة. ثم يجيب: ما الأصل الذي يمكن أن يدفع ثمنه؟ كم يحتاج من الوقت؟ ماذا سيبقى عنده بعد الشراء في كل حالة؟</p></div>
+    <p><strong>تحقق سريع:</strong> هل يقول الفيديو «لا تشترِ السيارة»؟</p>
+    <p class="trainer-note"><strong>ملاحظة للمدرب:</strong> انتبه لمن يفهم الدرس على أنه «زهد» أو حرمان. الرسالة هي <em>الترتيب</em>: الأصل أولاً، والكماليات من دخله.</p>
+  </article>
+
+  <article class="module">
+    <header><span class="tag">الوحدة 6 · 20 دقيقة · الهدف 5</span><h3>قرار المليون: سيناريوهان على الورق</h3></header>
+    <p class="opener">معك الآن مبلغ يكفي لشراء بيت كاش. هل تشتريه؟</p>
+    <div class="box"><h4>الشرح</h4><p>ناصر يسكن بالإيجار، وكان هدفه الأكبر جمع مليون ريال لشراء بيت. بعد الكتاب قارن: <strong>(أ)</strong> بيت بالمليون، فينتهي المبلغ ويرجع يعيش على الراتب. <strong>(ب)</strong> إيجار 5 سنوات بنحو 200 ألف، والـ800 ألف الباقية في 4 مشاريع، نصف دخلها يعود للأصول ونصفه يُجمع للبيت؛ فيشتري البيت بعد 5–6 سنوات ومعه دخل. ويعترف أن المشاريع قد تفشل لأنه بلا خبرة سابقة، وأسوأ حالة أن يعود ويجمع المبلغ كما جمعه أول مرة.</p></div>
+    <div class="analogy"><b>التشبيه من الفيديو:</b> «لما تروح تشتري البيت راح تكون ثري»: البيت نفسه، لكن صاحبه مختلف.</div>
+    <div class="box"><h4>من الفيديو</h4><p>حوار ناصر مع أخته ومقارنة الخيارين <a class="ts" href="https://youtu.be/VYfSnCzLnkQ?t=691" target="_blank" rel="noopener">11:31</a> · احتمال الفشل وأسوأ حالة <a class="ts" href="https://youtu.be/VYfSnCzLnkQ?t=737" target="_blank" rel="noopener">12:17</a></p></div>
+    <div class="activity"><h4>نشاط جماعي (14 دقيقة)</h4><p>مجموعات من 3–4. كل مجموعة تختار قراراً مالياً كبيراً واقعياً (بيت، سيارة، تجهيز زواج). ترسم جدولاً لـ 5 سنوات: العمود (أ) «اشترِ الآن»، والعمود (ب) «أصل أولاً». الصفوف: المبلغ المتبقي، الدخل الشهري، أسوأ حالة، أفضل حالة. كل مجموعة تعرض قرارها في دقيقتين.</p></div>
+    <p><strong>تحقق سريع:</strong> ما أسوأ حالة في الخيار (ب) حسب ناصر؟ ولماذا يراها مقبولة؟</p>
+    <p class="trainer-note"><strong>ملاحظة للمدرب:</strong> <span class="addon">إضافة من المدرب</span> هذا ليس نصيحة استثمارية. نبّه أن المشاريع والاستثمار فيها مخاطرة حقيقية، وأن قرار كل شخص يعتمد على ظرفه (عائلة، ديون، وظيفة). الهدف تعلّم <em>طريقة المقارنة</em> لا تبنّي قرار ناصر.</p>
+  </article>
+
+  <article class="module">
+    <header><span class="tag">الوحدة 7 · 10 دقائق · الهدف 4</span><h3>لا تلوم الظروف: زِد دخلك</h3></header>
+    <p class="opener">ما الجملة التي تقولها لنفسك كلما فكرت بالاستثمار؟ «ما أقدر لأن…»؟</p>
+    <div class="box"><h4>الشرح</h4><p>يتوقّع ناصر اعتراض «عندنا عوائل والتزامات»، ويرد بقصته: عمره 27، يدفع إيجار البيت والفواتير ومعيشة العائلة منذ عمر 22، ولم يقدر على الزواج بعد، ومع ذلك لم يجلس يلوم ظروفه. الفرق بين من يستسلم ويفكر بعقل الفقير («من وين لي؟»)، ومن يحاول ويفشل ويحاول. وإن كان الراتب كله ذاهباً للالتزامات، فالحل البحث عن طريقة تزيد الدخل، وهناك طرق لبناء مشاريع حتى بلا رأس مال.</p></div>
+    <div class="analogy"><b>التشبيه من الفيديو:</b> «تطيح 7 مرات وتوقف 8»، ومحاولات إديسون الكثيرة حتى أشعل المصباح. ومقولة كيوساكي في الختام: كل دولار موجود وموظَّف يعمل لديك.</div>
+    <div class="box"><h4>من الفيديو</h4><p>قصة ناصر والرد على اللوم <a class="ts" href="https://youtu.be/VYfSnCzLnkQ?t=784" target="_blank" rel="noopener">13:04</a> · ابحث عن طريقة تزيد دخلك <a class="ts" href="https://youtu.be/VYfSnCzLnkQ?t=922" target="_blank" rel="noopener">15:22</a></p></div>
+    <div class="activity"><h4>نشاط (5 دقائق)</h4><p>كل متدرب يكتب 3 جمل «ما أقدر لأن…»، ويحوّل كل واحدة إلى سؤال «كيف أقدر رغم…؟» ويكتب إجابة واحدة لكل سؤال.</p></div>
+    <p><strong>تحقق سريع:</strong> إذا لم يبقَ من الراتب شيء، ما الحل الذي يقترحه الفيديو؟</p>
+    <p class="trainer-note"><strong>ملاحظة للمدرب:</strong> <span class="addon">إضافة من المدرب</span> رقم «ألف محاولة» لإديسون متداول شعبياً وغير موثّق بدقة؛ قدّمه كمثال على المثابرة لا كمعلومة تاريخية. وكن رحيماً مع من ظروفه صعبة فعلاً؛ الرسالة «ابدأ بما تقدر» لا «أنت السبب».</p>
+  </article>
+</section>
+
+<section id="compare">
+  <h2><span class="no">06</span>جدول المقارنة</h2>
+  <div class="tbl"><table>
+    <thead><tr><th></th><th>الأصل</th><th>الالتزام</th><th>النفقة</th></tr></thead>
+    <tbody>
+      <tr><th>اتجاه المال</th><td>يُدخل المال إلى جيبك</td><td>يُخرج المال بانتظام</td><td>يُخرج المال حسب الاستهلاك</td></tr>
+      <tr><th>التكرار</th><td>دخل متكرر</td><td>دفع ثابت متكرر</td><td>متغيّر حسب القرار اليومي</td></tr>
+      <tr><th>أمثلة الفيديو</th><td>أسهم بأرباح، عقار مؤجَّر، كتاب، فيديو يوتيوب</td><td>قرض، إيجار، قسط سيارة، اشتراكات، فواتير، صيانة</td><td>أكل، ملابس، ترفيه، سفر</td></tr>
+      <tr><th>البيت</th><td>إذا أجّرته</td><td>إذا سكنته</td><td>—</td></tr>
+      <tr><th>من يشتريه أولاً</th><td>الثري</td><td>المتوسط</td><td>الفقير</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="glossary">
+  <h2><span class="no">07</span>المصطلحات</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>المصطلح</th><th>بالعربية</th><th>التعريف</th></tr></thead>
+    <tbody>
+      <tr><td><span class="en">Income</span></td><td>الدخل</td><td>كل مبلغ يدخل عليك من أي مصدر.</td></tr>
+      <tr><td><span class="en">Asset</span></td><td>الأصل</td><td>كل ما تملكه ويُدخل عليك مالاً (تعريف الأثرياء).</td></tr>
+      <tr><td><span class="en">Expenses</span></td><td>النفقات</td><td>مصاريف المعيشة اليومية: أكل، ملابس، ترفيه، سفر.</td></tr>
+      <tr><td><span class="en">Liability</span></td><td>الالتزام</td><td>مبلغ أنت ملتزم بسداده بانتظام: قرض، إيجار، قسط، اشتراك، فاتورة.</td></tr>
+      <tr><td><span class="en">Intellectual Property</span></td><td>الملكية الفكرية</td><td>عمل تصنعه مرة ويبقى يُدرّ دخلاً: كتاب، فيديو، دورة.</td></tr>
+      <tr><td><span class="en">Dividends</span></td><td>توزيعات الأرباح</td><td>أرباح تدفعها الشركة لحملة أسهمها دورياً (مثلاً كل ربع سنة).</td></tr>
+      <tr><td><span class="en">Pay Yourself First</span></td><td>ادفع لنفسك أولاً</td><td>اقتطاع جزء من الدخل للأصول قبل دفع أي التزام أو نفقة.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="post-test">
+  <h2><span class="no">08</span>الاختبار البعدي</h2>
+  <p class="sub">اضغط على السؤال لرؤية الإجابة والسبب.</p>
+  <div>
+    <details><summary>1. ما تعريف الأصل عند الأثرياء حسب الفيديو؟</summary><p>كل ما تملكه ويُدخل عليك مالاً.</p><p class="why">إن لم يُدخل مالاً فليس أصلاً مهما كانت قيمته.</p></details>
+    <details><summary>2. البيت الذي تسكنه وتدفع فواتيره: أصل أم التزام؟</summary><p>التزام.</p><p class="why">يُخرج المال (كهرباء، ماء، صيانة) ولا يُدخله. يصبح أصلاً إذا أجّرته.</p></details>
+    <details><summary>3. اشتراك Netflix الشهري: نفقة أم التزام؟</summary><p>التزام.</p><p class="why">مبلغ متكرر ملتزم بسداده بانتظام، وهو من أمثلة الفيديو نفسه.</p></details>
+    <details><summary>4. ما الترتيب الذي يتبعه الثري عند نزول الدخل؟</summary><p>الأصول أولاً، ثم الالتزامات، ثم يعيش بالباقي (النفقات).</p><p class="why">هذا جوهر «ادفع لأصولك أولاً» كما في مثال الـ10 آلاف.</p></details>
+    <details><summary>5. سيناريو: سارة تستلم أول راتب وتريد سيارة جديدة. ماذا تفعل بمنطق قصة المرسيدس؟</summary><p>تبني أو تشتري أصلاً أولاً، ثم تشتري السيارة من دخله.</p><p class="why">الهدف ليس منع السيارة، بل أن يدفع ثمنها أصل لا الراتب أو القرض، فتنتهي بسيارة ودخل.</p></details>
+    <details><summary>6. ما الفرق الجوهري بين المتوسط والثري حسب الفيديو؟</summary><p>مصدر الدخل وأول وجهة له: المتوسط من الراتب إلى الالتزامات، والثري من الأصول وجزء منه يعود للأصول.</p><p class="why">ليس حجم الدخل؛ قد يكون راتب المتوسط كبيراً ويذهب كله للالتزامات.</p></details>
+    <details><summary>7. فيديو يوتيوب صنعته مرة ويُدخل عليك مالاً كل شهر: ما تصنيفه؟</summary><p>أصل (ملكية فكرية).</p><p class="why">يتعب عليه صاحبه مرة، ويبقى يُدرّ دخلاً لسنوات، كما في مثال قنوات الألعاب.</p></details>
+    <details><summary>8. ما «أسوأ حالة» في خيار ناصر (ب): أجّر واستثمر بدل شراء البيت؟</summary><p>تفشل المشاريع، فيعود ويجمع المبلغ من جديد كما جمعه أول مرة.</p><p class="why">يراها مقبولة لأنه يكسب خبرة المحاولة، وإن نجح يشتري البيت ومعه دخل.</p></details>
+  </div>
+</section>
+
+<section id="transfer">
+  <h2><span class="no">09</span>خطة نقل الأثر (7 أيام)</h2>
+  <div>
+    <div class="task"><input type="checkbox" id="t1"><label for="t1"><strong>اليوم 1:</strong> اكتب كل ما تملكه وعلّم ما يُدخل مالاً فعلاً.</label></div>
+    <div class="task"><input type="checkbox" id="t2"><label for="t2"><strong>اليوم 2:</strong> اكتب كل التزاماتك الشهرية مع المبلغ واحسب نسبتها من دخلك.</label></div>
+    <div class="task"><input type="checkbox" id="t3"><label for="t3"><strong>اليوم 3:</strong> افتح حساباً أو محفظة منفصلة واسمها «الأصول».</label></div>
+    <div class="task"><input type="checkbox" id="t4"><label for="t4"><strong>اليوم 4:</strong> فعّل تحويلاً تلقائياً لنسبة ثابتة يوم نزول الراتب (ولو 5%).</label></div>
+    <div class="task"><input type="checkbox" id="t5"><label for="t5"><strong>اليوم 5:</strong> ألغِ أو خفّض التزاماً واحداً لا تحتاجه، وحوّل قيمته للأصول.</label></div>
+    <div class="task"><input type="checkbox" id="t6"><label for="t6"><strong>اليوم 6:</strong> اكتب أكبر شراء تخطط له، والأصل الذي يمكن أن يدفع ثمنه.</label></div>
+    <div class="task"><input type="checkbox" id="t7"><label for="t7"><strong>اليوم 7:</strong> اكتب 10 أفكار أصل ممكنة لك، واختر واحدة تبدأ بها هذا الشهر.</label></div>
+  </div>
+</section>
+
+<section id="references">
+  <h2><span class="no">10</span>المصادر</h2>
+  <div class="refs">
+    <a class="ref" href="https://youtu.be/VYfSnCzLnkQ" target="_blank" rel="noopener"><img src="https://www.google.com/s2/favicons?domain=youtube.com&amp;sz=64" alt="" width="28" height="28" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'mono',textContent:'Y'}))"><span><b>YouTube · دوباميكافين</b><small>الفيديو المصدر: الجزء الثالث</small></span></a>
+    <a class="ref" href="https://youtu.be/gyaBgNRpMak" target="_blank" rel="noopener"><img src="https://www.google.com/s2/favicons?domain=youtube.com&amp;sz=64" alt="" width="28" height="28" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'mono',textContent:'Y'}))"><span><b>YouTube · الجزء الثاني</b><small>الأثرياء لا يعملون من أجل المال</small></span></a>
+    <a class="ref" href="https://www.richdad.com" target="_blank" rel="noopener"><img src="https://www.google.com/s2/favicons?domain=richdad.com&amp;sz=64" alt="" width="28" height="28" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'mono',textContent:'R'}))"><span><b>Rich Dad</b><small>الموقع الرسمي لروبرت كيوساكي</small></span></a>
+    <a class="ref" href="https://ar.wikipedia.org/wiki/%D8%A7%D9%84%D8%A3%D8%A8_%D8%A7%D9%84%D8%BA%D9%86%D9%8A_%D9%88%D8%A7%D9%84%D8%A3%D8%A8_%D8%A7%D9%84%D9%81%D9%82%D9%8A%D8%B1" target="_blank" rel="noopener"><img src="https://www.google.com/s2/favicons?domain=wikipedia.org&amp;sz=64" alt="" width="28" height="28" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'mono',textContent:'W'}))"><span><b>ويكيبيديا</b><small>كتاب الأب الغني والأب الفقير</small></span></a>
+  </div>
+</section>
+
+<section id="trainer">
+  <h2><span class="no">11</span>دليل المدرب</h2>
+  <div class="guide">
+    <div><h4>قبل الجلسة</h4><ul class="tight"><li>شاهد الفيديو كاملاً وجهّز المقاطع الموقوتة.</li><li>اطبع الرسم البياني لمسار المال وجدول المقارنة.</li><li>جهّز أوراق النشاط (قائمة الممتلكات، جدول السيناريوهين).</li><li>نبّه المتدربين أنهم لن يشاركوا أرقامهم الحقيقية إلا طوعاً.</li></ul></div>
+    <div><h4>إدارة الوقت</h4><ul class="tight"><li>الوحدة 6 أطول نشاط؛ أعطها وقتها كاملاً ولو اختصرت الوحدة 2.</li><li>لا تشغّل الفيديو كاملاً؛ المقاطع المؤقتة تكفي (دقيقة إلى دقيقتين لكل وحدة).</li><li>اترك 10 دقائق كاملة للاختبار البعدي وخطة الأيام السبعة.</li></ul></div>
+    <div><h4>أخطاء شائعة وتصحيحها</h4><ul class="tight"><li>«بيتي أصل لأن سعره يرتفع» ← التعريف هنا عن التدفق الشهري لا القيمة.</li><li>«الدرس يقول لا تشترِ شيئاً» ← الدرس عن الترتيب: الأصل يشتري الكماليات.</li><li>«راتبي ما بكفي فالدرس ليس لي» ← ابدأ بنسبة صغيرة، وإلا فزيادة الدخل (الوحدة 7).</li><li>«الالتزام محاسبياً دَين» ← صحيح؛ كيوساكي يستعمل معنى عملياً مبسطاً.</li></ul></div>
+    <div><h4>أسئلة نقاش</h4><ul class="tight"><li>ما الأشياء التي اعتبرتها «استثماراً» وهي في الحقيقة التزام؟</li><li>متى يكون شراء البيت قراراً صحيحاً رغم أنه التزام؟</li><li>ما أصغر أصل يمكن أن تبدأ به هذا الشهر بلا رأس مال؟</li></ul></div>
+    <div><h4>تقييم الأثر (Kirkpatrick)</h4><ul class="tight">
+      <li><strong>الانطباع:</strong> سؤال ختامي: «ما الشيء الذي ستغيّره هذا الأسبوع؟»</li><li><strong>التعلّم:</strong> الاختبار القبلي مقابل البعدي.</li>
+      <li><strong>السلوك:</strong> إنجاز خطة الأيام السبعة.</li><li><strong>النتائج:</strong> بعد 3 أشهر: وجود حساب أصول بتحويل تلقائي، وانخفاض نسبة الدخل الذاهبة للالتزامات.</li></ul></div>
+    <div><h4>ربط بمادة سابقة</h4><p>هذا الجزء الثالث من سلسلة. ابدأ بتذكير من <a href="../الأثرياء لا يعملون من أجل المال - الأب الغني والأب الفقير - الجزء الثاني/00-صفحة الشرح.html">الجزء الثاني: الأثرياء لا يعملون من أجل المال</a>، فالدرس الثاني امتداد مباشر له، وارجع عند الحاجة إلى <a href="../كيف تبدأ طريقك نحو الثراء - الأب الغني والأب الفقير - الجزء الأول/00-صفحة الشرح.html">الجزء الأول: الثراء طريقة تفكير</a>.</p></div>
+  </div>
+</section>
+
+<footer><div class="fb"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="تقني واعي"><rect width="64" height="64" rx="14" fill="#13553F"/><rect x="15.75" y="15.75" width="32.5" height="32.5" rx="7.5" fill="none" stroke="#F5F1EA" stroke-width="5"/><rect x="26.9" y="22.5" width="5.6" height="19" rx="1.5" fill="#E5A91B"/></svg>© تقني واعي</div>أُعدّت هذه الحقيبة من فيديو قناة «دوباميكافين (ناصر العقيل)» لأغراض التعلّم والتدريب. الأفكار والتشبيهات والأمثلة لصاحب الفيديو، وأصلها كتاب «الأب الغني والأب الفقير» لروبرت كيوساكي. الفقرات المعلَّمة «إضافة من المدرب» من إعداد المكتبة. المحتوى تعليمي وليس نصيحة استثمارية.</footer>
+</div>
+</body>
+</html>
