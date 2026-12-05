@@ -63,6 +63,17 @@
       "topic": "المال والثراء",
       "thesis": "الأثرياء يشترون الأصول أولاً، والأصل هو ما يُدخل عليك مالاً.",
       "kind": "video"
+    },
+    {
+      "folder": "Claude Code أبسط مما يعتقده الناس",
+      "title": "Claude Code أبسط مما يعتقده الناس",
+      "channel": "Abd Althawabteh",
+      "url": "https://youtu.be/Y2gXim5Lxsg",
+      "published": "26 مارس 2026",
+      "learned": "2026-12-05",
+      "topic": "الذكاء الاصطناعي",
+      "thesis": "Claude Code مبرمج على جهازك بتحكيله بالكلام: مجلد ← خطة ← تطبيق ← GitHub ← رابط.",
+      "kind": "video"
     }
   ]
 }

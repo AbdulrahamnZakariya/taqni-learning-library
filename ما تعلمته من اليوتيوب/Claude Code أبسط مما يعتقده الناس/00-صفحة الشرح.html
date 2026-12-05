@@ -1,0 +1,502 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Claude Code للمبتدئين</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap">
+<style>
+/* Layout: a printed training manual. One reading column; the agenda and comparison tables are the only wide moments. */
+:root{
+  --bg:#F4EFE6; --surface:#FBF8F2; --fg:#13251F; --muted:#5E6A62; --line:#E3D9C6;
+  --accent:#13553F; --accent-2:#1D6B52; --accent-soft:#DCEBE3;
+  --warm:#9A6A0C; --warm-soft:#F7E9C6; --gold:#E5A91B;
+  --serif:"Times New Roman",Amiri,Times,serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0E1A16; --surface:#15241F; --fg:#F1EBDF; --muted:#A9B3AA; --line:#263A32;
+  --accent:#6FD0A8; --accent-2:#4FB88E; --accent-soft:#173A2E; --warm:#F0B93A; --warm-soft:#3A2F14; --gold:#F0B93A; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0E1A16; --surface:#15241F; --fg:#F1EBDF; --muted:#A9B3AA; --line:#263A32;
+  --accent:#6FD0A8; --accent-2:#4FB88E; --accent-soft:#173A2E; --warm:#F0B93A; --warm-soft:#3A2F14; --gold:#F0B93A; color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--serif);font-size:19px;line-height:1.85}
+.wrap{max-width:820px;margin:0 auto;padding-block:48px 80px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  display:flex;flex-direction:column;gap:64px}
+h1,h2,h3,h4{font-family:var(--serif);text-wrap:balance;line-height:1.35;margin:0}
+h1{font-size:clamp(2rem,5.5vw,2.8rem)}
+h2{font-size:1.55rem;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+h2 .no{font-size:.85rem;color:var(--muted);font-weight:400;font-variant-numeric:tabular-nums}
+h3{font-size:1.2rem}
+h4{font-size:1rem;color:var(--accent)}
+p{margin:0}
+a{color:var(--accent)}
+a:focus-visible,summary:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+section{display:flex;flex-direction:column;gap:18px}
+.sub{color:var(--muted);font-size:.95rem}
+.ts{font-size:.8rem;direction:ltr;display:inline-block;padding:0 8px;border-radius:4px;background:var(--accent-soft);
+  color:var(--accent);text-decoration:none;vertical-align:middle;white-space:nowrap;font-variant-numeric:tabular-nums}
+.ts:hover{text-decoration:underline}
+.en{direction:ltr;unicode-bidi:isolate;font-style:italic;color:var(--muted)}
+
+/* cover */
+.cover{display:flex;flex-direction:column;gap:16px;border-bottom:2px solid var(--accent);padding-bottom:28px}
+.eyebrow{font-size:.85rem;color:var(--muted);letter-spacing:.02em}
+.lead{font-size:1.2rem}
+.credit{display:flex;flex-wrap:wrap;gap:6px 18px;color:var(--muted);font-size:.92rem}
+
+/* kit card */
+.card-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--line);border-radius:10px;background:var(--surface);overflow:hidden;margin:0}
+.card-grid div{padding:14px 16px;border-bottom:1px solid var(--line);border-left:1px solid var(--line);display:flex;flex-direction:column;gap:2px;min-width:0}
+.card-grid dt{font-size:.8rem;color:var(--muted)}
+.card-grid dd{margin:0;font-weight:700}
+
+/* objectives */
+ol.obj{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px}
+ol.obj li{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:baseline}
+.bloom{font-size:.78rem;padding:1px 10px;border-radius:99px;background:var(--accent-soft);color:var(--accent);white-space:nowrap}
+
+/* tables */
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:.95rem}
+th,td{padding:11px 14px;text-align:right;vertical-align:top;border-bottom:1px solid var(--line)}
+tr:last-child td{border-bottom:0}
+thead th{background:var(--accent-soft);color:var(--accent);font-weight:700}
+td.num{font-variant-numeric:tabular-nums;white-space:nowrap;direction:ltr;text-align:right}
+tfoot td{font-weight:700;border-top:2px solid var(--line)}
+
+/* questions */
+ol.q{margin:0;padding-inline-start:22px;display:flex;flex-direction:column;gap:8px}
+details{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:12px 16px}
+details + details{margin-top:10px}
+summary{cursor:pointer;font-weight:700}
+details p{margin-top:8px;color:var(--fg)}
+details .why{color:var(--muted);font-size:.93rem}
+
+/* modules */
+.module{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:22px;display:flex;flex-direction:column;gap:14px}
+.module header{display:flex;flex-direction:column;gap:4px}
+.module .tag{font-size:.82rem;color:var(--muted)}
+.opener{font-size:1.08rem;color:var(--accent);font-weight:700}
+.analogy{border-right:3px solid var(--warm);background:var(--warm-soft);padding:10px 14px;border-radius:6px}
+.analogy b{color:var(--warm)}
+.box{display:flex;flex-direction:column;gap:6px;min-width:0}
+.activity{border:1px dashed var(--accent-2);border-radius:8px;padding:12px 14px;display:flex;flex-direction:column;gap:6px}
+.trainer-note{font-size:.92rem;color:var(--muted);border-top:1px solid var(--line);padding-top:10px}
+ul.tight{margin:0;padding-inline-start:20px;display:flex;flex-direction:column;gap:4px}
+.addon{font-size:.82rem;padding:1px 8px;border-radius:4px;background:var(--warm-soft);color:var(--warm);margin-inline-end:6px}
+code{direction:ltr;unicode-bidi:isolate;font-family:Consolas,"Courier New",monospace;font-size:.85em;background:var(--accent-soft);color:var(--accent);padding:0 6px;border-radius:4px}
+
+/* diagram */
+figure{margin:0;display:flex;flex-direction:column;gap:8px}
+figure .scroll{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--surface);padding:8px}
+figure svg{width:100%;height:auto;min-width:640px;display:block}
+figcaption{font-size:.9rem;color:var(--muted);text-align:center}
+
+/* transfer */
+.task{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:start;padding:10px 0;border-bottom:1px solid var(--line)}
+.task input{width:20px;height:20px;margin-top:6px;accent-color:var(--accent)}
+.task label{cursor:pointer}
+.task input:checked + label{text-decoration:line-through;color:var(--muted)}
+
+/* references */
+.refs{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ref{display:flex;gap:12px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px;text-decoration:none;color:var(--fg);min-width:0}
+.ref:hover{border-color:var(--accent)}
+.ref img,.ref .mono{width:28px;height:28px;border-radius:6px;flex:none}
+.ref .mono{display:grid;place-items:center;background:var(--accent-soft);color:var(--accent);font-weight:700}
+.ref span{display:flex;flex-direction:column;min-width:0}
+.ref small{color:var(--muted);font-size:.85rem}
+
+/* trainer guide */
+.guide{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.guide > div{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:8px;min-width:0}
+footer{color:var(--muted);font-size:.85rem;border-top:1px solid var(--line);padding-top:18px}
+
+/* brand bar (تقني واعي) */
+.brandbar{display:flex;align-items:center;gap:12px;justify-content:space-between;flex-wrap:wrap}
+.brandbar .who{display:flex;align-items:center;gap:12px}
+.brandbar svg{width:40px;height:40px;flex:none}
+.brandbar b{display:block;font-size:1.15rem;line-height:1.2}
+.brandbar small{color:var(--muted);font-size:.88rem}
+.brandbar .kind{font-size:.82rem;padding:1px 12px;border-radius:99px;background:var(--warm-soft);color:var(--warm)}
+.cover{border-bottom-color:var(--gold)!important}
+h2 .no{color:var(--warm)!important;font-weight:700!important}
+footer .fb{display:flex;align-items:center;gap:8px;color:var(--fg);font-weight:700;margin-bottom:6px}
+footer .fb svg{width:22px;height:22px}
+
+@media (max-width:640px){
+  .card-grid{grid-template-columns:1fr 1fr}
+  .refs,.guide{grid-template-columns:1fr}
+  .module{padding:16px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="brandbar"><div class="who"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="تقني واعي"><rect width="64" height="64" rx="14" fill="#13553F"/><rect x="15.75" y="15.75" width="32.5" height="32.5" rx="7.5" fill="none" stroke="#F5F1EA" stroke-width="5"/><rect x="26.9" y="22.5" width="5.6" height="19" rx="1.5" fill="#E5A91B"/></svg><div><b>تقني واعي</b><small>إعداد وتقديم: م. عبدالرحمن زكريا</small></div></div><span class="kind">حقيبة تدريبية</span></div>
+
+<header class="cover" id="cover">
+  <span class="eyebrow">حقيبة تدريبية · مكتبة التعلم من اليوتيوب</span>
+  <h1>Claude Code من الصفر: ابنِ أول موقع وأول تطبيق بدون أن تكتب سطر كود</h1>
+  <p class="lead">كلمة «كود» في الاسم تخيف الناس، لكن Claude Code في حقيقته مبرمج يعمل على جهازك وينفّذ ما تطلبه بالكلام. ابدأ من تطبيق سطح المكتب لا من الشاشة السوداء، واتبع الطريق: مجلد ← خطة ← تطبيق ← GitHub ← رابط.</p>
+  <div class="credit">
+    <span>المصدر: «Claude Code أبسط مما يعتقده الناس»</span><span>قناة Abd Althawabteh</span><span>25 دقيقة</span><span>26 مارس 2026</span>
+    <a href="https://youtu.be/Y2gXim5Lxsg" target="_blank" rel="noopener">شاهد الفيديو</a>
+  </div>
+</header>
+
+<section id="kit-card">
+  <h2><span class="no">01</span>بطاقة الحقيبة</h2>
+  <dl class="card-grid">
+    <div><dt>الفئة المستهدفة</dt><dd>أصحاب أعمال وموظفون وصنّاع محتوى بلا خلفية برمجية</dd></div>
+    <div><dt>المستوى</dt><dd>مبتدئ تماماً</dd></div>
+    <div><dt>المدة</dt><dd>210 دقيقة (تشمل استراحة 15 دقيقة)</dd></div>
+    <div><dt>المتطلبات المسبقة</dt><dd>استخدام الحاسوب والمتصفح، وتجربة سابقة مع أي شات ذكاء اصطناعي</dd></div>
+    <div><dt>الأدوات</dt><dd>حاسوب لكل متدرب، تطبيق Claude لسطح المكتب، اشتراك Claude مدفوع (Pro أو أعلى)، حساب GitHub مجاني</dd></div>
+    <div><dt>أسلوب التقديم</dt><dd>ورشة تطبيقية حضورية أو مباشرة عن بُعد؛ كل متدرب يبني على جهازه</dd></div>
+  </dl>
+</section>
+
+<section id="objectives">
+  <h2><span class="no">02</span>الأهداف التعليمية</h2>
+  <p class="sub">في نهاية الجلسة يستطيع المتدرب أن:</p>
+  <ol class="obj">
+    <li><span class="bloom">فهم</span><span><strong>يميّز</strong> بين Claude الشات وCowork وClaude Code، من خلال تصنيف 6 مهام عملية على الأداة المناسبة، بدقة 5 من 6.</span></li>
+    <li><span class="bloom">تطبيق</span><span><strong>يجهّز</strong> مشروعاً جديداً في Claude Code: يختار مجلداً فارغاً، والنموذج المناسب، ووضع الصلاحيات المناسب، خلال 10 دقائق.</span></li>
+    <li><span class="bloom">إنشاء</span><span><strong>يبني</strong> صفحة هبوط وتطبيقاً صغيراً من برومت واحد باستخدام وضع التخطيط (Plan mode)، ويعدّلهما باختيار عنصر من المعاينة.</span></li>
+    <li><span class="bloom">إنشاء</span><span><strong>يصمّم</strong> ملف <code>CLAUDE.md</code> عن عمله عبر مقابلة مع الذكاء الاصطناعي، ويستخدمه سياقاً لبناء تطبيق مرتبط بعمله.</span></li>
+    <li><span class="bloom">تحليل</span><span><strong>يشرح</strong> رحلة المشروع من الجهاز (localhost) إلى GitHub ثم إلى استضافة مثل Vercel، ويحدد متى يحتاج موصلاً (Connector) أو مهارة (Skill).</span></li>
+  </ol>
+</section>
+
+<section id="agenda">
+  <h2><span class="no">03</span>خريطة الجلسة</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>الوقت</th><th>المحتوى</th><th>الأسلوب</th><th>الدقائق</th></tr></thead>
+    <tbody>
+      <tr><td class="num">0:00–0:10</td><td>افتتاح، سؤال «من يخاف من كلمة كود؟»، اختبار قبلي</td><td>نقاش</td><td class="num">10</td></tr>
+      <tr><td class="num">0:10–0:25</td><td>الوحدة 1: ما هو Claude Code؟</td><td>شرح + نشاط تصنيف</td><td class="num">15</td></tr>
+      <tr><td class="num">0:25–0:40</td><td>الوحدة 2: أين نستخدمه، الاشتراك، النماذج</td><td>عرض + تجهيز</td><td class="num">15</td></tr>
+      <tr><td class="num">0:40–1:00</td><td>الوحدة 3: المجلد وأوضاع الصلاحيات</td><td>عرض + نشاط</td><td class="num">20</td></tr>
+      <tr><td class="num">1:00–1:30</td><td>الوحدة 4: أول مشروع، صفحة هبوط وتعديلها</td><td>نشاط تطبيقي</td><td class="num">30</td></tr>
+      <tr><td class="num">1:30–1:45</td><td>استراحة</td><td>—</td><td class="num">15</td></tr>
+      <tr><td class="num">1:45–2:15</td><td>الوحدة 5: وضع التخطيط وتطبيق صغير، وفهم localhost</td><td>نشاط تطبيقي</td><td class="num">30</td></tr>
+      <tr><td class="num">2:15–2:50</td><td>الوحدة 6: ملف CLAUDE.md وتطبيق لعملك</td><td>نشاط تطبيقي + نقاش</td><td class="num">35</td></tr>
+      <tr><td class="num">2:50–3:05</td><td>الوحدة 7: التخصيص، الموصلات والمهارات وبيئة VS Code</td><td>شرح + عرض</td><td class="num">15</td></tr>
+      <tr><td class="num">3:05–3:20</td><td>الوحدة 8: GitHub والنسخ والنشر برابط</td><td>عرض + نشاط</td><td class="num">15</td></tr>
+      <tr><td class="num">3:20–3:30</td><td>اختبار بعدي، خطة الأيام السبعة، إغلاق</td><td>تقييم</td><td class="num">10</td></tr>
+    </tbody>
+    <tfoot><tr><td colspan="3">المجموع</td><td class="num">210</td></tr></tfoot>
+  </table></div>
+</section>
+
+<section id="pre-test">
+  <h2><span class="no">04</span>اختبار قبلي</h2>
+  <p class="sub">ثلاث دقائق، بلا إجابات صحيحة أو خاطئة. الهدف أن يعرف المدرب نقطة البداية.</p>
+  <ol class="q">
+    <li>ما الفرق في رأيك بين أن تطلب من ChatGPT «اكتب لي موقعاً» وأن تطلبه من Claude Code؟</li>
+    <li>لو بنيتَ موقعاً على جهازك، كيف يصل إليه شخص آخر؟</li>
+    <li>ما الذي يجعل الذكاء الاصطناعي «يعرف» عملك قبل أن تشرحه له في كل مرة؟</li>
+  </ol>
+</section>
+
+<section id="modules">
+  <h2><span class="no">05</span>الوحدات</h2>
+
+  <figure>
+    <div class="scroll"><svg viewBox="0 0 760 210" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="رحلة المشروع من الفكرة إلى الرابط">
+      <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs>
+      <g font-family="Times New Roman, Amiri, serif" text-anchor="middle">
+        <rect x="640" y="30" width="110" height="64" rx="10" fill="var(--warm-soft)" stroke="var(--warm)"/>
+        <text x="695" y="58" font-size="16" font-weight="700" fill="var(--fg)">الشات</text>
+        <text x="695" y="80" font-size="13" fill="var(--muted)">فكرة ← برومت</text>
+        <rect x="490" y="30" width="125" height="64" rx="10" fill="var(--accent-soft)" stroke="var(--accent)"/>
+        <text x="552" y="58" font-size="16" font-weight="700" fill="var(--fg)">Claude Code</text>
+        <text x="552" y="80" font-size="13" fill="var(--muted)">مجلد + خطة</text>
+        <rect x="345" y="30" width="120" height="64" rx="10" fill="var(--surface)" stroke="var(--line)"/>
+        <text x="405" y="58" font-size="16" font-weight="700" fill="var(--fg)">localhost</text>
+        <text x="405" y="80" font-size="13" fill="var(--muted)">يعمل على جهازك</text>
+        <rect x="200" y="30" width="120" height="64" rx="10" fill="var(--surface)" stroke="var(--line)"/>
+        <text x="260" y="58" font-size="16" font-weight="700" fill="var(--fg)">GitHub</text>
+        <text x="260" y="80" font-size="13" fill="var(--muted)">نسخ محفوظة</text>
+        <rect x="10" y="30" width="165" height="64" rx="10" fill="var(--accent)" />
+        <text x="92" y="58" font-size="16" font-weight="700" fill="var(--bg)">Vercel ← رابط</text>
+        <text x="92" y="80" font-size="13" fill="var(--bg)">يراه الجميع</text>
+        <path d="M638 62H619" stroke="var(--muted)" stroke-width="2" marker-end="url(#ar)"/>
+        <path d="M488 62H469" stroke="var(--muted)" stroke-width="2" marker-end="url(#ar)"/>
+        <path d="M343 62H324" stroke="var(--muted)" stroke-width="2" marker-end="url(#ar)"/>
+        <path d="M198 62H179" stroke="var(--muted)" stroke-width="2" marker-end="url(#ar)"/>
+        <rect x="490" y="130" width="125" height="56" rx="10" fill="none" stroke="var(--warm)" stroke-dasharray="5 4"/>
+        <text x="552" y="155" font-size="15" font-weight="700" fill="var(--fg)">CLAUDE.md</text>
+        <text x="552" y="175" font-size="12" fill="var(--muted)">ذاكرة عملك</text>
+        <path d="M552 128V98" stroke="var(--warm)" stroke-width="2" marker-end="url(#ar)"/>
+        <text x="405" y="160" font-size="13" fill="var(--muted)">الوحدات 4–5</text>
+        <text x="200" y="160" font-size="13" fill="var(--muted)">الوحدة 8</text>
+        <text x="695" y="160" font-size="13" fill="var(--muted)">الوحدة 6</text>
+      </g>
+    </svg></div>
+    <figcaption>خريطة الحقيبة: كل وحدة خطوة في رحلة مشروع واحد، من الفكرة في الشات إلى رابط يفتحه الناس.</figcaption>
+  </figure>
+
+  <article class="module">
+    <header><span class="tag">الوحدة 1 · 15 دقيقة · الهدف 1</span><h3>ما هو Claude Code؟ مبرمج على جهازك</h3></header>
+    <p class="opener">لو عندك مبرمج يجلس بجانبك وينفّذ أي أداة تطلبها خلال دقائق، ماذا ستطلب منه أولاً؟</p>
+    <div class="box"><h4>الشرح</h4>
+      <p>أغلب الناس لا يستخدمون Claude Code لأن اسمه فيه كلمة «كود»، فيظنون أنه للمبرمجين فقط. الفرق الحقيقي عن ChatGPT أو Gemini أو Claude العادي أن Claude Code <strong>يعمل على ملفات جهازك</strong>: ينشئها ويعدّلها ويحذفها بنفسه. لذلك يستطيع أن يبني مواقع وتطبيقات ولوحات متابعة (Dashboards) وأدوات وأتمتة، لا أن يكتب لك نصاً تنسخه فقط. ويمكن ربطه ببياناتك مثل Google Drive وSlack وGitHub.</p>
+    </div>
+    <div class="analogy"><b>التشبيه من الفيديو:</b> «أتخيّله كوكيل أو مبرمج عندي، يسوّي لي أي شيء بالكود بدون ما أتدخّل». وأدوات البرمجة بالكلام (Vibe Coding) أغلبها تعمل بـClaude Code من الداخل، فاستخدامه مباشرة يشبه الذهاب إلى المصدر.</div>
+    <div class="box"><h4>من الفيديو</h4><p>المقدمة: لماذا يخاف الناس منه، وما الذي يميّزه <a class="ts" href="https://youtu.be/Y2gXim5Lxsg?t=46" target="_blank" rel="noopener">00:46</a>، وتشبيه المبرمج <a class="ts" href="https://youtu.be/Y2gXim5Lxsg?t=61" target="_blank" rel="noopener">01:01</a>، والعلاقة بأدوات Vibe Coding <a class="ts" href="https://youtu.be/Y2gXim5Lxsg?t=94" target="_blank" rel="noopener">01:34</a>.</p></div>
+    <div class="activity"><h4>نشاط (6 دقائق): أين أذهب؟</h4>
+      <p>وزّع على المتدربين 6 بطاقات، وكل مجموعة تصنّفها: <strong>شات</strong> أم <strong>Claude Code</strong>؟</p>
+      <ul class="tight"><li>صياغة رد على عميل غاضب.</li><li>بناء صفحة هبوط لمشروعي.</li><li>لوحة تعرض أحدث أدوات الذكاء الاصطناعي.</li><li>تلخيص مقال.</li><li>أداة تحسب عروض الأسعار وتحفظها في ملف.</li><li>كتابة برومت لمشروع جديد.</li></ul>
+    </div>
+    <p><strong>تحقق سريع:</strong> ما الشيء الذي يستطيع Claude Code فعله ولا يفعله الشات العادي؟ (التعامل مع ملفات جهازك مباشرة.)</p>
+    <p class="trainer-note"><strong>ملاحظة للمدرب:</strong> المتدرب يظن أن عليه «تعلّم البرمجة أولاً». صحّح ذلك مبكراً: في هذه الجلسة لن يقرأ أحد سطراً من الكود. لكن نبّه أيضاً أن الأداة تعمل على ملفات حقيقية، فالحذر من الصلاحيات (الوحدة 3) جزء من الاستخدام.</p>
+  </article>
+
+  <article class="module">
+    <header><span class="tag">الوحدة 2 · 15 دقيقة · الهدف 2</span><h3>أين نبدأ؟ تطبيق سطح المكتب، الاشتراك، والنماذج</h3></header>
+    <p class="opener">لماذا يبدأ كثيرون بالشاشة السوداء (Terminal) ثم يتركون الأداة بعد يوم؟</p>
+    <div class="box"><h4>الشرح</h4>
+      <p>Claude Code متاح في أماكن كثيرة: الطرفية (Terminal)، وبيئات البرمجة مثل VS Code، وتطبيق Claude لسطح المكتب. للمبتدئ، تطبيق سطح المكتب هو أنسب بداية: ترى الملفات والمعاينة ولا تحتاج أوامر. الاستخدام يتطلب اشتراك Claude مدفوعاً (الفيديو يستخدم Pro). داخل التطبيق ثلاثة أقسام: <strong>Chat</strong> للمحادثة، و<strong>Cowork</strong> وكيل ذكاء اصطناعي، و<strong>Code</strong> وهو موضوعنا.</p>
+      <p>تختار النموذج من أسفل الشاشة: <strong>Opus</strong> الأقوى والأغلى (يستهلك من رصيدك أكثر)، و<strong>Sonnet</strong> متوازن، و<strong>Haiku</strong> الأخف. قاعدة المتحدث: Opus لأول برومت حتى يخطط للمشروع كله، ثم Sonnet للخطوات الأبسط حتى لا يُستهلك الرصيد.</p>
+    </div>
+    <div class="analogy"><b>التشبيه من الفيديو:</b> اجعل الأقوى «يخطط» والأوفر «ينفّذ»، كما تكلّف المهندس الخبير بالتصميم ثم يكمل الفريق التنفيذ.</div>
+    <div class="box"><h4>من الفيديو</h4><p>أماكن الاستخدام واختيار سطح المكتب <a class="ts" href="https://youtu.be/Y2gXim5Lxsg?t=127" target="_blank" rel="noopener">02:07</a>، الاشتراك وأقسام التطبيق <a class="ts" href="https://youtu.be/Y2gXim5Lxsg?t=159" target="_blank" rel="noopener">02:39</a>، النماذج وقاعدة Opus ثم Sonnet <a class="ts" href="https://youtu.be/Y2gXim5Lxsg?t=270" target="_blank" rel="noopener">04:30</a>.</p></div>
+    <div class="activity"><h4>نشاط (7 دقائق): جهّز أداتك</h4><p>كل متدرب يفتح تطبيق Claude لسطح المكتب، يدخل قسم Code، ويحدد مكان قائمة النماذج. ثم يكتب في ورقة: أي نموذج سيستخدم لأول برومت، وأيّه للتعديلات، ولماذا.</p></div>
+    <p><strong>تحقق سريع:</strong> متى تستخدم Opus ومتى تنتقل إلى Sonnet؟</p>
+    <p class="trainer-note"><strong>ملاحظة للمدرب:</strong> أسماء النماذج وأرقام إصداراتها تتغير (الفيديو ذكر Opus 4.6 وSonnet 4.6 في مارس 2026). <span class="addon">إضافة من المدرب</span>علّم القاعدة لا الرقم: الأقوى للتخطيط، والأوفر للتنفيذ.</p>
+  </article>
+
+  <article class="module">
+    <header><span class="tag">الوحدة 3 · 20 دقيقة · الهدف 2</span><h3>المجلد وأوضاع الصلاحيات: من يقرر ماذا؟</h3></header>
+    <p class="opener">لو أعطيت موظفاً جديداً مفاتيح المكتب، هل تعطيه كل المفاتيح من اليوم الأول؟</p>
+    <div class="box"><h4>الشرح</h4>
+      <p>قبل أي مشروع يطلب Claude Code <strong>اختيار مجلد</strong> (Select folder)، لأنه سيكتب ملفات الكود فيه على جهازك. القاعدة: مجلد جديد فارغ لكل مشروع. بعدها يسأل «هل تثق بهذا المجلد؟» (Trust workspace).</p>
+      <p>ثم تختار مستوى الصلاحية:</p>
+      <ul class="tight">
+        <li><strong>Ask permissions:</strong> يسألك قبل كل إنشاء أو تعديل لملف.</li>
+        <li><strong>Auto accept edits:</strong> يعدّل وينشئ دون سؤال، ويسأل في الخطوات الأخطر مثل الحذف وتشغيل الأوامر.</li>
+        <li><strong>Plan mode:</strong> لا ينفذ شيئاً؛ يسألك أسئلة ثم يكتب خطة كاملة وينتظر موافقتك.</li>
+      </ul>
+      <p>يوجد أيضاً وضع تجاوز الصلاحيات (Bypass permissions) الذي ينفذ كل شيء بلا سؤال، والمتحدث يؤجله ويفضّل الأمان في البداية.</p>
+    </div>
+    <div class="analogy"><b>التشبيه من الفيديو:</b> وضع التخطيط «مثل كاتب البرومت تبعي»: حين لا أريد أن أكتب برومت طويلاً، أفتحه فيسألني عن أشياء لم أفكر فيها، ثم يعطيني خطة كاملة.</div>
+    <div class="box"><h4>من الفيديو</h4><p>اختيار المجلد ولماذا <a class="ts" href="https://youtu.be/Y2gXim5Lxsg?t=213" target="_blank" rel="noopener">03:33</a>، الثقة بالمجلد <a class="ts" href="https://youtu.be/Y2gXim5Lxsg?t=252" target="_blank" rel="noopener">04:12</a>، الأوضاع الثلاثة <a class="ts" href="https://youtu.be/Y2gXim5Lxsg?t=306" target="_blank" rel="noopener">05:06</a>، Bypass والأمان <a class="ts" href="https://youtu.be/Y2gXim5Lxsg?t=612" target="_blank" rel="noopener">10:12</a>.</p></div>
+    <div class="activity"><h4>نشاط (8 دقائق): اختر الوضع</h4><p>اعرض 4 مواقف، وكل متدرب يرفع بطاقة الوضع المناسب: (1) أول تجربة على مجلد فيه ملفات شخصية مهمة. (2) صفحة بسيطة في مجلد فارغ. (3) تطبيق كامل لعملك. (4) تريد أن تفهم ماذا سيفعل قبل أن يفعله. ناقشوا الإجابات.</p></div>
+    <p><strong>تحقق سريع:</strong> لماذا نختار مجلداً جديداً فارغاً لكل مشروع؟</p>
+    <p class="trainer-note"><strong>ملاحظة للمدرب:</strong> الخطأ الشائع: اختيار سطح المكتب أو مجلد المستندات كله مجلداً للمشروع. اطلب من الجميع إنشاء مجلد باسم <code>my-first-project</code> قبل المتابعة.</p>
+  </article>
+
+  <article class="module">
+    <header><span class="tag">الوحدة 4 · 30 دقيقة · الهدف 3</span><h3>أول مشروع: صفحة هبوط من برومت واحد، ثم تعديلها</h3></header>
+    <p class="opener">كم ساعة تحتاج عادة لصفحة هبوط بسيطة لمشروعك؟ لنرَ كم دقيقة تحتاج اليوم.</p>
+    <div class="box"><h4>الشرح</h4>
+      <p>اكتب طلباً قصيراً: صفحة هبوط بسيطة لعملك. بعد دقائق يبني Claude Code موقعاً كاملاً ويعرضه في المعاينة. التعديل بالكلام: تكتب ما لا يعجبك. ويمكنك أيضاً أن <strong>تختار عنصراً</strong> من المعاينة (مثل الشعار) وتطلب تغييره، وأن تحوّل العرض إلى شكل الجوال.</p>
+      <p>لاحظ أن Claude Code أبطأ من أدوات أخرى لأنه <strong>يختبر عمله بنفسه</strong>: يلتقط صوراً للصفحة، ويتأكد أنها تعمل، ثم يصلح ما يجده.</p>
+    </div>
+    <div class="analogy"><b>التشبيه من الفيديو:</b> «من أول برومت صار مسوّي لي ويب سايت كامل». والبطء ليس عيباً؛ هو مثل موظف يراجع عمله قبل أن يسلّمه.</div>
+    <div class="box"><h4>من الفيديو</h4><p>طلب صفحة الهبوط <a class="ts" href="https://youtu.be/Y2gXim5Lxsg?t=190" target="_blank" rel="noopener">03:10</a>، النتيجة الأولى <a class="ts" href="https://youtu.be/Y2gXim5Lxsg?t=373" target="_blank" rel="noopener">06:13</a>، عرض الجوال واختيار عنصر <a class="ts" href="https://youtu.be/Y2gXim5Lxsg?t=389" target="_blank" rel="noopener">06:29</a>، تغيير الشعار من برق إلى روبوت <a class="ts" href="https://youtu.be/Y2gXim5Lxsg?t=405" target="_blank" rel="noopener">06:45</a>، لماذا يأخذ وقتاً <a class="ts" href="https://youtu.be/Y2gXim5Lxsg?t=427" target="_blank" rel="noopener">07:07</a>.</p></div>
+    <div class="activity"><h4>نشاط (20 دقيقة): صفحتك الأولى</h4>
+      <ul class="tight">
+        <li>في المجلد الفارغ، وبوضع Auto accept edits ونموذج Opus، اكتب: «سوِّ لي صفحة هبوط بسيطة لـ[مشروعك] من صفحة واحدة».</li>
+        <li>بعد النتيجة، انتقل إلى Sonnet ونفّذ 3 تعديلات: واحد بالكلام، وواحد باختيار عنصر، وواحد لشكل الجوال.</li>
+        <li>شارك لقطة شاشة لصفحتك مع مجموعتك.</li>
+      </ul>
+    </div>
+    <p><strong>تحقق سريع:</strong> اذكر طريقتين لتعديل الصفحة بعد بنائها.</p>
+    <p class="trainer-note"><strong>ملاحظة للمدرب:</strong> الروابط في الصفحة الأولى غالباً لا تعمل (تعود للصفحة نفسها)، وهذا متوقع في صفحة من برومت واحد. استخدمها فرصة لتعليم التعديل: «اجعل زر التواصل يفتح واتساب».</p>
+  </article>
+
+  <article class="module">
+    <header><span class="tag">الوحدة 5 · 30 دقيقة · الهدف 3</span><h3>وضع التخطيط وتطبيق صغير: الشات يكتب البرومت، وClaude Code يبني</h3></header>
+    <p class="opener">ما الأفضل: أن تكتب البرومت بنفسك، أم أن تطلب من الذكاء الاصطناعي كتابته لك؟</p>
+    <div class="box"><h4>الشرح</h4>
+      <p>الطريقة: اطلب من Claude الشات (بنموذج Sonnet) برومت لتطبيق صغير، مثل لوحة لأفضل 20 أداة ذكاء اصطناعي جديدة. كلما أعطيته سياقاً أكثر عن عملك، كانت النتيجة أفضل. ثم افتح جلسة جديدة في Code، و<strong>غيّر المجلد</strong> إلى مجلد جديد، والصق البرومت مع Plan mode.</p>
+      <p>وضع التخطيط يعرض: السياق، والطريقة، والخطوات، وحتى الألوان والتصميم. تعدّل ما تريد، ثم تضغط «Approve plan and start coding». الصور المرجعية (شكل تحب أن يشبهه تطبيقك) ترفع الجودة كثيراً.</p>
+      <p>النتيجة تعمل على <strong>localhost</strong>: أي على جهازك فقط، ولا يراها أحد غيرك. أدوات Vibe Coding تعطيك رابطاً جاهزاً من سحابتها، أما مع Claude Code فالنشر خطوات إضافية (الوحدة 8).</p>
+    </div>
+    <div class="analogy"><b>التشبيه من الفيديو:</b> «ولا أعطيته حتى ريفرنس»: برومت واحد أنتج لوحة كاملة، والصور المرجعية هي ما يجعل النتيجة تشبه ما في رأسك.</div>
+    <div class="box"><h4>من الفيديو</h4><p>طلب البرومت من الشات <a class="ts" href="https://youtu.be/Y2gXim5Lxsg?t=464" target="_blank" rel="noopener">07:44</a>، تغيير المجلد لمشروع جديد <a class="ts" href="https://youtu.be/Y2gXim5Lxsg?t=543" target="_blank" rel="noopener">09:03</a>، ما يعرضه وضع التخطيط <a class="ts" href="https://youtu.be/Y2gXim5Lxsg?t=577" target="_blank" rel="noopener">09:37</a>، النتيجة والصور المرجعية <a class="ts" href="https://youtu.be/Y2gXim5Lxsg?t=628" target="_blank" rel="noopener">10:28</a>، معنى localhost <a class="ts" href="https://youtu.be/Y2gXim5Lxsg?t=664" target="_blank" rel="noopener">11:04</a>.</p></div>
+    <div class="activity"><h4>نشاط (20 دقيقة): لوحتك الصغيرة</h4><p>اطلب من الشات برومت لـ«تطبيق صغير/لوحة» يخص عملك (مثلاً: متابعة طلبات العملاء، أو أفكار محتوى أسبوعية). الصقه في Code بوضع Plan mode داخل مجلد جديد. اقرأ الخطة وعدّل نقطة واحدة على الأقل قبل الموافقة.</p></div>
+    <p><strong>تحقق سريع:</strong> إذا أرسلت رابط localhost لصديقك، هل سيفتح معه؟ لماذا؟</p>
+    <p class="trainer-note"><strong>ملاحظة للمدرب:</strong> أكثر خطأ في هذه الوحدة: نسيان تغيير المجلد، فيكتب التطبيق الجديد فوق صفحة الهبوط. راقب الشاشات قبل لصق البرومت.</p>
+  </article>
+
+  <article class="module">
+    <header><span class="tag">الوحدة 6 · 35 دقيقة · الهدف 4</span><h3>ملف CLAUDE.md: اجعل Claude Code يعرف عملك</h3></header>
+    <p class="opener">كم مرة شرحت للذكاء الاصطناعي من أنت وماذا تعمل؟ ماذا لو شرحتها مرة واحدة فقط؟</p>
+    <div class="box"><h4>الشرح</h4>
+      <p>لبناء تطبيقات حقيقية لعملك، يجب أن يعرف Claude Code أكبر قدر عنك. الطريقة: اطلب من الشات أن <strong>يجري معك مقابلة</strong> عن عملك، ثم يكتب النتيجة في ملف <code>CLAUDE.md</code>. يمكن فعل ذلك أيضاً مع ChatGPT أو Gemini.</p>
+      <p>ضع الملف في مجلد المشروع. Claude Code يعود إليه في كل مرة يعمل فيها، فيبقى فاهماً لفكرتك. بعدها اطلب التطبيق، واذكر صراحة «استخدم CLAUDE.md كسياق».</p>
+      <p>إذا احتاج التطبيق ذكاءً اصطناعياً داخله (مثل تحليل الأخبار)، فسيحتاج <strong>مفتاح API</strong>. اشتراك Claude العادي لا يشمل الـAPI؛ هو اشتراك منفصل (المتحدث استخدم مفتاح OpenAI لأن عنده رصيد فيه). ولا تنشئ ملفات الإعداد بنفسك: اطلب من Claude Code إنشاء ملف <code>.env.local</code> ثم ضع المفتاح فيه. واطلب منه «تأكد أن المشروع يعمل وشغّله بنفسك».</p>
+    </div>
+    <div class="analogy"><b>التشبيه من الفيديو:</b> CLAUDE.md هو الملف الذي «يضل كلود كل ما بده يسوي لنا شيء يرجع له»، كملف تعريف تعطيه لكل موظف جديد.</div>
+    <div class="box"><h4>من الفيديو</h4><p>فكرة المقابلة وملف CLAUDE.md <a class="ts" href="https://youtu.be/Y2gXim5Lxsg?t=716" target="_blank" rel="noopener">11:56</a>، لماذا يعود إليه Claude <a class="ts" href="https://youtu.be/Y2gXim5Lxsg?t=753" target="_blank" rel="noopener">12:33</a>، وضعه في المجلد <a class="ts" href="https://youtu.be/Y2gXim5Lxsg?t=788" target="_blank" rel="noopener">13:08</a>، تطبيق أفكار المحتوى <a class="ts" href="https://youtu.be/Y2gXim5Lxsg?t=847" target="_blank" rel="noopener">14:07</a>، «تأكد أنه شغّال» <a class="ts" href="https://youtu.be/Y2gXim5Lxsg?t=887" target="_blank" rel="noopener">14:47</a>، مفتاح API والاشتراك المنفصل <a class="ts" href="https://youtu.be/Y2gXim5Lxsg?t=936" target="_blank" rel="noopener">15:36</a>، النتيجة <a class="ts" href="https://youtu.be/Y2gXim5Lxsg?t=999" target="_blank" rel="noopener">16:39</a>.</p></div>
+    <div class="activity"><h4>نشاط (25 دقيقة): ملف عملك</h4>
+      <ul class="tight">
+        <li>(10 د) استخدم برومت المقابلة من مجلد «برومبتات وقوالب جاهزة» وأجب عن أسئلة الشات.</li>
+        <li>(5 د) احفظ الناتج باسم <code>CLAUDE.md</code> في مجلد جديد.</li>
+        <li>(10 د) افتح المجلد في Code واطلب تطبيقاً صغيراً لعملك مع «استخدم CLAUDE.md كسياق» بوضع Plan mode. قارن الخطة بخطة الوحدة 5: ما الذي صار أدق؟</li>
+      </ul>
+    </div>
+    <p><strong>تحقق سريع:</strong> هل اشتراك Claude Pro يعطيك مفتاح API لتطبيقك؟</p>
+    <p class="trainer-note"><strong>ملاحظة للمدرب:</strong> <span class="addon">إضافة من المدرب</span>شدّد على أن مفتاح API سرّ مثل كلمة المرور: لا يُلصق في الشات العام ولا يُرفع إلى GitHub. ملف <code>.env.local</code> يُستثنى عادة من الرفع، واطلب من Claude Code التأكد من ذلك.</p>
+  </article>
+
+  <article class="module">
+    <header><span class="tag">الوحدة 7 · 15 دقيقة · الهدف 5</span><h3>التخصيص: الموصلات والمهارات وVS Code</h3></header>
+    <p class="opener">ماذا لو تذكّر الذكاء الاصطناعي طريقتك في العمل كما يتذكر اللاعب حركات الشطرنج؟</p>
+    <div class="box"><h4>الشرح</h4>
+      <p>من قائمة التخصيص (Customize) يمكن ربط Claude Code بتطبيقات مثل Gmail وGoogle Drive وNotion وSlack وHubSpot عبر <strong>الموصلات</strong> (Connectors)، فيتحكم فيها كموظف عندك.</p>
+      <p><strong>المهارة</strong> (Skill) ملف تعلّم فيه الذكاء الاصطناعي طريقة عمل معينة: أسلوب كود، أو تصميم، أو خطوات مهمة. تبقى محفوظة، فيعود إليها في أي جلسة جديدة. يمكنك كتابتها بنفسك أو شراؤها أو تنزيل الجاهز، مثل مهارة Frontend Design من Anthropic، والإضافات (Plugins) التي تجمع مهارات.</p>
+      <p>وللتقنيين: افتح المجلد في VS Code أو Antigravity لترى بنية الكود وتعدّله، أو ثبّت إضافة «Claude Code for VS Code».</p>
+    </div>
+    <div class="analogy"><b>التشبيه من الفيديو:</b> تعلّمت الشطرنج اليوم، وبعد أسبوع تلعب دون أن تتعلمه من جديد لأنه «مخزّن بمخك». المهارة هي ذاكرة الشطرنج عند الذكاء الاصطناعي.</div>
+    <div class="box"><h4>من الفيديو</h4><p>الموصلات <a class="ts" href="https://youtu.be/Y2gXim5Lxsg?t=1093" target="_blank" rel="noopener">18:13</a>، تشبيه الشطرنج <a class="ts" href="https://youtu.be/Y2gXim5Lxsg?t=1143" target="_blank" rel="noopener">19:03</a>، مصادر المهارات والإضافات <a class="ts" href="https://youtu.be/Y2gXim5Lxsg?t=1199" target="_blank" rel="noopener">19:59</a>، VS Code وAntigravity <a class="ts" href="https://youtu.be/Y2gXim5Lxsg?t=1276" target="_blank" rel="noopener">21:16</a>.</p></div>
+    <div class="activity"><h4>نشاط (7 دقائق): مهارتك الأولى على ورق</h4><p>اكتب ثلاثة أشياء تكررها في عملك كل أسبوع. اختر واحداً، واكتب له 5 خطوات كما تشرحها لموظف جديد. هذه مسودة أول مهارة لك.</p></div>
+    <p><strong>تحقق سريع:</strong> ما الفرق بين الموصل والمهارة؟ (الموصل يعطيه وصولاً إلى تطبيق، والمهارة تعلّمه طريقة عمل.)</p>
+    <p class="trainer-note"><strong>ملاحظة للمدرب:</strong> المتدربون يندفعون لتنزيل عشرات المهارات الجاهزة. اربطها بمادة «وقّف تنزيل Skills» في المكتبة: مهارات قليلة تكتبها لعملك أنفع من مئات منزّلة.</p>
+  </article>
+
+  <article class="module">
+    <header><span class="tag">الوحدة 8 · 15 دقيقة · الهدف 5</span><h3>GitHub والنشر: من جهازك إلى رابط يراه الناس</h3></header>
+    <p class="opener">عدّلت تطبيقك اليوم فتعطّل كل شيء. كيف تعود إلى نسخة الأمس التي كانت تعمل؟</p>
+    <div class="box"><h4>الشرح</h4>
+      <p><strong>GitHub</strong> مجلد على السحابة لكودك، عام (Public) أو خاص (Private). كل رفع يسجّل نسخة، فإذا تعطل شيء تستعيد آخر نسخة كانت تعمل.</p>
+      <p>والفائدة الثانية: النشر. تربط GitHub من Customize ← Connectors، ثم تقول لـClaude Code «ارفع المشروع على GitHub» فينشئ مستودعاً (Repository) ويرفع إليه. بعدها تربط GitHub بخدمة استضافة مثل <strong>Vercel</strong> (فيها خطة مجانية)، فتأخذ الكود وتشغّله وتعطيك رابطاً عاماً يستخدمه الناس.</p>
+    </div>
+    <div class="analogy"><b>التشبيه من الفيديو:</b> «تخيّله زي فولدر مرفوع على سحابة»، وكل رفع صورة محفوظة لذلك اليوم.</div>
+    <div class="box"><h4>من الفيديو</h4><p>ما هو GitHub <a class="ts" href="https://youtu.be/Y2gXim5Lxsg?t=1348" target="_blank" rel="noopener">22:28</a>، النسخ الاحتياطية <a class="ts" href="https://youtu.be/Y2gXim5Lxsg?t=1369" target="_blank" rel="noopener">22:49</a>، من GitHub إلى استضافة <a class="ts" href="https://youtu.be/Y2gXim5Lxsg?t=1404" target="_blank" rel="noopener">23:24</a>، الربط والرفع <a class="ts" href="https://youtu.be/Y2gXim5Lxsg?t=1439" target="_blank" rel="noopener">23:59</a>، Vercel والرابط <a class="ts" href="https://youtu.be/Y2gXim5Lxsg?t=1456" target="_blank" rel="noopener">24:16</a>.</p></div>
+    <div class="activity"><h4>نشاط (8 دقائق): رتّب الرحلة</h4><p>وزّع 6 بطاقات مبعثرة: فكرة في الشات · برومت · Claude Code في مجلد · localhost · GitHub · Vercel ورابط. كل مجموعة ترتّبها وتكتب تحت كل بطاقة جملة واحدة: ماذا يحدث هنا؟ (من عنده حساب GitHub يربطه ويطلب رفع مشروع الوحدة 4.)</p></div>
+    <p><strong>تحقق سريع:</strong> ما الفائدتان من رفع المشروع إلى GitHub؟</p>
+    <p class="trainer-note"><strong>ملاحظة للمدرب:</strong> كثيرون يظنون أن GitHub نفسه «ينشر الموقع». وضّح أنه مخزن للنسخ، والاستضافة (Vercel) هي التي تشغّل الموقع وتعطي الرابط.</p>
+  </article>
+</section>
+
+<section id="compare">
+  <h2><span class="no">06</span>جدول المقارنة</h2>
+  <p class="sub">المتدربون يخلطون بين هذه الأدوات. هذا الجدول يحسم متى تستخدم كلاً منها.</p>
+  <div class="tbl"><table>
+    <thead><tr><th></th><th>Claude الشات</th><th>Claude Code</th><th>أدوات Vibe Coding</th></tr></thead>
+    <tbody>
+      <tr><th>ماذا يُنتج</th><td>نصاً وأفكاراً وبرومت</td><td>ملفات حقيقية على جهازك: مواقع وتطبيقات وأدوات</td><td>تطبيقاً على سحابة الأداة</td></tr>
+      <tr><th>أين يعمل المشروع</th><td>لا يوجد مشروع</td><td>على جهازك (localhost) ثم تنشره</td><td>على سحابتهم مباشرة</td></tr>
+      <tr><th>الرابط للناس</th><td>—</td><td>عبر GitHub ثم استضافة مثل Vercel</td><td>جاهز فوراً باسم الأداة</td></tr>
+      <tr><th>المرونة</th><td>محادثة فقط</td><td>عالية: ملفات، موصلات، مهارات، أي أتمتة</td><td>محدودة بما تتيحه الأداة</td></tr>
+      <tr><th>أفضل استخدام</th><td>كتابة البرومت والمقابلة لملف CLAUDE.md</td><td>بناء ما تحتاجه لعملك</td><td>نموذج سريع تشاركه</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="glossary">
+  <h2><span class="no">07</span>المصطلحات</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>المصطلح</th><th>بالعربية</th><th>التعريف</th></tr></thead>
+    <tbody>
+      <tr><td><span class="en">Claude Code</span></td><td>كلود كود</td><td>وكيل برمجة من Anthropic ينشئ الملفات ويعدّلها على جهازك بناءً على طلبك بالكلام.</td></tr>
+      <tr><td><span class="en">Vibe Coding</span></td><td>البرمجة بالكلام</td><td>بناء البرامج بوصفها للذكاء الاصطناعي دون كتابة الكود بنفسك.</td></tr>
+      <tr><td><span class="en">Folder / Workspace</span></td><td>مجلد المشروع</td><td>المكان على جهازك الذي يكتب فيه Claude Code ملفات المشروع.</td></tr>
+      <tr><td><span class="en">Ask permissions</span></td><td>اطلب الإذن</td><td>وضع يسألك فيه قبل كل تعديل أو إنشاء لملف.</td></tr>
+      <tr><td><span class="en">Auto accept edits</span></td><td>قبول التعديلات تلقائياً</td><td>وضع يعدّل وينشئ الملفات دون سؤال، ويسأل في الخطوات الأخطر.</td></tr>
+      <tr><td><span class="en">Plan mode</span></td><td>وضع التخطيط</td><td>وضع يسأل ويكتب خطة كاملة ولا ينفذ قبل موافقتك.</td></tr>
+      <tr><td><span class="en">Opus / Sonnet / Haiku</span></td><td>نماذج Claude</td><td>من الأقوى والأغلى إلى الأخف والأوفر.</td></tr>
+      <tr><td><span class="en">localhost</span></td><td>الخادم المحلي</td><td>تشغيل الموقع على جهازك فقط؛ لا يراه غيرك.</td></tr>
+      <tr><td><span class="en">CLAUDE.md</span></td><td>ملف تعريف المشروع</td><td>ملف نصي في المجلد يصف عملك وقواعدك، يعود إليه Claude في كل مرة.</td></tr>
+      <tr><td><span class="en">API key</span></td><td>مفتاح الواجهة البرمجية</td><td>رمز سري يسمح لتطبيقك باستخدام نموذج ذكاء اصطناعي، باشتراك منفصل.</td></tr>
+      <tr><td><span class="en">Connector</span></td><td>موصل</td><td>ربط يعطي Claude وصولاً إلى تطبيق مثل Gmail أو GitHub.</td></tr>
+      <tr><td><span class="en">Skill</span></td><td>مهارة</td><td>ملف يعلّم Claude طريقة عمل محددة، ويعود إليه في أي جلسة.</td></tr>
+      <tr><td><span class="en">GitHub / Repository</span></td><td>غيت هب / مستودع</td><td>تخزين سحابي للكود يحفظ كل نسخة، والمستودع مجلد مشروع واحد فيه.</td></tr>
+      <tr><td><span class="en">Vercel / Hosting</span></td><td>استضافة</td><td>خدمة تأخذ الكود من GitHub وتشغّله وتعطيك رابطاً عاماً.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="post-test">
+  <h2><span class="no">08</span>الاختبار البعدي</h2>
+  <p class="sub">اضغط على السؤال لرؤية الإجابة والسبب.</p>
+  <div>
+    <details><summary>1. ما الذي يميّز Claude Code عن Claude الشات العادي؟</summary><p>يعمل على ملفات جهازك: ينشئها ويعدّلها ويحذفها، فيبني مواقع وتطبيقات فعلية.</p><p class="why">الشات يعطيك نصاً تنسخه، أما Claude Code فينفذ بنفسه داخل مجلد المشروع.</p></details>
+    <details><summary>2. أنت مبتدئ تماماً. من أين تبدأ مع Claude Code؟</summary><p>من تطبيق Claude لسطح المكتب (قسم Code)، لا من الطرفية.</p><p class="why">ترى فيه الملفات والمعاينة دون أوامر، وهو ما ينصح به المتحدث كبداية.</p></details>
+    <details><summary>3. موقف: تريد تطبيقاً كاملاً لعملك ولا تعرف كيف تصف كل تفاصيله. أي وضع تختار؟</summary><p>Plan mode (وضع التخطيط).</p><p class="why">يسألك عن أشياء لم تفكر فيها، ويكتب خطة كاملة، ولا ينفذ قبل موافقتك.</p></details>
+    <details><summary>4. لماذا يستخدم المتحدث Opus لأول برومت ثم ينتقل إلى Sonnet؟</summary><p>لأن Opus الأقوى في التخطيط لكنه يستهلك الرصيد أكثر، وSonnet يكفي للتعديلات الأبسط.</p><p class="why">القاعدة: الأقوى يخطط، والأوفر ينفذ.</p></details>
+    <details><summary>5. أرسلت لصديقك رابط <code>localhost:3000</code> فلم يفتح. لماذا؟</summary><p>لأن localhost يعني أن الموقع يعمل على جهازك فقط.</p><p class="why">ليصل إليه الآخرون: ارفعه إلى GitHub ثم انشره عبر استضافة مثل Vercel.</p></details>
+    <details><summary>6. ما وظيفة ملف CLAUDE.md، وكيف تصنعه بسهولة؟</summary><p>يعرّف Claude بعملك وفكرتك، ويعود إليه في كل مرة. تصنعه بطلب مقابلة من الشات ثم حفظ النتيجة بهذا الاسم في مجلد المشروع.</p><p class="why">كلما عرف Claude Code عن عملك أكثر، صارت التطبيقات أقرب لما تحتاجه.</p></details>
+    <details><summary>7. عندك اشتراك Claude Pro وتطبيقك يحتاج ذكاءً اصطناعياً داخله. هل يكفي الاشتراك؟</summary><p>لا. تحتاج مفتاح API باشتراك منفصل (من Anthropic أو مزود آخر مثل OpenAI).</p><p class="why">اشتراك Claude العادي لاستخدامك أنت، والـAPI لاستخدام تطبيقك.</p></details>
+    <details><summary>8. أيهما يناسب كل حالة: موصل أم مهارة؟ (أ) يقرأ بريدك في Gmail. (ب) يكتب صفحاتك دائماً بخط وألوان علامتك.</summary><p>(أ) موصل، (ب) مهارة.</p><p class="why">الموصل يعطي وصولاً إلى تطبيق، والمهارة تعلّم طريقة عمل محفوظة.</p></details>
+  </div>
+</section>
+
+<section id="transfer">
+  <h2><span class="no">09</span>خطة نقل الأثر (7 أيام)</h2>
+  <div>
+    <div class="task"><input type="checkbox" id="t1"><label for="t1"><strong>اليوم 1:</strong> ثبّت تطبيق Claude لسطح المكتب، وأنشئ مجلد <code>claude-projects</code> فيه مجلد لكل مشروع.</label></div>
+    <div class="task"><input type="checkbox" id="t2"><label for="t2"><strong>اليوم 2:</strong> ابنِ صفحة هبوط لعملك، ونفّذ 5 تعديلات (منها واحد على شكل الجوال).</label></div>
+    <div class="task"><input type="checkbox" id="t3"><label for="t3"><strong>اليوم 3:</strong> أجرِ مقابلة CLAUDE.md مع الشات، واحفظ الملف.</label></div>
+    <div class="task"><input type="checkbox" id="t4"><label for="t4"><strong>اليوم 4:</strong> ابنِ تطبيقاً صغيراً لعملك بوضع Plan mode ومع CLAUDE.md، وأعطه صورة مرجعية واحدة.</label></div>
+    <div class="task"><input type="checkbox" id="t5"><label for="t5"><strong>اليوم 5:</strong> أنشئ حساب GitHub، واربطه، واطلب «ارفع المشروع على GitHub» (مستودع خاص).</label></div>
+    <div class="task"><input type="checkbox" id="t6"><label for="t6"><strong>اليوم 6:</strong> اربط المستودع بـVercel واحصل على رابط عام. أرسله لشخص واحد واسمع رأيه.</label></div>
+    <div class="task"><input type="checkbox" id="t7"><label for="t7"><strong>اليوم 7:</strong> حوّل مهمة تكررها أسبوعياً إلى مسودة مهارة (Skill) من 5 خطوات، وقِس الوقت الذي وفّرته هذا الأسبوع.</label></div>
+  </div>
+</section>
+
+<section id="references">
+  <h2><span class="no">10</span>المصادر</h2>
+  <div class="refs">
+    <a class="ref" href="https://youtu.be/Y2gXim5Lxsg" target="_blank" rel="noopener"><img src="https://www.google.com/s2/favicons?domain=youtube.com&amp;sz=64" alt="" width="28" height="28" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'mono',textContent:'Y'}))"><span><b>الفيديو الأصلي</b><small>Abd Althawabteh على YouTube</small></span></a>
+    <a class="ref" href="https://claude.com/product/claude-code" target="_blank" rel="noopener"><img src="https://www.google.com/s2/favicons?domain=claude.com&amp;sz=64" alt="" width="28" height="28" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'mono',textContent:'C'}))"><span><b>Claude Code</b><small>صفحة المنتج والتنزيل</small></span></a>
+    <a class="ref" href="https://code.claude.com/docs/en/overview" target="_blank" rel="noopener"><img src="https://www.google.com/s2/favicons?domain=claude.com&amp;sz=64" alt="" width="28" height="28" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'mono',textContent:'D'}))"><span><b>توثيق Claude Code</b><small>الدليل الرسمي من Anthropic</small></span></a>
+    <a class="ref" href="https://claude.com/pricing" target="_blank" rel="noopener"><img src="https://www.google.com/s2/favicons?domain=claude.com&amp;sz=64" alt="" width="28" height="28" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'mono',textContent:'P'}))"><span><b>اشتراكات Claude</b><small>الخطط والأسعار</small></span></a>
+    <a class="ref" href="https://platform.claude.com" target="_blank" rel="noopener"><img src="https://www.google.com/s2/favicons?domain=claude.com&amp;sz=64" alt="" width="28" height="28" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'mono',textContent:'A'}))"><span><b>Claude Platform</b><small>مفاتيح API (اشتراك منفصل)</small></span></a>
+    <a class="ref" href="https://github.com/anthropics/skills" target="_blank" rel="noopener"><img src="https://www.google.com/s2/favicons?domain=github.com&amp;sz=64" alt="" width="28" height="28" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'mono',textContent:'S'}))"><span><b>Anthropic Skills</b><small>مهارات رسمية جاهزة</small></span></a>
+    <a class="ref" href="https://github.com" target="_blank" rel="noopener"><img src="https://www.google.com/s2/favicons?domain=github.com&amp;sz=64" alt="" width="28" height="28" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'mono',textContent:'G'}))"><span><b>GitHub</b><small>حفظ نسخ الكود</small></span></a>
+    <a class="ref" href="https://vercel.com" target="_blank" rel="noopener"><img src="https://www.google.com/s2/favicons?domain=vercel.com&amp;sz=64" alt="" width="28" height="28" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'mono',textContent:'V'}))"><span><b>Vercel</b><small>استضافة ورابط عام</small></span></a>
+    <a class="ref" href="https://code.visualstudio.com" target="_blank" rel="noopener"><img src="https://www.google.com/s2/favicons?domain=code.visualstudio.com&amp;sz=64" alt="" width="28" height="28" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'mono',textContent:'V'}))"><span><b>VS Code</b><small>محرر الكود للمرحلة المتقدمة</small></span></a>
+  </div>
+</section>
+
+<section id="trainer">
+  <h2><span class="no">11</span>دليل المدرب</h2>
+  <div class="guide">
+    <div><h4>قبل الجلسة</h4><ul class="tight">
+      <li>تأكد أن كل متدرب ثبّت تطبيق Claude ولديه اشتراك مدفوع فعّال.</li>
+      <li>جهّز مشروعاً جاهزاً احتياطياً لمن تتعطل عنده الأداة.</li>
+      <li>اطبع بطاقات أنشطة الوحدات 1 و3 و8.</li>
+      <li>انسخ مجلد «برومبتات وقوالب جاهزة» لكل متدرب.</li>
+      <li>شبكة إنترنت مستقرة؛ البناء يستغرق دقائق.</li>
+    </ul></div>
+    <div><h4>إدارة الوقت</h4><ul class="tight">
+      <li>أثناء انتظار البناء (2–5 دقائق) اشرح المفهوم التالي، كما يفعل المتحدث في الفيديو.</li>
+      <li>الوحدة 6 هي الأهم؛ إن تأخرت فاختصر الوحدة 7 إلى 10 دقائق.</li>
+      <li>ربط Vercel في الوحدة 8 عرض فقط داخل القاعة، والتطبيق في اليوم 6 من الخطة.</li>
+    </ul></div>
+    <div><h4>أخطاء شائعة وتصحيحها</h4><ul class="tight">
+      <li>«لازم أتعلم برمجة أولاً» ← اليوم لن نقرأ سطر كود.</li>
+      <li>اختيار مجلد فيه ملفات مهمة ← مجلد جديد فارغ لكل مشروع.</li>
+      <li>نسيان تغيير المجلد للمشروع الجديد ← راجع اسم المجلد قبل كل برومت.</li>
+      <li>«اشتراك Pro يكفي للـAPI» ← الـAPI اشتراك منفصل.</li>
+      <li>«GitHub ينشر الموقع» ← GitHub يحفظ، والاستضافة تنشر.</li>
+      <li>تشغيل Bypass permissions من البداية ← الأمان أولاً.</li>
+    </ul></div>
+    <div><h4>أسئلة نقاش</h4><ul class="tight">
+      <li>ما أول أداة ستبنيها لعملك هذا الأسبوع، ولماذا هي؟</li>
+      <li>ما المعلومات التي يجب ألا تضعها أبداً في CLAUDE.md؟</li>
+      <li>متى تفضّل أداة Vibe Coding برابط فوري على Claude Code؟</li>
+    </ul></div>
+    <div><h4>تقييم الأثر (Kirkpatrick)</h4><ul class="tight">
+      <li><strong>الانطباع:</strong> سؤال ختامي: «من 1 إلى 5، ما مدى ثقتك أن تبني أداة لعملك وحدك؟»</li><li><strong>التعلّم:</strong> الاختبار القبلي مقابل البعدي.</li>
+      <li><strong>السلوك:</strong> إنجاز خطة الأيام السبعة.</li><li><strong>النتائج:</strong> عدد الأدوات المستخدمة فعلاً في العمل بعد شهر، والساعات الموفَّرة أسبوعياً.</li></ul></div>
+    <div><h4>ربط بمادة سابقة</h4><p>بعد هذه الحقيبة: <a href="../وقّف تنزيل Skills لـ Claude (شوف هاد أول)/00-صفحة الشرح.html">وقّف تنزيل Skills لـ Claude</a> (من القناة نفسها) لبناء المهارات الصحيحة، ثم <a href="../إيه الفرق بين Skills و MCP و Plugins؟ شرح بمثال عملي/00-صفحة الشرح.html">الفرق بين Skills وMCP وPlugins</a> لفهم الموصلات والإضافات.</p></div>
+  </div>
+</section>
+
+<footer><div class="fb"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="تقني واعي"><rect width="64" height="64" rx="14" fill="#13553F"/><rect x="15.75" y="15.75" width="32.5" height="32.5" rx="7.5" fill="none" stroke="#F5F1EA" stroke-width="5"/><rect x="26.9" y="22.5" width="5.6" height="19" rx="1.5" fill="#E5A91B"/></svg>© تقني واعي</div>أُعدّت هذه الحقيبة من فيديو قناة «Abd Althawabteh» لأغراض التعلّم والتدريب. الأفكار والتشبيهات والأمثلة لصاحب الفيديو. الفقرات المعلَّمة «إضافة من المدرب» من إعداد المكتبة.</footer>
+</div>
+</body>
+</html>
