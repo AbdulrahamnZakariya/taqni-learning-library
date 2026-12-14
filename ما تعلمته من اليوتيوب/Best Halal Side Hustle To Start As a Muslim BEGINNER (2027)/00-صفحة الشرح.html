@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>من مهارة إلى أول عميل | حقيبة تدريبية</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap">
+<style>
+/* Layout: a printed training manual. One reading column; the agenda and comparison tables are the only wide moments. */
+:root{
+  --bg:#F4EFE6; --surface:#FBF8F2; --fg:#13251F; --muted:#5E6A62; --line:#E3D9C6;
+  --accent:#13553F; --accent-2:#1D6B52; --accent-soft:#DCEBE3;
+  --warm:#9A6A0C; --warm-soft:#F7E9C6; --gold:#E5A91B;
+  --serif:"Times New Roman",Amiri,Times,serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0E1A16; --surface:#15241F; --fg:#F1EBDF; --muted:#A9B3AA; --line:#263A32;
+  --accent:#6FD0A8; --accent-2:#4FB88E; --accent-soft:#173A2E; --warm:#F0B93A; --warm-soft:#3A2F14; --gold:#F0B93A; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0E1A16; --surface:#15241F; --fg:#F1EBDF; --muted:#A9B3AA; --line:#263A32;
+  --accent:#6FD0A8; --accent-2:#4FB88E; --accent-soft:#173A2E; --warm:#F0B93A; --warm-soft:#3A2F14; --gold:#F0B93A; color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--serif);font-size:19px;line-height:1.85}
+.wrap{max-width:820px;margin:0 auto;padding-block:48px 80px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  display:flex;flex-direction:column;gap:64px}
+h1,h2,h3,h4{font-family:var(--serif);text-wrap:balance;line-height:1.35;margin:0}
+h1{font-size:clamp(2rem,5.5vw,2.8rem)}
+h2{font-size:1.55rem;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+h2 .no{font-size:.85rem;color:var(--muted);font-weight:400;font-variant-numeric:tabular-nums}
+h3{font-size:1.2rem}
+h4{font-size:1rem;color:var(--accent)}
+p{margin:0}
+a{color:var(--accent)}
+a:focus-visible,summary:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+section{display:flex;flex-direction:column;gap:18px}
+.sub{color:var(--muted);font-size:.95rem}
+.ts{font-size:.8rem;direction:ltr;display:inline-block;padding:0 8px;border-radius:4px;background:var(--accent-soft);
+  color:var(--accent);text-decoration:none;vertical-align:middle;white-space:nowrap;font-variant-numeric:tabular-nums}
+.ts:hover{text-decoration:underline}
+.en{direction:ltr;unicode-bidi:isolate;font-style:italic;color:var(--muted)}
+
+/* cover */
+.cover{display:flex;flex-direction:column;gap:16px;border-bottom:2px solid var(--accent);padding-bottom:28px}
+.eyebrow{font-size:.85rem;color:var(--muted);letter-spacing:.02em}
+.lead{font-size:1.2rem}
+.credit{display:flex;flex-wrap:wrap;gap:6px 18px;color:var(--muted);font-size:.92rem}
+
+/* kit card */
+.card-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--line);border-radius:10px;background:var(--surface);overflow:hidden}
+.card-grid div{padding:14px 16px;border-bottom:1px solid var(--line);border-left:1px solid var(--line);display:flex;flex-direction:column;gap:2px;min-width:0}
+.card-grid dt{font-size:.8rem;color:var(--muted)}
+.card-grid dd{margin:0;font-weight:700}
+
+/* objectives */
+ol.obj{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px}
+ol.obj li{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:baseline}
+.bloom{font-size:.78rem;padding:1px 10px;border-radius:99px;background:var(--accent-soft);color:var(--accent);white-space:nowrap}
+
+/* tables */
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:.95rem}
+th,td{padding:11px 14px;text-align:right;vertical-align:top;border-bottom:1px solid var(--line)}
+tr:last-child td{border-bottom:0}
+thead th{background:var(--accent-soft);color:var(--accent);font-weight:700}
+td.num{font-variant-numeric:tabular-nums;white-space:nowrap;direction:ltr;text-align:right}
+tfoot td{font-weight:700;border-top:2px solid var(--line)}
+
+/* questions */
+ol.q{margin:0;padding-inline-start:22px;display:flex;flex-direction:column;gap:8px}
+details{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:12px 16px}
+details + details{margin-top:10px}
+summary{cursor:pointer;font-weight:700}
+details p{margin-top:8px;color:var(--fg)}
+details .why{color:var(--muted);font-size:.93rem}
+
+/* modules */
+.module{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:22px;display:flex;flex-direction:column;gap:14px}
+.module header{display:flex;flex-direction:column;gap:4px}
+.module .tag{font-size:.82rem;color:var(--muted)}
+.opener{font-size:1.08rem;color:var(--accent);font-weight:700}
+.analogy{border-right:3px solid var(--warm);background:var(--warm-soft);padding:10px 14px;border-radius:6px}
+.analogy b{color:var(--warm)}
+.box{display:flex;flex-direction:column;gap:6px;min-width:0}
+.activity{border:1px dashed var(--accent-2);border-radius:8px;padding:12px 14px}
+.trainer-note{font-size:.92rem;color:var(--muted);border-top:1px solid var(--line);padding-top:10px}
+ul.tight{margin:0;padding-inline-start:20px;display:flex;flex-direction:column;gap:4px}
+.addon{font-size:.82rem;padding:1px 8px;border-radius:4px;background:var(--warm-soft);color:var(--warm);margin-inline-end:6px}
+
+/* diagram */
+figure{margin:0;display:flex;flex-direction:column;gap:8px}
+figure svg{width:100%;height:auto;max-width:100%}
+figcaption{font-size:.9rem;color:var(--muted);text-align:center}
+
+/* transfer */
+.task{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:start;padding:10px 0;border-bottom:1px solid var(--line)}
+.task input{width:20px;height:20px;margin-top:6px;accent-color:var(--accent)}
+.task label{cursor:pointer}
+.task input:checked + label{text-decoration:line-through;color:var(--muted)}
+
+/* references */
+.refs{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ref{display:flex;gap:12px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px;text-decoration:none;color:var(--fg);min-width:0}
+.ref:hover{border-color:var(--accent)}
+.ref img,.ref .mono{width:28px;height:28px;border-radius:6px;flex:none}
+.ref .mono{display:grid;place-items:center;background:var(--accent-soft);color:var(--accent);font-weight:700}
+.ref span{display:flex;flex-direction:column;min-width:0}
+.ref small{color:var(--muted);font-size:.85rem}
+
+/* trainer guide */
+.guide{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.guide > div{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:8px;min-width:0}
+footer{color:var(--muted);font-size:.85rem;border-top:1px solid var(--line);padding-top:18px}
+
+
+/* brand bar (تقني واعي) */
+.brandbar{display:flex;align-items:center;gap:12px;justify-content:space-between;flex-wrap:wrap}
+.brandbar .who{display:flex;align-items:center;gap:12px}
+.brandbar svg{width:40px;height:40px;flex:none}
+.brandbar b{display:block;font-size:1.15rem;line-height:1.2}
+.brandbar small{color:var(--muted);font-size:.88rem}
+.brandbar .kind{font-size:.82rem;padding:1px 12px;border-radius:99px;background:var(--warm-soft);color:var(--warm)}
+.cover{border-bottom-color:var(--gold)!important}
+h2 .no{color:var(--warm)!important;font-weight:700!important}
+footer .fb{display:flex;align-items:center;gap:8px;color:var(--fg);font-weight:700;margin-bottom:6px}
+footer .fb svg{width:22px;height:22px}
+
+@media (max-width:640px){
+  .card-grid{grid-template-columns:1fr 1fr}
+  .refs,.guide{grid-template-columns:1fr}
+  .module{padding:16px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body><div class="wrap"><div class="brandbar"><div class="who"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="تقني واعي"><rect width="64" height="64" rx="14" fill="#13553F"/><rect x="15.75" y="15.75" width="32.5" height="32.5" rx="7.5" fill="none" stroke="#F5F1EA" stroke-width="5"/><rect x="26.9" y="22.5" width="5.6" height="19" rx="1.5" fill="#E5A91B"/></svg><div><b>تقني واعي</b><small>إعداد وتقديم: م. عبدالرحمن زكريا</small></div></div><span class="kind">حقيبة تدريبية</span></div>
+
+<header class="cover" id="cover"><span class="eyebrow">حقيبة تدريبية · مكتبة التعلم من اليوتيوب</span><h1>من مهارة إلى أول عميل</h1><p class="lead">اختر خدمة رقمية واحدة تحل مشكلة مالية واضحة. أثبت قدرتك بنموذج، ثم افتح الباب بملاحظة صادقة، وبِع بالأسئلة.</p>
+<div class="credit"><span>المصدر: <span class="en">Best Halal Side Hustle To Start As a Muslim BEGINNER (2027)</span></span><span>قناة Thom J. Défilet</span><span>22:43 دقيقة</span><span>9 ديسمبر 2026</span><a href="https://youtu.be/6afDTb-4Iy0" target="_blank" rel="noopener">شاهد الفيديو</a></div></header>
+<section id="kit-card"><h2><span class="no">01</span>بطاقة الحقيبة</h2><dl class="card-grid"><div><dt>الفئة المستهدفة</dt><dd>المستقلون ومن يبدأ بيع خدمة رقمية</dd></div><div><dt>المستوى</dt><dd>مبتدئ</dd></div><div><dt>المدة</dt><dd>180 دقيقة مع استراحة</dd></div><div><dt>المتطلبات المسبقة</dt><dd>مهارة واحدة، ولو في بدايتها</dd></div><div><dt>الأدوات</dt><dd>جوال، ورق، مؤقّت، إنترنت</dd></div><div><dt>أسلوب التقديم</dt><dd>حضوري أو مباشر عن بعد</dd></div></dl></section>
+<section id="objectives"><h2><span class="no">02</span>الأهداف التعليمية</h2><p class="sub">في نهاية الجلسة يستطيع المتدرب أن:</p><ol class="obj">
+<li><span class="bloom">تقييم</span><span><strong>يختار</strong> خدمة واحدة لجمهور واحد، ويبرر اختياره بواحد من ثلاثة: وقت، أو دخل، أو عملاء.</span></li>
+<li><span class="bloom">تحليل</span><span><strong>يستخرج</strong> ثلاث ملاحظات مؤكدة من موقع شركة خلال 10 دقائق.</span></li>
+<li><span class="bloom">تطبيق</span><span><strong>يلقي</strong> عرض مصعد من ثلاثة أجزاء في عشر ثوانٍ.</span></li>
+<li><span class="bloom">تطبيق</span><span><strong>يدير</strong> خمس دقائق من الأسئلة، ويلخّص المشكلة بجملة يوافق عليها العميل.</span></li>
+<li><span class="bloom">تصميم</span><span><strong>يبني</strong> جدول تسليم من خمس مراحل لخدمته.</span></li></ol></section>
+<section id="agenda"><h2><span class="no">03</span>خريطة الجلسة</h2><div class="tbl"><table><thead><tr><th>الوقت</th><th>المحتوى</th><th>الأسلوب</th><th>الدقائق</th></tr></thead><tbody><tr><td class="num">00:00–00:10</td><td>الافتتاح والاختبار القبلي</td><td>نقاش</td><td class="num">10</td></tr><tr><td class="num">00:10–00:35</td><td>الوحدة 1: اختر خدمة لها مشترٍ</td><td>شرح ونشاط فردي</td><td class="num">25</td></tr><tr><td class="num">00:35–01:05</td><td>الوحدة 2: النموذج قبل العميل</td><td>عرض ونشاط ثنائي</td><td class="num">30</td></tr><tr><td class="num">01:05–01:15</td><td>استراحة</td><td>—</td><td class="num">10</td></tr><tr><td class="num">01:15–01:50</td><td>الوحدة 3: عشر ثوانٍ تفتح الباب</td><td>شرح وإلقاء</td><td class="num">35</td></tr><tr><td class="num">01:50–02:25</td><td>الوحدة 4: المكالمة التي تبيع بالأسئلة</td><td>لعب أدوار</td><td class="num">35</td></tr><tr><td class="num">02:25–02:45</td><td>الوحدة 5: سلّم لتكسب العميل التالي</td><td>شرح ونشاط فردي</td><td class="num">20</td></tr><tr><td class="num">02:45–03:00</td><td>الاختبار البعدي وخطة نقل الأثر</td><td>اختبار والتزام</td><td class="num">15</td></tr></tbody><tfoot><tr><td colspan="3">المجموع</td><td class="num">180</td></tr></tfoot></table></div></section>
+<section id="pre-test"><h2><span class="no">04</span>اختبار قبلي</h2><p class="sub">ثلاث دقائق، بلا إجابات صحيحة أو خاطئة. الهدف أن يعرف المدرب نقطة البداية.</p><ol class="q"><li>كيف تقنع عميلاً بقدرتك إن لم يكن عندك أعمال سابقة؟</li><li>اكتب أول جملة ترسلها إلى شركة لا تعرفك.</li><li>كم من وقت مكالمة البيع يجب أن تتكلم أنت؟</li></ol></section>
+<section id="modules"><h2><span class="no">05</span>الوحدات</h2><figure><svg viewBox="0 0 760 150" role="img" aria-label="المسار من اختيار الخدمة إلى التسليم ثم العميل التالي"><rect x="620" y="20" width="120" height="56" rx="10" fill="var(--accent-soft)" stroke="var(--accent)"/><text x="680" y="55" text-anchor="middle" font-size="20" fill="var(--accent)" font-weight="700">1. خدمة</text><path d="M616 48h-22m6 -6l-6 6 6 6" fill="none" stroke="var(--warm)" stroke-width="2"/><rect x="470" y="20" width="120" height="56" rx="10" fill="var(--accent-soft)" stroke="var(--accent)"/><text x="530" y="55" text-anchor="middle" font-size="20" fill="var(--accent)" font-weight="700">2. نموذج</text><path d="M466 48h-22m6 -6l-6 6 6 6" fill="none" stroke="var(--warm)" stroke-width="2"/><rect x="320" y="20" width="120" height="56" rx="10" fill="var(--accent-soft)" stroke="var(--accent)"/><text x="380" y="55" text-anchor="middle" font-size="20" fill="var(--accent)" font-weight="700">3. تواصل</text><path d="M316 48h-22m6 -6l-6 6 6 6" fill="none" stroke="var(--warm)" stroke-width="2"/><rect x="170" y="20" width="120" height="56" rx="10" fill="var(--accent-soft)" stroke="var(--accent)"/><text x="230" y="55" text-anchor="middle" font-size="20" fill="var(--accent)" font-weight="700">4. مكالمة</text><path d="M166 48h-22m6 -6l-6 6 6 6" fill="none" stroke="var(--warm)" stroke-width="2"/><rect x="20" y="20" width="120" height="56" rx="10" fill="var(--accent-soft)" stroke="var(--accent)"/><text x="80" y="55" text-anchor="middle" font-size="20" fill="var(--accent)" font-weight="700">5. تسليم</text><path d="M80 82v34h600v-30m-6 6l6 -6 6 6" fill="none" stroke="var(--gold)" stroke-width="2" stroke-dasharray="5 5"/><text x="380" y="142" text-anchor="middle" font-size="17" fill="var(--muted)">الشهادة تجلب العميل التالي</text></svg><figcaption>خمس خطوات، وآخرها يغذّي أولها</figcaption></figure><article class="module"><header><span class="tag">الوحدة 1 · 25 دقيقة · الهدف 1</span><h3>اختر خدمة لها مشترٍ</h3></header>
+<p class="opener">ما آخر خدمة دفعت ثمنها؟ وما المشكلة التي حلّتها لك؟</p><div class="box"><h4>الشرح</h4><p>من يبدأ بلا رأس مال يبيع خدمة، لأن المنتج يحتاج مخزوناً. الخدمة الجيدة توفّر وقتاً، أو تزيد دخلاً، أو تجلب عملاء. وكلما كبرت المشكلة ارتفع سعر حلّها. اختر خدمة واحدة وجمهوراً واحداً.</p></div>
+<div class="analogy"><b>التشبيه من الفيديو:</b> من يبحث عن دهّان يختار من الصفحة الأولى في جوجل. مئات الدهّانين في الصفحات المتأخرة لا يراهم أحد.</div>
+<div class="box"><h4>من الفيديو</h4><p>خدمة أم منتج <a class="ts" href="https://youtu.be/6afDTb-4Iy0?t=79" target="_blank" rel="noopener">01:19</a> · سؤال اختبار الخدمة <a class="ts" href="https://youtu.be/6afDTb-4Iy0?t=309" target="_blank" rel="noopener">05:09</a> · مثال الدهّان <a class="ts" href="https://youtu.be/6afDTb-4Iy0?t=330" target="_blank" rel="noopener">05:30</a></p></div>
+<div class="activity"><h4>نشاط (12 دقيقة)</h4><p>يكتب كل متدرب ثلاث خدمات يقدر عليها، وأمام كل واحدة: من يدفع؟ وما المشكلة؟ ثم يختار واحدة ويصوغها في جملة: «أساعد [الجمهور] على [النتيجة]».</p></div><p><strong>تحقق سريع:</strong> هل «أصمم شعارات» جملة كافية؟ ماذا ينقصها؟</p>
+<p class="trainer-note"><strong>ملاحظة للمدرب:</strong> يميل المتدربون إلى توسيع الجمهور خوفاً من ضياع الفرص. ذكّرهم أن الجملة المحددة هي التي يتذكرها الناس.</p></article><article class="module"><header><span class="tag">الوحدة 2 · 30 دقيقة · الهدف 2</span><h3>النموذج قبل العميل</h3></header>
+<p class="opener">كيف تثبت قدرتك إن لم يكن عندك أي عميل؟</p><div class="box"><h4>الشرح</h4><p>يحتاج المبتدئ إلى معرض أعمال ليحصل على عملاء، ويحتاج إلى عملاء ليبني المعرض. الحل نموذج تصنعه بنفسك: صورة للوضع الحالي، ونسخة محسّنة، والفرق بينهما. أقصى مدة سبعة أيام.</p></div>
+<div class="analogy"><b>التشبيه من الفيديو:</b> سمّى صاحب الفيديو هذه الحلقة «معضلة المبتدئ»: كل طرف ينتظر الآخر.</div>
+<div class="box"><h4>من الفيديو</h4><p>المعضلة <a class="ts" href="https://youtu.be/6afDTb-4Iy0?t=453" target="_blank" rel="noopener">07:33</a> · البحث عن موقع قديم <a class="ts" href="https://youtu.be/6afDTb-4Iy0?t=506" target="_blank" rel="noopener">08:26</a> · صورة قبل وبعد <a class="ts" href="https://youtu.be/6afDTb-4Iy0?t=561" target="_blank" rel="noopener">09:21</a></p></div>
+<div class="activity"><h4>نشاط (15 دقيقة)</h4><p>يفتح كل ثنائي موقعاً يقدّمه المدرب، ويكتب ثلاث ملاحظات يستطيع صاحب الموقع التأكد منها بنفسه، ثم يرسم على ورقة نسخة محسّنة لشاشة واحدة.</p></div><p><strong>تحقق سريع:</strong> لماذا نضع الصورتين جنباً إلى جنب؟</p>
+<p class="trainer-note"><strong>ملاحظة للمدرب:</strong> قد ينشر متدرب نموذجاً باسم شركة حقيقية. شدّد على كتابة «نموذج مقترح» وعدم النشر بلا إذن.</p></article><article class="module"><header><span class="tag">الوحدة 3 · 35 دقيقة · الهدف 3</span><h3>عشر ثوانٍ تفتح الباب</h3></header>
+<p class="opener">لو ركب معك عميلك في المصعد، ماذا تقول قبل أن يُفتح الباب؟</p><div class="box"><h4>الشرح</h4><p>التواصل الأول قصير: ملاحظة محددة، ثم أثرها، ثم عرض المساعدة. الناس لا تشتري موقعاً، بل تشتري نتيجته. ويمكن البدء بعدد قليل من الأعمال المجانية مقابل رأي صادق، أو الذهاب مباشرة إلى شركات تحتاج الخدمة. الهدف اليومي في الفيديو من 25 إلى 50 عميلاً محتملاً.</p></div>
+<div class="analogy"><b>التشبيه من الفيديو:</b> أنت في الطابق 40، والعميل سينزل في الطابق 20. ما بينهما هو كل وقتك.</div>
+<div class="box"><h4>من الفيديو</h4><p>البدء بالمعارف <a class="ts" href="https://youtu.be/6afDTb-4Iy0?t=619" target="_blank" rel="noopener">10:19</a> · عرض المصعد <a class="ts" href="https://youtu.be/6afDTb-4Iy0?t=737" target="_blank" rel="noopener">12:17</a> · بيع النتيجة <a class="ts" href="https://youtu.be/6afDTb-4Iy0?t=811" target="_blank" rel="noopener">13:31</a> · الهدف اليومي <a class="ts" href="https://youtu.be/6afDTb-4Iy0?t=846" target="_blank" rel="noopener">14:06</a></p></div><p><span class="addon">إضافة من المدرب</span>يذكر مثال الفيديو خسارة 5,000 زائر و20,000 دولار شهرياً. هذا للتوضيح فقط. لا تقل لعميل رقماً لم تقِسه أو لا تملك مصدره.</p>
+<div class="activity"><h4>نشاط (18 دقيقة)</h4><p>يكتب كل متدرب عرضه، ثم يلقيه واقفاً أمام زميل مع مؤقّت من عشر ثوانٍ. يقول الزميل: ما المشكلة التي سمعتها؟ إن لم يعرف، يعيد المتدرب الصياغة.</p></div><p><strong>تحقق سريع:</strong> ما الأجزاء الثلاثة لعرض المصعد؟</p>
+<p class="trainer-note"><strong>ملاحظة للمدرب:</strong> الخطأ الأكثر تكراراً هو البدء بالاسم والخبرة. أوقف المتدرب بلطف، واطلب منه أن يبدأ بالملاحظة.</p></article><article class="module"><header><span class="tag">الوحدة 4 · 35 دقيقة · الهدف 4</span><h3>المكالمة التي تبيع بالأسئلة</h3></header>
+<p class="opener">من يتكلم أكثر في مكالمة البيع الناجحة؟</p><div class="box"><h4>الشرح</h4><p>البيع أن تسأل حتى يرى العميل مشكلته بوضوح. ابدأ باستئذان وصراحة، ثم اسأل عن الوضع الحالي، ثم لخّص بكلماته، ثم اعرض النموذج. تستغرق الأسئلة من 10 إلى 20 دقيقة، والعرض دقيقتين أو ثلاثاً. أما الحساب فبسيط: عميل واحد بألف، أو عميلان بخمسمئة، أو أربعة بمئتين وخمسين.</p></div>
+<div class="analogy"><b>التشبيه من الفيديو:</b> يفترض كثيرون أن البائع يلبس بدلة ويتكلم بلا توقف. يقول صاحب الفيديو إن العكس هو الصحيح.</div>
+<div class="box"><h4>من الفيديو</h4><p>حساب أول 1,000 <a class="ts" href="https://youtu.be/6afDTb-4Iy0?t=918" target="_blank" rel="noopener">15:18</a> · البيع أسئلة <a class="ts" href="https://youtu.be/6afDTb-4Iy0?t=994" target="_blank" rel="noopener">16:34</a> · نموذج المكالمة <a class="ts" href="https://youtu.be/6afDTb-4Iy0?t=1034" target="_blank" rel="noopener">17:14</a> · التلخيص والعرض <a class="ts" href="https://youtu.be/6afDTb-4Iy0?t=1153" target="_blank" rel="noopener">19:13</a></p></div>
+<div class="activity"><h4>نشاط (20 دقيقة)</h4><p>لعب أدوار من ثلاثة: بائع وعميل ومراقب. خمس دقائق أسئلة فقط دون ذكر الخدمة، ثم تلخيص في جملة. يعدّ المراقب الأسئلة، ويسجّل هل وافق العميل على التلخيص. ثم يتبادلون.</p></div><p><strong>تحقق سريع:</strong> متى يظهر السعر في المكالمة؟</p>
+<p class="trainer-note"><strong>ملاحظة للمدرب:</strong> يتسرّع المتدرب إلى الحل بعد أول إجابة. اطلب منه سؤالاً إضافياً قبل كل اقتراح.</p></article><article class="module"><header><span class="tag">الوحدة 5 · 20 دقيقة · الهدف 5</span><h3>سلّم لتكسب العميل التالي</h3></header>
+<p class="opener">ما الذي يجعل عميلاً يرشّحك لغيره؟</p><div class="box"><h4>الشرح</h4><p>قسّم الخدمة إلى مراحل بمواعيد وتوقعات واضحة: تعارف، ثم تصاميم أولية، ثم اختيار، ثم بناء، ثم إطلاق. أبقِ العميل على اطلاع. وعند التسليم اطلب شهادة صادقة وإذناً بعرض المشروع.</p></div>
+<div class="analogy"><b>التشبيه من الفيديو:</b> كرة الثلج: كل مشروع وشهادة يسهّلان الحصول على المشروع الذي بعدهما.</div>
+<div class="box"><h4>من الفيديو</h4><p>الوعد والتسليم <a class="ts" href="https://youtu.be/6afDTb-4Iy0?t=1231" target="_blank" rel="noopener">20:31</a> · تقسيم المراحل <a class="ts" href="https://youtu.be/6afDTb-4Iy0?t=1246" target="_blank" rel="noopener">20:46</a> · طلب الشهادة <a class="ts" href="https://youtu.be/6afDTb-4Iy0?t=1319" target="_blank" rel="noopener">21:59</a></p></div>
+<div class="activity"><h4>نشاط (10 دقيقة)</h4><p>يكتب كل متدرب مراحل خدمته الخمس في جدول: المدة، وما يحتاجه من العميل، وما يسلّمه له.</p></div><p><strong>تحقق سريع:</strong> ما الأمران اللذان تطلبهما عند انتهاء المشروع؟</p>
+<p class="trainer-note"><strong>ملاحظة للمدرب:</strong> ينسى المتدربون كتابة ما يلزم من العميل، مثل الشعار والنصوص. هذا أكثر ما يؤخر التسليم.</p></article></section>
+<section id="compare"><h2><span class="no">06</span>جدول المقارنة</h2><div class="tbl"><table><thead><tr><th>الموقف</th><th>عرض ضعيف</th><th>عرض مقنع</th></tr></thead><tbody><tr><th>الجملة الأولى</th><td>أنا مصمم بخبرة طويلة</td><td>لاحظت أمراً محدداً في موقعكم</td></tr><tr><th>الرقم</th><td>تخسرون آلاف العملاء</td><td>رقم من موقع العميل يتأكد منه بنفسه</td></tr><tr><th>ما يُباع</th><td>موقع جديد</td><td>طلبات زيارة أكثر، وقياس واضح</td></tr><tr><th>المكالمة</th><td>شرح للمزايا</td><td>أسئلة ثم تلخيص</td></tr></tbody></table></div></section>
+<section id="glossary"><h2><span class="no">07</span>المصطلحات</h2><div class="tbl"><table><thead><tr><th>المصطلح</th><th>بالعربية</th><th>التعريف</th></tr></thead><tbody><tr><td><span class="en">Elevator pitch</span></td><td>عرض المصعد</td><td>تعريف بالقيمة في جملة أو جملتين.</td></tr><tr><td><span class="en">Portfolio</span></td><td>معرض الأعمال</td><td>نماذج تثبت قدرتك.</td></tr><tr><td><span class="en">Case study</span></td><td>دراسة حالة</td><td>مشكلة وحل ونتيجة لمشروع واحد.</td></tr><tr><td><span class="en">Cold outreach</span></td><td>التواصل البارد</td><td>مراسلة شخص لا يعرفك.</td></tr><tr><td><span class="en">Qualified prospect</span></td><td>عميل محتمل مؤهل</td><td>جهة عندها المشكلة وقادرة على الدفع.</td></tr><tr><td><span class="en">Onboarding</span></td><td>جلسة التعارف</td><td>جمع ما يلزم لبدء العمل.</td></tr><tr><td><span class="en">Testimonial</span></td><td>شهادة العميل</td><td>رأي صادق مكتوب أو مسجّل.</td></tr></tbody></table></div></section>
+<section id="post-test"><h2><span class="no">08</span>الاختبار البعدي</h2><p class="sub">اضغط على السؤال لرؤية الإجابة والسبب.</p><div><details><summary>1. ما السؤال الذي يكشف قيمة الخدمة؟</summary><p>هل توفّر وقتاً، أو تزيد دخلاً، أو تجلب عملاء؟</p><p class="why">الشركة تدفع مقابل أثر يصل إلى الوقت أو المال.</p></details><details><summary>2. متدرب لا يملك عملاء. هل ينتظر أول عميل ليبني معرضه؟</summary><p>لا. يبني نموذج «قبل وبعد» خلال سبعة أيام.</p><p class="why">النموذج يكسر معضلة المبتدئ ويبني ثقته.</p></details><details><summary>3. أيهما أقوى: «أصمم مواقع احترافية» أم «لم أجد في موقعكم أداة قياس، فهل تعرفون أي إعلان يجلب العملاء؟»</summary><p>الثانية.</p><p class="why">تبدأ بملاحظة محددة وتربطها بقرار يهم العميل.</p></details><details><summary>4. سألك العميل: من أين جئت برقم الخسارة؟ ولم يكن عندك مصدر. ما الخطأ؟</summary><p>ذكرت رقماً لم تقِسه.</p><p class="why">رقم بلا مصدر يهدم الثقة. استخدم رقماً من موقع العميل نفسه.</p></details><details><summary>5. كم عميلاً تحتاج للوصول إلى 1,000 دولار إذا كان سعرك 250؟</summary><p>أربعة.</p><p class="why">السعر الأعلى يقلل عدد العملاء المطلوب، ويتطلب مشكلة أكبر.</p></details><details><summary>6. قال العميل: «موقعنا قديم». هل تعرض الحل فوراً؟</summary><p>لا. اسأل: ما أثر ذلك على الطلبات؟</p><p class="why">يحتاج العميل أن يرى أثر المشكلة قبل أن يقدّر الحل.</p></details><details><summary>7. متى تطلب الشهادة؟</summary><p>عند التسليم، مع الإذن بعرض المشروع.</p><p class="why">تكون النتيجة حاضرة في ذهن العميل، وتصبح دليلاً للعميل التالي.</p></details></div></section>
+<section id="transfer"><h2><span class="no">09</span>خطة نقل الأثر (7 أيام)</h2><div><div class="task"><input type="checkbox" id="t1"><label for="t1"><strong>اليوم 1:</strong> اكتب جملة خدمتك: «أساعد [جمهور] على [نتيجة]».</label></div><div class="task"><input type="checkbox" id="t2"><label for="t2"><strong>اليوم 2:</strong> اجمع 10 شركات من جمهورك، وافتح مواقعها من الجوال.</label></div><div class="task"><input type="checkbox" id="t3"><label for="t3"><strong>اليوم 3:</strong> اكتب ثلاث ملاحظات مؤكدة لكل شركة من أفضل ثلاث.</label></div><div class="task"><input type="checkbox" id="t4"><label for="t4"><strong>اليوم 4:</strong> ابنِ نموذج «قبل وبعد» لشاشة واحدة.</label></div><div class="task"><input type="checkbox" id="t5"><label for="t5"><strong>اليوم 5:</strong> سجّل عرض المصعد بصوتك، واختصره إلى عشر ثوانٍ.</label></div><div class="task"><input type="checkbox" id="t6"><label for="t6"><strong>اليوم 6:</strong> أرسل خمس رسائل مخصصة، وسجّل الردود.</label></div><div class="task"><input type="checkbox" id="t7"><label for="t7"><strong>اليوم 7:</strong> أجرِ مكالمة تدريبية من عشر دقائق، وعدّ أسئلتك.</label></div></div></section>
+<section id="references"><h2><span class="no">10</span>المصادر</h2><div class="refs"><a class="ref" href="https://youtu.be/6afDTb-4Iy0" target="_blank" rel="noopener"><img src="https://www.google.com/s2/favicons?domain=youtube.com&amp;sz=64" alt="" width="28" height="28" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'mono',textContent:'Y'}))"><span><b>الفيديو الأصلي</b><small>Thom J. Défilet – Halal Business</small></span></a><a class="ref" href="https://search.google.com/search-console/about" target="_blank" rel="noopener"><img src="https://www.google.com/s2/favicons?domain=google.com&amp;sz=64" alt="" width="28" height="28" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'mono',textContent:'G'}))"><span><b>Google Search Console</b><small>قياس ظهور الموقع في البحث</small></span></a><a class="ref" href="https://pagespeed.web.dev/" target="_blank" rel="noopener"><img src="https://www.google.com/s2/favicons?domain=pagespeed.web.dev&amp;sz=64" alt="" width="28" height="28" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'mono',textContent:'P'}))"><span><b>PageSpeed Insights</b><small>فحص سرعة أي صفحة</small></span></a><a class="ref" href="https://marketingplatform.google.com/about/analytics/" target="_blank" rel="noopener"><img src="https://www.google.com/s2/favicons?domain=analytics.google.com&amp;sz=64" alt="" width="28" height="28" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'mono',textContent:'A'}))"><span><b>Google Analytics</b><small>قياس الزوار ومصادرهم</small></span></a></div></section>
+<section id="trainer"><h2><span class="no">11</span>دليل المدرب</h2><div class="guide"><div><h4>قبل الجلسة</h4><ul class="tight"><li>جهّز موقعاً للتمرين، ويفضّل أن يكون تجريبياً.</li><li>افتح مقاطع الفيديو على توقيتاتها.</li><li>اطبع جدول مراحل التسليم.</li></ul></div><div><h4>إدارة الوقت</h4><ul class="tight"><li>استخدم مؤقّتاً ظاهراً في الوحدتين 3 و4.</li><li>إن ضاق الوقت فاجعل نشاط الوحدة 5 واجباً منزلياً.</li></ul></div><div><h4>أخطاء شائعة وتصحيحها</h4><ul class="tight"><li>«أنتظر حتى أتقن المهارة» ← النموذج خلال سبعة أيام.</li><li>«أخدم الجميع» ← جمهور واحد.</li><li>«الرقم الكبير يقنع» ← الرقم المثبت يقنع.</li></ul></div><div><h4>أسئلة نقاش</h4><ul class="tight"><li>متى يفيد العمل المجاني، ومتى يضر؟</li><li>كيف تعتذر لعميل لا تستطيع مساعدته؟</li></ul></div><div><h4>تقييم الأثر (Kirkpatrick)</h4><ul class="tight"><li><strong>الانطباع:</strong> ما أكثر شيء ستطبّقه غداً؟</li><li><strong>التعلّم:</strong> الاختبار القبلي مقابل البعدي.</li><li><strong>السلوك:</strong> إنجاز خطة الأيام السبعة.</li><li><strong>النتائج:</strong> عدد الردود والمكالمات بعد 30 يوماً.</li></ul></div><div><h4>ربط بمادة سابقة</h4><p>حقيبة «Claude Code أبسط مما يعتقده الناس» تساعد المتدرب على بناء نموذج الوحدة 2.</p></div></div></section>
+<footer><div class="fb"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="تقني واعي"><rect width="64" height="64" rx="14" fill="#13553F"/><rect x="15.75" y="15.75" width="32.5" height="32.5" rx="7.5" fill="none" stroke="#F5F1EA" stroke-width="5"/><rect x="26.9" y="22.5" width="5.6" height="19" rx="1.5" fill="#E5A91B"/></svg>© تقني واعي</div>أُعدّت هذه الحقيبة من فيديو قناة «Thom J. Défilet – Halal Business» لأغراض التعلّم والتدريب. الأفكار والتشبيهات والأمثلة لصاحب الفيديو. الفقرات المعلَّمة «إضافة من المدرب» من إعداد المكتبة.</footer></div></body></html>
