@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>أساسيات n8n: من الفكرة إلى أول أوتوميشن · تقني واعي</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap">
+<style>
+/* Layout: a printed training manual. One reading column; the agenda and comparison tables are the only wide moments. */
+:root{
+  --bg:#F4EFE6; --surface:#FBF8F2; --fg:#13251F; --muted:#5E6A62; --line:#E3D9C6;
+  --accent:#13553F; --accent-2:#1D6B52; --accent-soft:#DCEBE3;
+  --warm:#9A6A0C; --warm-soft:#F7E9C6; --gold:#E5A91B;
+  --serif:"Times New Roman",Amiri,Times,serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0E1A16; --surface:#15241F; --fg:#F1EBDF; --muted:#A9B3AA; --line:#263A32;
+  --accent:#6FD0A8; --accent-2:#4FB88E; --accent-soft:#173A2E; --warm:#F0B93A; --warm-soft:#3A2F14; --gold:#F0B93A; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0E1A16; --surface:#15241F; --fg:#F1EBDF; --muted:#A9B3AA; --line:#263A32;
+  --accent:#6FD0A8; --accent-2:#4FB88E; --accent-soft:#173A2E; --warm:#F0B93A; --warm-soft:#3A2F14; --gold:#F0B93A; color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--serif);font-size:19px;line-height:1.85}
+.wrap{max-width:820px;margin:0 auto;padding-block:48px 80px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  display:flex;flex-direction:column;gap:64px}
+h1,h2,h3,h4{font-family:var(--serif);text-wrap:balance;line-height:1.35;margin:0}
+h1{font-size:clamp(2rem,5.5vw,2.8rem)}
+h2{font-size:1.55rem;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+h2 .no{font-size:.85rem;color:var(--muted);font-weight:400;font-variant-numeric:tabular-nums}
+h3{font-size:1.2rem}
+h4{font-size:1rem;color:var(--accent)}
+p{margin:0}
+a{color:var(--accent)}
+a:focus-visible,summary:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+section{display:flex;flex-direction:column;gap:18px}
+.sub{color:var(--muted);font-size:.95rem}
+.ts{font-size:.8rem;direction:ltr;display:inline-block;padding:0 8px;border-radius:4px;background:var(--accent-soft);
+  color:var(--accent);text-decoration:none;vertical-align:middle;white-space:nowrap;font-variant-numeric:tabular-nums}
+.ts:hover{text-decoration:underline}
+.en{direction:ltr;unicode-bidi:isolate;font-style:italic;color:var(--muted)}
+
+/* cover */
+.cover{display:flex;flex-direction:column;gap:16px;border-bottom:2px solid var(--accent);padding-bottom:28px}
+.eyebrow{font-size:.85rem;color:var(--muted);letter-spacing:.02em}
+.lead{font-size:1.2rem}
+.credit{display:flex;flex-wrap:wrap;gap:6px 18px;color:var(--muted);font-size:.92rem}
+
+/* kit card */
+.card-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--line);border-radius:10px;background:var(--surface);overflow:hidden}
+.card-grid div{padding:14px 16px;border-bottom:1px solid var(--line);border-left:1px solid var(--line);display:flex;flex-direction:column;gap:2px;min-width:0}
+.card-grid dt{font-size:.8rem;color:var(--muted)}
+.card-grid dd{margin:0;font-weight:700}
+
+/* objectives */
+ol.obj{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px}
+ol.obj li{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:baseline}
+.bloom{font-size:.78rem;padding:1px 10px;border-radius:99px;background:var(--accent-soft);color:var(--accent);white-space:nowrap}
+
+/* tables */
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:.95rem}
+th,td{padding:11px 14px;text-align:right;vertical-align:top;border-bottom:1px solid var(--line)}
+tr:last-child td{border-bottom:0}
+thead th{background:var(--accent-soft);color:var(--accent);font-weight:700}
+td.num{font-variant-numeric:tabular-nums;white-space:nowrap;direction:ltr;text-align:right}
+tfoot td{font-weight:700;border-top:2px solid var(--line)}
+
+/* questions */
+ol.q{margin:0;padding-inline-start:22px;display:flex;flex-direction:column;gap:8px}
+details{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:12px 16px}
+details + details{margin-top:10px}
+summary{cursor:pointer;font-weight:700}
+details p{margin-top:8px;color:var(--fg)}
+details .why{color:var(--muted);font-size:.93rem}
+
+/* modules */
+.module{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:22px;display:flex;flex-direction:column;gap:14px}
+.module header{display:flex;flex-direction:column;gap:4px}
+.module .tag{font-size:.82rem;color:var(--muted)}
+.opener{font-size:1.08rem;color:var(--accent);font-weight:700}
+.analogy{border-right:3px solid var(--warm);background:var(--warm-soft);padding:10px 14px;border-radius:6px}
+.analogy b{color:var(--warm)}
+.box{display:flex;flex-direction:column;gap:6px;min-width:0}
+.activity{border:1px dashed var(--accent-2);border-radius:8px;padding:12px 14px}
+.trainer-note{font-size:.92rem;color:var(--muted);border-top:1px solid var(--line);padding-top:10px}
+ul.tight{margin:0;padding-inline-start:20px;display:flex;flex-direction:column;gap:4px}
+.addon{font-size:.82rem;padding:1px 8px;border-radius:4px;background:var(--warm-soft);color:var(--warm);margin-inline-end:6px}
+
+/* diagram */
+figure{margin:0;display:flex;flex-direction:column;gap:8px}
+figure svg{width:100%;height:auto;max-width:100%}
+figcaption{font-size:.9rem;color:var(--muted);text-align:center}
+
+/* transfer */
+.task{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:start;padding:10px 0;border-bottom:1px solid var(--line)}
+.task input{width:20px;height:20px;margin-top:6px;accent-color:var(--accent)}
+.task label{cursor:pointer}
+.task input:checked + label{text-decoration:line-through;color:var(--muted)}
+
+/* references */
+.refs{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ref{display:flex;gap:12px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px;text-decoration:none;color:var(--fg);min-width:0}
+.ref:hover{border-color:var(--accent)}
+.ref img,.ref .mono{width:28px;height:28px;border-radius:6px;flex:none}
+.ref .mono{display:grid;place-items:center;background:var(--accent-soft);color:var(--accent);font-weight:700}
+.ref span{display:flex;flex-direction:column;min-width:0}
+.ref small{color:var(--muted);font-size:.85rem}
+
+/* trainer guide */
+.guide{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.guide > div{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:8px;min-width:0}
+footer{color:var(--muted);font-size:.85rem;border-top:1px solid var(--line);padding-top:18px}
+
+
+/* brand bar (تقني واعي) */
+.brandbar{display:flex;align-items:center;gap:12px;justify-content:space-between;flex-wrap:wrap}
+.brandbar .who{display:flex;align-items:center;gap:12px}
+.brandbar svg{width:40px;height:40px;flex:none}
+.brandbar b{display:block;font-size:1.15rem;line-height:1.2}
+.brandbar small{color:var(--muted);font-size:.88rem}
+.brandbar .kind{font-size:.82rem;padding:1px 12px;border-radius:99px;background:var(--warm-soft);color:var(--warm)}
+.cover{border-bottom-color:var(--gold)!important}
+h2 .no{color:var(--warm)!important;font-weight:700!important}
+footer .fb{display:flex;align-items:center;gap:8px;color:var(--fg);font-weight:700;margin-bottom:6px}
+footer .fb svg{width:22px;height:22px}
+
+@media (max-width:640px){
+  .card-grid{grid-template-columns:1fr 1fr}
+  .refs,.guide{grid-template-columns:1fr}
+  .module{padding:16px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+code{direction:ltr;unicode-bidi:isolate;font-family:Consolas,"Courier New",monospace;font-size:.82em;background:var(--accent-soft);color:var(--accent);padding:1px 6px;border-radius:4px;overflow-wrap:anywhere}
+.steps{margin:0;padding-inline-start:24px;display:flex;flex-direction:column;gap:8px}
+figure svg{max-width:460px;margin-inline:auto;display:block}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="brandbar"><div class="who"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="تقني واعي"><rect width="64" height="64" rx="14" fill="#13553F"/><rect x="15.75" y="15.75" width="32.5" height="32.5" rx="7.5" fill="none" stroke="#F5F1EA" stroke-width="5"/><rect x="26.9" y="22.5" width="5.6" height="19" rx="1.5" fill="#E5A91B"/></svg><div><b>تقني واعي</b><small>إعداد وتقديم: م. عبدالرحمن زكريا</small></div></div><span class="kind">حقيبة تدريبية</span></div>
+
+<header class="cover" id="cover"><span class="eyebrow">حقيبة تدريبية · كورس n8n · الجلسة 1 من 11</span>
+<h1>أساسيات n8n: من الفكرة إلى أول أوتوميشن</h1>
+<p class="lead">كل أوتوميشن، مهما كبر، ثلاثة أجزاء: مشغّل يبدأ، ومعالجة تقرّر، وإجراء ينفّذ. في هذه الجلسة تبني أول مسار يحفظ مرفقات الإيميل ويبلّغ فريقك.</p>
+<div class="credit"><span>المصدر: «n8n Full Course Masterclass 2026 - Part 1/2»</span><span>قناة GenAI Unplugged</span><span>من 00:00 إلى 1:03:13</span><span>8 يونيو 2026</span><a href="https://youtu.be/HaSaDsn3AMg" target="_blank" rel="noopener">شاهد الفيديو</a></div></header>
+<section id="kit-card">
+<h2><span class="no">01</span>بطاقة الحقيبة</h2>
+<dl class="card-grid"><div><dt>الفئة المستهدفة</dt><dd>أصحاب مشاريع وموظفون ومستقلون</dd></div><div><dt>المستوى</dt><dd>مبتدئ</dd></div><div><dt>المدة</dt><dd>180 دقيقة</dd></div><div><dt>المتطلبات المسبقة</dt><dd>استخدام الإيميل وGoogle Drive</dd></div><div><dt>الأدوات</dt><dd>n8n، ‏Gmail، ‏Google Drive، ‏Discord</dd></div><div><dt>أسلوب التقديم</dt><dd>عرض قصير وتطبيق عملي</dd></div></dl>
+</section>
+<section id="objectives">
+<h2><span class="no">02</span>الأهداف التعليمية</h2>
+<p class="sub">في نهاية الجلسة يستطيع المتدرب أن:</p><ol class="obj"><li><span class="bloom">تحليل</span><span><strong>يصنّف</strong> 6 خطوات إلى مشغّل أو معالجة أو إجراء، بدقة 5 من 6.</span></li><li><span class="bloom">فهم</span><span><strong>يشرح</strong> وظيفة العقدة ومدخلاتها ومخرجاتها على مسار حقيقي خلال دقيقتين.</span></li><li><span class="bloom">تطبيق</span><span><strong>يبني</strong> مسار Gmail ← Filter ← Drive ← Discord يعمل بنجاح خلال 45 دقيقة.</span></li><li><span class="bloom">تقويم</span><span><strong>يختبر</strong> المسار بخمس حالات، ويوثّق المتوقع والفعلي لكل حالة.</span></li><li><span class="bloom">تقويم</span><span><strong>يختار</strong> بين n8n وZapier وMake لثلاث حالات، ويبرّر بسببين لكل حالة.</span></li></ol>
+</section>
+<section id="agenda">
+<h2><span class="no">03</span>خريطة الجلسة</h2>
+<div class="tbl"><table><thead><tr><th>الوقت</th><th>المحتوى</th><th>الأسلوب</th><th>الدقائق</th></tr></thead><tbody><tr><td class="num">0:00–0:10</td><td>افتتاح واختبار قبلي</td><td>نقاش</td><td class="num">10</td></tr><tr><td class="num">0:10–0:25</td><td>الوحدة 1: لماذا نؤتمت؟</td><td>شرح ونشاط</td><td class="num">15</td></tr><tr><td class="num">0:25–0:45</td><td>الوحدة 2: تشريح سير العمل</td><td>شرح ونشاط</td><td class="num">20</td></tr><tr><td class="num">0:45–1:00</td><td>الوحدة 3: n8n والعُقد</td><td>عرض</td><td class="num">15</td></tr><tr><td class="num">1:00–1:10</td><td>استراحة</td><td></td><td class="num">10</td></tr><tr><td class="num">1:10–2:10</td><td>الوحدة 4: بناء أول أوتوميشن</td><td>تطبيق عملي</td><td class="num">60</td></tr><tr><td class="num">2:10–2:30</td><td>الوحدة 5: قواعد الجودة</td><td>نشاط</td><td class="num">20</td></tr><tr><td class="num">2:30–2:45</td><td>الوحدة 6: اختيار الأداة</td><td>نقاش</td><td class="num">15</td></tr><tr><td class="num">2:45–3:00</td><td>اختبار بعدي وخطة نقل الأثر</td><td>تقييم</td><td class="num">15</td></tr></tbody><tfoot><tr><td colspan="3">المجموع</td><td class="num">180</td></tr></tfoot></table></div>
+</section>
+<section id="pre-test">
+<h2><span class="no">04</span>اختبار قبلي</h2>
+<p class="sub">ثلاث دقائق، بلا إجابات صحيحة أو خاطئة. الهدف أن يعرف المدرب نقطة البداية.</p><ol class="q"><li>ما المهمة التي تكررها كل أسبوع وتتمنى ألا تفعلها؟</li><li>ما الذي يجعل برنامجاً «يبدأ وحده» برأيك؟</li><li>هل استخدمت أداة تربط تطبيقين معاً؟ ماذا كانت؟</li></ol>
+</section>
+<section id="modules">
+<h2><span class="no">05</span>الوحدات</h2>
+<figure><svg viewBox="0 0 400 410" role="img" aria-label="مخطط الأوتوميشن: Gmail ثم Filter ثم Google Drive ثم Discord"><rect x="10" y="8" width="380" height="74" rx="10" fill="var(--warm-soft)" stroke="var(--gold)" stroke-width="2.5"/><text x="200" y="39" text-anchor="middle" font-size="20" font-weight="700" fill="var(--fg)" direction="ltr">Gmail Trigger</text><text x="200" y="65" text-anchor="middle" font-size="16" fill="var(--muted)">مشغّل: وصل إيميل جديد</text><path d="M200 84v17m-6 -7l6 8l6 -8" fill="none" stroke="var(--accent)" stroke-width="2"/><rect x="10" y="111" width="380" height="74" rx="10" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.5"/><text x="200" y="142" text-anchor="middle" font-size="20" font-weight="700" fill="var(--fg)" direction="ltr">Filter</text><text x="200" y="168" text-anchor="middle" font-size="16" fill="var(--muted)">معالجة: هل فيه مرفق؟</text><path d="M200 187v17m-6 -7l6 8l6 -8" fill="none" stroke="var(--accent)" stroke-width="2"/><rect x="10" y="214" width="380" height="74" rx="10" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.5"/><text x="200" y="245" text-anchor="middle" font-size="20" font-weight="700" fill="var(--fg)" direction="ltr">Google Drive</text><text x="200" y="271" text-anchor="middle" font-size="16" fill="var(--muted)">إجراء: احفظ الملف في المجلد</text><path d="M200 290v17m-6 -7l6 8l6 -8" fill="none" stroke="var(--accent)" stroke-width="2"/><rect x="10" y="317" width="380" height="74" rx="10" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.5"/><text x="200" y="348" text-anchor="middle" font-size="20" font-weight="700" fill="var(--fg)" direction="ltr">Discord</text><text x="200" y="374" text-anchor="middle" font-size="16" fill="var(--muted)">إجراء: بلّغ الفريق</text></svg><figcaption>مشغّل واحد فقط يبدأ المسار، والباقي ينتظر دوره.</figcaption></figure><article class="module"><header><span class="tag">الوحدة 1 · 15 دقيقة · الهدف 1</span><h3>لماذا نؤتمت؟</h3></header>
+<p class="opener">كم مرة هذا الأسبوع نسخت معلومة من مكان إلى مكان؟</p><div class="box"><h4>الشرح</h4><p>للعمل اليدوي أربع مشكلات: خطأ بشري، وبطء، وتكلفة توسّع، وملل. <a class="ts" href="https://youtu.be/HaSaDsn3AMg?t=655" target="_blank" rel="noopener">10:55</a></p><p>الأتمتة (Automation) تنفّذ إجراءات متوقعة عند تحقق شروط محددة. <a class="ts" href="https://youtu.be/HaSaDsn3AMg?t=880" target="_blank" rel="noopener">14:40</a></p><p>المهمة المناسبة تتكرر، ولها قاعدة واضحة، وبياناتها رقمية.</p></div>
+<div class="analogy"><b>التشبيه من الفيديو:</b> نظام أمتعة المطار. تُسجَّل الحقيبة، فيقرأ النظام وجهتها، ويوصلها إلى الرحلة الصحيحة. <a class="ts" href="https://youtu.be/HaSaDsn3AMg?t=909" target="_blank" rel="noopener">15:09</a></div>
+<div class="box"><h4>من الفيديو</h4><p>عميل جديد: تسجيل بيانات ثم رسالة ترحيب. يقارن المتحدث الطريقة اليدوية بنموذج يشغّل كل شيء. <a class="ts" href="https://youtu.be/HaSaDsn3AMg?t=794" target="_blank" rel="noopener">13:14</a></p></div>
+<div class="activity"><h4>نشاط (7 دقائق)</h4><p>يكتب كل متدرب 5 مهام متكررة. يعطي كل مهمة نقطة عن كل «نعم»: تتكرر؟ لها قاعدة؟ بياناتها رقمية؟ يختار المهمة الأعلى ويحتفظ بها للوحدة 5.</p></div>
+<p><strong>تحقق سريع:</strong> اذكر مشكلتين في العمل اليدوي من عملك أنت.</p><p class="trainer-note"><strong>ملاحظة للمدرب:</strong> يظن بعضهم أن كل شيء يُؤتمت. القرار الذي يتغيّر كل مرة يبقى للإنسان.</p></article>
+<article class="module"><header><span class="tag">الوحدة 2 · 20 دقيقة · الهدف 1</span><h3>تشريح سير العمل</h3></header>
+<p class="opener">ما الشيء الذي يجب أن يحدث أولاً حتى تبدأ المهمة؟</p><div class="box"><h4>الشرح</h4><p>سير العمل (Workflow) ثلاثة أجزاء:</p><ul class='tight'><li><strong>المشغّل (Trigger):</strong> حدث يوقظ المسار، مثل إيميل أو نموذج أو موعد. <a class="ts" href="https://youtu.be/HaSaDsn3AMg?t=937" target="_blank" rel="noopener">15:37</a></li><li><strong>المعالجة (Processing):</strong> تصفية أو تقسيم أو تعديل. <a class="ts" href="https://youtu.be/HaSaDsn3AMg?t=1012" target="_blank" rel="noopener">16:52</a></li><li><strong>الإجراء (Action):</strong> النتيجة، مثل حفظ أو إرسال. <a class="ts" href="https://youtu.be/HaSaDsn3AMg?t=1057" target="_blank" rel="noopener">17:37</a></li></ul></div>
+<div class="analogy"><b>التشبيه من الفيديو:</b> المعالجة محطة قطار. تصل البيانات، وتُوجَّه إلى الرصيف المناسب، ثم تكمل رحلتها.</div>
+<div class="box"><h4>من الفيديو</h4><p>فرز العملاء المحتملين: الناقص يُتجاهل، والمنخفض إلى سلسلة إيميلات، والعالي إلى جدول، والمثالي إشعار فوري للمبيعات. <a class="ts" href="https://youtu.be/HaSaDsn3AMg?t=1110" target="_blank" rel="noopener">18:30</a></p></div>
+<div class="activity"><h4>نشاط (8 دقائق)</h4><p>صنّف كل خطوة: وصل نموذج · احذف المكرر · أرسل رسالة · الساعة 7 صباحاً · إذا المبلغ أكبر من 1000 · أضف صفاً للجدول.</p><details><summary>الحل</summary><p>مشغّل · معالجة · إجراء · مشغّل · معالجة · إجراء</p></details></div>
+<p><strong>تحقق سريع:</strong> هل يعمل مسار بلا مشغّل؟ لماذا؟</p><p class="trainer-note"><strong>ملاحظة للمدرب:</strong> الخطأ الأشهر: تسمية كل تطبيق «مشغّلاً». اسأل دائماً: هل يبدأ المسار أم ينتظر دوره؟</p></article>
+<article class="module"><header><span class="tag">الوحدة 3 · 15 دقيقة · الهدف 2</span><h3>n8n والعُقد</h3></header>
+<p class="opener">لو فتحت مربعاً واحداً في المسار، ماذا تتوقع أن ترى؟</p><div class="box"><h4>الشرح</h4><p>n8n منصة تربط التطبيقات في مسارات. كل خطوة فيها عقدة (Node). <a class="ts" href="https://youtu.be/HaSaDsn3AMg?t=1631" target="_blank" rel="noopener">27:11</a></p><p>داخل كل عقدة ثلاثة أقسام: المدخلات يساراً، والإعدادات وسطاً، والمخرجات يميناً. <a class="ts" href="https://youtu.be/HaSaDsn3AMg?t=2142" target="_blank" rel="noopener">35:42</a></p><p>يُحسب السعر على تشغيل المسار كاملاً، لا على كل خطوة. <a class="ts" href="https://youtu.be/HaSaDsn3AMg?t=1433" target="_blank" rel="noopener">23:53</a></p><p><span class="addon">إضافة من المدرب&zwnj;</span>&zwnj; يصفها المتحدث بأنها مفتوحة المصدر. الوصف الرسمي من n8n هو fair-code: الكود متاح، مع قيود على الاستخدام التجاري.</p></div>
+<div class="analogy"><b>التشبيه من الفيديو:</b> العقدة عامل على خط تجميع. ينجز مهمته، ثم يسلّم لمن بعده. <a class="ts" href="https://youtu.be/HaSaDsn3AMg?t=1681" target="_blank" rel="noopener">28:01</a></div>
+<div class="box"><h4>من الفيديو</h4><p>كتب المتحدث المسار بلغة بسيطة قبل البناء، ثم بيّن أن التطبيقات قابلة للتبديل: OneDrive بدل Drive، وTelegram بدل Discord. <a class="ts" href="https://youtu.be/HaSaDsn3AMg?t=1831" target="_blank" rel="noopener">30:31</a></p></div>
+<div class="activity"><h4>نشاط (5 دقائق)</h4><p>افتح أي عقدة في مسار جاهز. سمِّ لزميلك: ما الذي دخل؟ ما الذي تغيّر؟ ما الذي خرج؟</p></div>
+<p><strong>تحقق سريع:</strong> مسار من 20 عقدة اشتغل 50 مرة. كم تشغيلاً يُحسب؟</p><p class="trainer-note"><strong>ملاحظة للمدرب:</strong> لا تشرح كل القوائم. المدخلات والإعدادات والمخرجات تكفي اليوم.</p></article>
+<article class="module"><header><span class="tag">الوحدة 4 · 60 دقيقة · الهدف 3</span><h3>ابنِ أول أوتوميشن</h3></header>
+<p class="opener">ماذا لو حُفظ كل ملف يصلك بالإيميل في مكانه وحده؟</p><div class="box"><h4>الشرح</h4><p>أربع عقد، وكل واحدة تُختبر قبل إضافة التالية:</p><ol class="steps">
+<li><strong>Gmail Trigger:</strong> اربط الحساب، ثم اضغط Fetch Test Event. <a class="ts" href="https://youtu.be/HaSaDsn3AMg?t=2142" target="_blank" rel="noopener">35:42</a><br><span class="addon">إضافة من المدرب&zwnj;</span>&zwnj; أطفئ Simplify وأضف خيار Download Attachments، وإلا فلن يصل الملف.</li>
+<li><strong>Filter:</strong> يمرّر الإيميل الذي فيه مرفق. Kept تكمل، وDiscarded تتوقف. <a class="ts" href="https://youtu.be/HaSaDsn3AMg?t=2221" target="_blank" rel="noopener">37:01</a><br><span class="addon">إضافة من المدرب&zwnj;</span>&zwnj; اكتب <code>&#123;&#123; $binary }}</code> واختر Object ثم is not empty.</li>
+<li><strong>Google Drive:</strong> العملية Upload، والحقل <code>attachment_0</code>، ثم اختر المجلد. <a class="ts" href="https://youtu.be/HaSaDsn3AMg?t=2283" target="_blank" rel="noopener">38:03</a></li>
+<li><strong>Discord:</strong> رسالة فيها موضوع الإيميل. <a class="ts" href="https://youtu.be/HaSaDsn3AMg?t=2441" target="_blank" rel="noopener">40:41</a><br><span class="addon">إضافة من المدرب&zwnj;</span>&zwnj; أسهل اتصال هو Webhook. لا تشارك رابطه مع أحد.</li></ol></div>
+<div class="analogy"><b>التشبيه:</b> <span class="addon">إضافة من المدرب&zwnj;</span>&zwnj; مطعم: الزبون يطلب (مشغّل)، والمطبخ يتحقق من الطلب (معالجة)، والطبق يصل إلى الطاولة (إجراء).</div>
+<div class="box"><h4>من الفيديو</h4><p>التشغيل الكامل: التقاط الإيميل، ثم الفلتر، ثم الرفع، ثم الإشعار. <a class="ts" href="https://youtu.be/HaSaDsn3AMg?t=2032" target="_blank" rel="noopener">33:52</a> بعدها يوضّح المتحدث حدّ هذه النسخة: اسم الملف ثابت، فلا تناسب عدة مرفقات. <a class="ts" href="https://youtu.be/HaSaDsn3AMg?t=2492" target="_blank" rel="noopener">41:32</a></p></div><div class="box"><h4>فخ اختبرناه</h4><p><span class="addon">إضافة من المدرب&zwnj;</span>&zwnj; على n8n 2.8.4، الشرط <code>&#123;&#123; $binary }}</code> مع exists مرّر كل الإيميلات، حتى التي بلا مرفق. أما is not empty فأوقفها كما يجب.</p></div>
+<div class="activity"><h4>نشاط (45 دقائق)</h4><p>ابنِ المسار كاملاً. بعد كل عقدة اضغط Execute step وتأكد من المخرجات. من ينتهي مبكراً يبدّل Discord بتطبيق آخر.</p></div>
+<p><strong>تحقق سريع:</strong> وصل إيميل بثلاثة مرفقات. كم ملفاً يُرفع؟ ولماذا؟</p><p class="trainer-note"><strong>ملاحظة للمدرب:</strong> المشغّل هنا واحد: Gmail. وإذا ظهر زر باسم مختلف، فالفيديو يقول Test workflow، والنسخة الحالية تقول Execute workflow، وPublish للتشغيل الدائم.</p></article>
+<article class="module"><header><span class="tag">الوحدة 5 · 20 دقيقة · الهدف 4</span><h3>قواعد الجودة</h3></header>
+<p class="opener">إذا كان في مسارك خطأ صغير، وعمل ألف مرة، ماذا يحدث؟</p><div class="box"><h4>الشرح</h4><p>أربع قواعد: <a class="ts" href="https://youtu.be/HaSaDsn3AMg?t=1187" target="_blank" rel="noopener">19:47</a></p><ul class='tight'><li><strong>ارسم الخريطة أولاً</strong> في Miro أو draw.io.</li><li><strong>ابدأ صغيراً وكرّر.</strong> <a class="ts" href="https://youtu.be/HaSaDsn3AMg?t=1253" target="_blank" rel="noopener">20:53</a></li><li><strong>اختبر بدقة:</strong> الأتمتة توسّع الخطأ كما توسّع العمل. <a class="ts" href="https://youtu.be/HaSaDsn3AMg?t=1283" target="_blank" rel="noopener">21:23</a></li><li><strong>راقب وصُن</strong> بعد التشغيل. <a class="ts" href="https://youtu.be/HaSaDsn3AMg?t=1314" target="_blank" rel="noopener">21:54</a></li></ul></div>
+<div class="analogy"><b>التشبيه:</b> <span class="addon">إضافة من المدرب&zwnj;</span>&zwnj; ختم فيه خطأ إملائي. كل ورقة تختمها تحمل الخطأ نفسه.</div>
+<div class="box"><h4>من الفيديو</h4><p>يعرض المتحدث خريطة مكتوبة من أربع خطوات داخل ملاحظة لاصقة في n8n نفسها. <a class="ts" href="https://youtu.be/HaSaDsn3AMg?t=1831" target="_blank" rel="noopener">30:31</a></p></div>
+<div class="activity"><h4>نشاط (12 دقائق)</h4><p>نفّذ 5 حالات على مسارك: بلا مرفق، وبمرفق، وبثلاثة مرفقات، وبموضوع فارغ، وبملف كبير. اكتب المتوقع قبل التشغيل، ثم الفعلي. بعدها ارسم خريطة المهمة التي اخترتها في الوحدة 1.</p></div>
+<p><strong>تحقق سريع:</strong> ما أول شيء تفعله قبل فتح n8n؟</p><p class="trainer-note"><strong>ملاحظة للمدرب:</strong> يختبر المتدربون الحالة الناجحة فقط. اطلب الحالة التي يجب أن تتوقف أولاً.</p></article>
+<article class="module"><header><span class="tag">الوحدة 6 · 15 دقيقة · الهدف 5</span><h3>n8n أم Zapier أم Make؟</h3></header>
+<p class="opener">هل الأداة الأشهر هي الأنسب دائماً؟</p><div class="box"><h4>الشرح</h4><p>الفرق الأول في الحساب: Zapier على المهمة، وMake على العملية، وn8n على التشغيل. مثال المتحدث: 5 خطوات × 100 تشغيل تساوي 500 مهمة على Zapier. <a class="ts" href="https://youtu.be/HaSaDsn3AMg?t=2683" target="_blank" rel="noopener">44:43</a></p><p>الفرق الثاني في التحكم: n8n وحدها تُستضاف على خادمك، وهذا مهم للبيانات الحساسة. <a class="ts" href="https://youtu.be/HaSaDsn3AMg?t=2784" target="_blank" rel="noopener">46:24</a></p></div>
+<div class="analogy"><b>التشبيه من الفيديو:</b> بناء المسارات في n8n يشبه مكعبات Lego، بتركيبات كثيرة. <a class="ts" href="https://youtu.be/HaSaDsn3AMg?t=3047" target="_blank" rel="noopener">50:47</a></div>
+<div class="box"><h4>من الفيديو</h4><p>ملخص المتحدث بعد 15 مقارنة: متى تختار كل أداة. <a class="ts" href="https://youtu.be/HaSaDsn3AMg?t=3696" target="_blank" rel="noopener">1:01:36</a></p></div>
+<div class="activity"><h4>نشاط (8 دقائق)</h4><p>اختر أداة وبرّر بسببين: عيادة بياناتها حساسة · مستقل يربط نموذجاً بجدول بسرعة · متجر لديه مسار من 30 خطوة يعمل آلاف المرات.</p></div>
+<p><strong>تحقق سريع:</strong> متى لا تنصح بـ n8n؟</p><p class="trainer-note"><strong>ملاحظة للمدرب:</strong> المتحدث يفضّل n8n ويصرّح بذلك. شجّع المتدربين على الدفاع عن الأداتين الأخريين.</p></article>
+</section>
+<section id="compare">
+<h2><span class="no">06</span>جدول المقارنة</h2>
+<div class="tbl"><table><thead><tr><th></th><th>Zapier</th><th>Make</th><th>n8n</th></tr></thead><tbody><tr><td><strong>الحساب على</strong></td><td>كل مهمة</td><td>كل عملية</td><td>كل تشغيل كامل</td></tr><tr><td><strong>استضافة ذاتية</strong></td><td>لا</td><td>لا</td><td>نعم</td></tr><tr><td><strong>التكاملات (رقم المتحدث)</strong></td><td>أكثر من 6000</td><td>1500</td><td>نحو 1000 مع HTTP</td></tr><tr><td><strong>الأنسب لـ</strong></td><td>حل سريع وبسيط</td><td>أداة بصرية قوية</td><td>تحكم ونمو طويل</td></tr><tr><td><strong>انتبه إلى</strong></td><td>التكلفة عند النمو</td><td>سحابية فقط</td><td>تحتاج إلى تعلّم وصيانة</td></tr></tbody></table></div><p class="sub"><span class="addon">إضافة من المدرب&zwnj;</span>&zwnj; الأرقام تتغيّر. موقع Zapier يذكر اليوم أكثر من 10,000 اتصال. راجع المواقع الرسمية قبل عرض رقم على عميل.</p>
+</section>
+<section id="glossary">
+<h2><span class="no">07</span>المصطلحات</h2>
+<div class="tbl"><table><thead><tr><th>المصطلح</th><th>بالعربية</th><th>التعريف</th></tr></thead><tbody><tr><td><span class="en">Workflow</span></td><td>سير العمل</td><td>مجموعة عقد متصلة تنجز مهمة</td></tr><tr><td><span class="en">Trigger</span></td><td>المشغّل</td><td>حدث يبدأ المسار</td></tr><tr><td><span class="en">Action</span></td><td>الإجراء</td><td>خطوة تنفّذ نتيجة، مثل حفظ أو إرسال</td></tr><tr><td><span class="en">Node</span></td><td>العقدة</td><td>خطوة واحدة داخل المسار</td></tr><tr><td><span class="en">Filter</span></td><td>الفلتر</td><td>يمرّر ما يحقق الشرط ويوقف الباقي</td></tr><tr><td><span class="en">Binary</span></td><td>بيانات ثنائية</td><td>الملفات نفسها: صورة أو PDF</td></tr><tr><td><span class="en">JSON</span></td><td>بيانات نصية منظمة</td><td>الموضوع والمرسل والنص</td></tr><tr><td><span class="en">Expression</span></td><td>تعبير</td><td>قيمة تتغيّر حسب البيانات</td></tr><tr><td><span class="en">Credentials</span></td><td>بيانات الاعتماد</td><td>إذن دخول n8n إلى حسابك</td></tr><tr><td><span class="en">Execution</span></td><td>تشغيل</td><td>مرور المسار من أوله إلى آخره مرة واحدة</td></tr><tr><td><span class="en">Webhook</span></td><td>رابط استقبال</td><td>رابط يستقبل رسالة من تطبيق آخر</td></tr></tbody></table></div>
+</section>
+<section id="post-test">
+<h2><span class="no">08</span>الاختبار البعدي</h2>
+<p class="sub">اضغط على السؤال لرؤية الإجابة والسبب. النجاح: 6 من 7.</p><div><details><summary>1. ما الأجزاء الثلاثة لكل سير عمل؟</summary><p>مشغّل، ومعالجة، وإجراء.</p><p class="why">المشغّل يبدأ، والمعالجة تقرّر، والإجراء ينفّذ.</p></details><details><summary>2. في مسار Gmail ← Filter ← Drive ← Discord، كم مشغّلاً يوجد؟</summary><p>واحد: Gmail.</p><p class="why">Drive وDiscord ينتظران دورهما، فهما إجراءان.</p></details><details><summary>3. المسار يعمل، لكن الإيميلات بلا مرفق تصل إلى Drive وتسبّب خطأ. أين تبحث أولاً؟</summary><p>في شرط الفلتر.</p><p class="why">الأرجح أنه exists على $binary. غيّره إلى is not empty.</p></details><details><summary>4. الإيميل فيه مرفق، لكنه لا يظهر في مخرجات Gmail Trigger. ما السبب؟</summary><p>Simplify مفعّل، أو لم يُضف خيار Download Attachments.</p><p class="why">النسخة المبسّطة لا تنزّل الملفات.</p></details><details><summary>5. عميل يخاف على بيانات مرضاه. أي أداة تقترح؟</summary><p>n8n باستضافة ذاتية.</p><p class="why">تبقى البيانات على خادمه. ويبقى عليه تأمين الخادم والالتزام بالقوانين.</p></details><details><summary>6. مسار من 5 خطوات عمل 100 مرة. ما الفرق بين حساب Zapier وn8n؟</summary><p>500 مهمة مقابل 100 تشغيل.</p><p class="why">Zapier يحسب الخطوة، وn8n يحسب المرور الكامل.</p></details><details><summary>7. لماذا نكتب الخريطة بلا أسماء تطبيقات؟</summary><p>لأن التطبيق يتغيّر والعملية ثابتة.</p><p class="why">الخريطة نفسها تصلح لعميل يستخدم Outlook وOneDrive.</p></details></div>
+</section>
+<section id="transfer">
+<h2><span class="no">09</span>خطة نقل الأثر (7 أيام)</h2>
+<div><div class="task"><input type="checkbox" id="t1"><label for="t1"><strong>اليوم 1:</strong> أرسل لنفسك إيميلاً بلا مرفق، وتأكد أن الفلتر يوقفه.</label></div><div class="task"><input type="checkbox" id="t2"><label for="t2"><strong>اليوم 2:</strong> أعد بناء المسار من الذاكرة، وسجّل الوقت.</label></div><div class="task"><input type="checkbox" id="t3"><label for="t3"><strong>اليوم 3:</strong> حوّله إلى أرشيف فواتير ببحث Gmail: <code>has:attachment subject:فاتورة</code></label></div><div class="task"><input type="checkbox" id="t4"><label for="t4"><strong>اليوم 4:</strong> بدّل Discord بتطبيق آخر.</label></div><div class="task"><input type="checkbox" id="t5"><label for="t5"><strong>اليوم 5:</strong> نفّذ حالات الاختبار الخمس ووثّقها.</label></div><div class="task"><input type="checkbox" id="t6"><label for="t6"><strong>اليوم 6:</strong> اسأل شخصاً عن مهمة يكررها، واكتب خريطتها.</label></div><div class="task"><input type="checkbox" id="t7"><label for="t7"><strong>اليوم 7:</strong> اشرح المسار لشخص في 3 دقائق.</label></div></div>
+</section>
+<section id="references">
+<h2><span class="no">10</span>المصادر</h2>
+<div class="refs"><a class="ref" href="https://youtu.be/HaSaDsn3AMg" target="_blank" rel="noopener"><img src="https://www.google.com/s2/favicons?domain=youtube.com&amp;sz=64" alt="" width="28" height="28" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'mono',textContent:'Y'}))"><span><b>GenAI Unplugged</b><small>الفيديو الأصلي، الجزء الأول</small></span></a><a class="ref" href="https://youtu.be/56z15ZHxxPk" target="_blank" rel="noopener"><img src="https://www.google.com/s2/favicons?domain=youtube.com&amp;sz=64" alt="" width="28" height="28" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'mono',textContent:'Y'}))"><span><b>GenAI Unplugged</b><small>الجزء الثاني من الكورس</small></span></a><a class="ref" href="https://docs.n8n.io/integrations/builtin/trigger-nodes/n8n-nodes-base.gmailtrigger" target="_blank" rel="noopener"><img src="https://www.google.com/s2/favicons?domain=n8n.io&amp;sz=64" alt="" width="28" height="28" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'mono',textContent:'n'}))"><span><b>Gmail Trigger</b><small>توثيق n8n الرسمي</small></span></a><a class="ref" href="https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.filter" target="_blank" rel="noopener"><img src="https://www.google.com/s2/favicons?domain=n8n.io&amp;sz=64" alt="" width="28" height="28" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'mono',textContent:'n'}))"><span><b>Filter</b><small>توثيق n8n الرسمي</small></span></a><a class="ref" href="https://docs.n8n.io/integrations/builtin/app-nodes/n8n-nodes-base.googledrive" target="_blank" rel="noopener"><img src="https://www.google.com/s2/favicons?domain=n8n.io&amp;sz=64" alt="" width="28" height="28" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'mono',textContent:'n'}))"><span><b>Google Drive</b><small>توثيق n8n الرسمي</small></span></a><a class="ref" href="https://docs.n8n.io/integrations/builtin/app-nodes/n8n-nodes-base.discord" target="_blank" rel="noopener"><img src="https://www.google.com/s2/favicons?domain=n8n.io&amp;sz=64" alt="" width="28" height="28" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'mono',textContent:'n'}))"><span><b>Discord</b><small>توثيق n8n الرسمي</small></span></a><a class="ref" href="https://docs.n8n.io/n8n-community-license" target="_blank" rel="noopener"><img src="https://www.google.com/s2/favicons?domain=n8n.io&amp;sz=64" alt="" width="28" height="28" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'mono',textContent:'n'}))"><span><b>رخصة n8n</b><small>ما المسموح تجارياً</small></span></a><a class="ref" href="https://n8n.io/pricing/" target="_blank" rel="noopener"><img src="https://www.google.com/s2/favicons?domain=n8n.io&amp;sz=64" alt="" width="28" height="28" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'mono',textContent:'n'}))"><span><b>أسعار n8n</b><small>الخطط الحالية</small></span></a></div>
+</section>
+<section id="trainer">
+<h2><span class="no">11</span>دليل المدرب</h2>
+<div class="guide"><div><h4>قبل الجلسة</h4><ul class='tight'><li>جهّز حساب n8n لكل متدرب، واربط Google مسبقاً؛ الربط أبطأ خطوة.</li><li>قناة Discord تجريبية ورابط Webhook.</li><li>ثلاثة إيميلات: بلا مرفق، وبمرفق، وبثلاثة.</li><li>ملف المسار الجاهز للاستيراد لمن يتأخر.</li></ul></div><div><h4>إدارة الوقت</h4><ul class='tight'><li>الوحدة 4 هي قلب الجلسة. إذا تأخرت، اختصر الوحدة 6.</li><li>أوقف الجميع بعد كل عقدة حتى تتطابق المخرجات.</li><li>لا يزيد الشرح المتواصل على 10 دقائق.</li></ul></div><div><h4>أخطاء شائعة وتصحيحها</h4><ul class='tight'><li>«كل تطبيق مشغّل» ← مشغّل واحد يبدأ، والباقي ينتظر.</li><li>«نجح مرة، إذن هو جاهز» ← اختبر الحالة التي يجب أن تتوقف.</li><li>«التجربة تعني أنه يعمل دائماً» ← اضغط Publish للتشغيل الدائم.</li></ul></div><div><h4>أسئلة نقاش</h4><ul class='tight'><li>ما المهمة التي لا يجب أن تؤتمتها في عملك؟</li><li>من المسؤول إذا أرسلت الأتمتة رسالة خاطئة؟</li><li>لمن تقدّم هذا المسار كخدمة؟ وما الذي ينقصه؟</li></ul></div><div><h4>تقييم الأثر (Kirkpatrick)</h4><ul class='tight'><li><strong>الانطباع:</strong> ما أوضح فكرة؟ وما أصعب خطوة؟</li><li><strong>التعلّم:</strong> الاختبار القبلي مقابل البعدي.</li><li><strong>السلوك:</strong> إنجاز خطة الأيام السبعة.</li><li><strong>النتائج:</strong> عدد المهام اليدوية التي توقّف عنها خلال شهر.</li></ul></div><div><h4>الجلسة التالية</h4><ul class='tight'><li>تثبيت n8n وواجهته، من <a class="ts" href="https://youtu.be/HaSaDsn3AMg?t=3809" target="_blank" rel="noopener">1:03:29</a></li><li>حل المرفقات المتعددة في الجلسة 9، <a class="ts" href="https://youtu.be/HaSaDsn3AMg?t=27844" target="_blank" rel="noopener">7:44:04</a></li><li>خطة الجلسات كاملة في ملف «04-متابعة الكورس والخدمات».</li></ul></div></div>
+</section>
+<footer><div class="fb"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="تقني واعي"><rect width="64" height="64" rx="14" fill="#13553F"/><rect x="15.75" y="15.75" width="32.5" height="32.5" rx="7.5" fill="none" stroke="#F5F1EA" stroke-width="5"/><rect x="26.9" y="22.5" width="5.6" height="19" rx="1.5" fill="#E5A91B"/></svg>© تقني واعي</div>أُعدّت هذه الحقيبة من فيديو قناة «GenAI Unplugged» لأغراض التعلّم والتدريب. الأفكار والتشبيهات والأمثلة لصاحب الفيديو. الفقرات المعلَّمة «إضافة من المدرب» من إعداد المكتبة.</footer>
+</div>
+</body>
+</html>

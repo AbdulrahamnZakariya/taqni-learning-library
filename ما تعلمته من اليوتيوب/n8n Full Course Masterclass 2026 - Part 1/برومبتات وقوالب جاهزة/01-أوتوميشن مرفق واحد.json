@@ -1,0 +1,157 @@
+{
+  "name": "01 - Gmail مرفق واحد إلى Drive وإشعار Discord",
+  "nodes": [
+    {
+      "parameters": {
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "everyMinute"
+            }
+          ]
+        },
+        "simple": false,
+        "filters": {},
+        "options": {
+          "downloadAttachments": true
+        }
+      },
+      "id": "cafe8221-d45e-5e90-a9ea-ad57580e48af",
+      "name": "Gmail Trigger",
+      "type": "n8n-nodes-base.gmailTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        0,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "556ac4fe-c190-5089-a388-6f559017c61e",
+              "leftValue": "={{ $binary }}",
+              "rightValue": "",
+              "operator": {
+                "type": "object",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "e4f7f549-9bd6-574a-b124-c69d9fc4946f",
+      "name": "Filter: فيه مرفق؟",
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.2,
+      "position": [
+        220,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "inputDataFieldName": "attachment_0",
+        "name": "={{ $json.subject }}_{{ $binary.attachment_0.fileName }}",
+        "driveId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "My Drive"
+        },
+        "folderId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "root",
+          "cachedResultName": "/ (Root folder)"
+        },
+        "options": {}
+      },
+      "id": "b1e5df37-cf6f-55bc-a017-4f05b2fc5e37",
+      "name": "Google Drive: رفع الملف",
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        440,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "authentication": "webhook",
+        "content": "=تم حفظ مرفق جديد من إيميل: {{ $('Gmail Trigger').item.json.subject }}",
+        "options": {}
+      },
+      "id": "8697cbf2-852b-5ba7-a558-ec23c9c71d77",
+      "name": "Discord: إشعار",
+      "type": "n8n-nodes-base.discord",
+      "typeVersion": 2,
+      "position": [
+        660,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## الخريطة\n1. وصل إيميل جديد (المشغّل)\n2. فيه مرفق؟ (معالجة)\n3. احفظه في Drive (إجراء)\n4. بلّغ الفريق على Discord (إجراء)\n\n**قبل التشغيل:** اربط حساباتك في عقد Gmail وDrive وDiscord، واختر المجلد.\n**الحد المعروف:** يرفع أول مرفق فقط.",
+        "width": 620,
+        "height": 240
+      },
+      "id": "593b41b0-2669-5c59-a1a6-f3703f27cc85",
+      "name": "ملاحظة",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        20
+      ]
+    }
+  ],
+  "connections": {
+    "Gmail Trigger": {
+      "main": [
+        [
+          {
+            "node": "Filter: فيه مرفق؟",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter: فيه مرفق؟": {
+      "main": [
+        [
+          {
+            "node": "Google Drive: رفع الملف",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Drive: رفع الملف": {
+      "main": [
+        [
+          {
+            "node": "Discord: إشعار",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}
