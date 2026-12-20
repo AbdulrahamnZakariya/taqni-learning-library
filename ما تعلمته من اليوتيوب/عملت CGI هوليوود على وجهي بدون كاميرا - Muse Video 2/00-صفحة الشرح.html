@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>المؤثرات البصرية بالذكاء الاصطناعي | تقني واعي</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap">
+<style>
+/* Layout: a printed training manual. One reading column; the agenda and comparison tables are the only wide moments. */
+:root{
+  --bg:#F4EFE6; --surface:#FBF8F2; --fg:#13251F; --muted:#5E6A62; --line:#E3D9C6;
+  --accent:#13553F; --accent-2:#1D6B52; --accent-soft:#DCEBE3;
+  --warm:#9A6A0C; --warm-soft:#F7E9C6; --gold:#E5A91B;
+  --serif:"Times New Roman",Amiri,Times,serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0E1A16; --surface:#15241F; --fg:#F1EBDF; --muted:#A9B3AA; --line:#263A32;
+  --accent:#6FD0A8; --accent-2:#4FB88E; --accent-soft:#173A2E; --warm:#F0B93A; --warm-soft:#3A2F14; --gold:#F0B93A; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0E1A16; --surface:#15241F; --fg:#F1EBDF; --muted:#A9B3AA; --line:#263A32;
+  --accent:#6FD0A8; --accent-2:#4FB88E; --accent-soft:#173A2E; --warm:#F0B93A; --warm-soft:#3A2F14; --gold:#F0B93A; color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--serif);font-size:19px;line-height:1.85}
+.wrap{max-width:820px;margin:0 auto;padding-block:48px 80px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  display:flex;flex-direction:column;gap:64px}
+h1,h2,h3,h4{font-family:var(--serif);text-wrap:balance;line-height:1.35;margin:0}
+h1{font-size:clamp(2rem,5.5vw,2.8rem)}
+h2{font-size:1.55rem;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+h2 .no{font-size:.85rem;color:var(--muted);font-weight:400;font-variant-numeric:tabular-nums}
+h3{font-size:1.2rem}
+h4{font-size:1rem;color:var(--accent)}
+p{margin:0}
+a{color:var(--accent)}
+a:focus-visible,summary:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+section{display:flex;flex-direction:column;gap:18px}
+.sub{color:var(--muted);font-size:.95rem}
+.ts{font-size:.8rem;direction:ltr;display:inline-block;padding:0 8px;border-radius:4px;background:var(--accent-soft);
+  color:var(--accent);text-decoration:none;vertical-align:middle;white-space:nowrap;font-variant-numeric:tabular-nums}
+.ts:hover{text-decoration:underline}
+.en{direction:ltr;unicode-bidi:isolate;font-style:italic;color:var(--muted)}
+
+/* cover */
+.cover{display:flex;flex-direction:column;gap:16px;border-bottom:2px solid var(--accent);padding-bottom:28px}
+.eyebrow{font-size:.85rem;color:var(--muted);letter-spacing:.02em}
+.lead{font-size:1.2rem}
+.credit{display:flex;flex-wrap:wrap;gap:6px 18px;color:var(--muted);font-size:.92rem}
+
+/* kit card */
+.card-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--line);border-radius:10px;background:var(--surface);overflow:hidden}
+.card-grid div{padding:14px 16px;border-bottom:1px solid var(--line);border-left:1px solid var(--line);display:flex;flex-direction:column;gap:2px;min-width:0}
+.card-grid dt{font-size:.8rem;color:var(--muted)}
+.card-grid dd{margin:0;font-weight:700}
+
+/* objectives */
+ol.obj{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px}
+ol.obj li{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:baseline}
+.bloom{font-size:.78rem;padding:1px 10px;border-radius:99px;background:var(--accent-soft);color:var(--accent);white-space:nowrap}
+
+/* tables */
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:.95rem}
+th,td{padding:11px 14px;text-align:right;vertical-align:top;border-bottom:1px solid var(--line)}
+tr:last-child td{border-bottom:0}
+thead th{background:var(--accent-soft);color:var(--accent);font-weight:700}
+td.num{font-variant-numeric:tabular-nums;white-space:nowrap;direction:ltr;text-align:right}
+tfoot td{font-weight:700;border-top:2px solid var(--line)}
+
+/* questions */
+ol.q{margin:0;padding-inline-start:22px;display:flex;flex-direction:column;gap:8px}
+details{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:12px 16px}
+details + details{margin-top:10px}
+summary{cursor:pointer;font-weight:700}
+details p{margin-top:8px;color:var(--fg)}
+details .why{color:var(--muted);font-size:.93rem}
+
+/* modules */
+.module{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:22px;display:flex;flex-direction:column;gap:14px}
+.module header{display:flex;flex-direction:column;gap:4px}
+.module .tag{font-size:.82rem;color:var(--muted)}
+.opener{font-size:1.08rem;color:var(--accent);font-weight:700}
+.analogy{border-right:3px solid var(--warm);background:var(--warm-soft);padding:10px 14px;border-radius:6px}
+.analogy b{color:var(--warm)}
+.box{display:flex;flex-direction:column;gap:6px;min-width:0}
+.activity{border:1px dashed var(--accent-2);border-radius:8px;padding:12px 14px}
+.trainer-note{font-size:.92rem;color:var(--muted);border-top:1px solid var(--line);padding-top:10px}
+ul.tight{margin:0;padding-inline-start:20px;display:flex;flex-direction:column;gap:4px}
+.addon{font-size:.82rem;padding:1px 8px;border-radius:4px;background:var(--warm-soft);color:var(--warm);margin-inline-end:6px}
+
+/* diagram */
+figure{margin:0;display:flex;flex-direction:column;gap:8px}
+figure svg{width:100%;height:auto;max-width:100%}
+figcaption{font-size:.9rem;color:var(--muted);text-align:center}
+
+/* transfer */
+.task{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:start;padding:10px 0;border-bottom:1px solid var(--line)}
+.task input{width:20px;height:20px;margin-top:6px;accent-color:var(--accent)}
+.task label{cursor:pointer}
+.task input:checked + label{text-decoration:line-through;color:var(--muted)}
+
+/* references */
+.refs{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ref{display:flex;gap:12px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px;text-decoration:none;color:var(--fg);min-width:0}
+.ref:hover{border-color:var(--accent)}
+.ref img,.ref .mono{width:28px;height:28px;border-radius:6px;flex:none}
+.ref .mono{display:grid;place-items:center;background:var(--accent-soft);color:var(--accent);font-weight:700}
+.ref span{display:flex;flex-direction:column;min-width:0}
+.ref small{color:var(--muted);font-size:.85rem}
+
+/* trainer guide */
+.guide{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.guide > div{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:8px;min-width:0}
+footer{color:var(--muted);font-size:.85rem;border-top:1px solid var(--line);padding-top:18px}
+
+
+/* brand bar (تقني واعي) */
+.brandbar{display:flex;align-items:center;gap:12px;justify-content:space-between;flex-wrap:wrap}
+.brandbar .who{display:flex;align-items:center;gap:12px}
+.brandbar svg{width:40px;height:40px;flex:none}
+.brandbar b{display:block;font-size:1.15rem;line-height:1.2}
+.brandbar small{color:var(--muted);font-size:.88rem}
+.brandbar .kind{font-size:.82rem;padding:1px 12px;border-radius:99px;background:var(--warm-soft);color:var(--warm)}
+.cover{border-bottom-color:var(--gold)!important}
+h2 .no{color:var(--warm)!important;font-weight:700!important}
+footer .fb{display:flex;align-items:center;gap:8px;color:var(--fg);font-weight:700;margin-bottom:6px}
+footer .fb svg{width:22px;height:22px}
+
+@media (max-width:640px){
+  .card-grid{grid-template-columns:1fr 1fr}
+  .refs,.guide{grid-template-columns:1fr}
+  .module{padding:16px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="brandbar"><div class="who"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="تقني واعي"><rect width="64" height="64" rx="14" fill="#13553F"/><rect x="15.75" y="15.75" width="32.5" height="32.5" rx="7.5" fill="none" stroke="#F5F1EA" stroke-width="5"/><rect x="26.9" y="22.5" width="5.6" height="19" rx="1.5" fill="#E5A91B"/></svg><div><b>تقني واعي</b><small>إعداد وتقديم: م. عبدالرحمن زكريا</small></div></div><span class="kind">حقيبة تدريبية</span></div>
+
+<header class="cover" id="cover">
+  <span class="eyebrow">حقيبة تدريبية · مكتبة التعلم من اليوتيوب</span>
+  <h1>المؤثرات البصرية بالذكاء الاصطناعي: من لقطة عادية إلى مشهد سينمائي</h1>
+  <p class="lead">ابدأ بلقطة عادية، ثم أضف مؤثراً واحداً، واكتب له قانوناً. بهذه الطريقة تتحكم بالنتيجة بدل أن تنتظر الحظ.</p>
+  <div class="credit">
+    <span>المصدر: «عملت CGI هوليوود على وجهي بدون كاميرا | Muse Video 2»</span><span>قناة Abd Althawabteh</span><span>17 دقيقة</span><span>19 ديسمبر 2026</span><span>الفيديو برعاية Higgsfield</span>
+    <a href="https://youtu.be/7XYuURaUZAc" target="_blank" rel="noopener">شاهد الفيديو</a>
+  </div>
+</header>
+
+<section id="kit-card">
+  <h2><span class="no">01</span>بطاقة الحقيبة</h2>
+  <dl class="card-grid"><div><dt>الفئة المستهدفة</dt><dd>صنّاع محتوى، وأصحاب أعمال، ومسوّقون</dd></div><div><dt>المستوى</dt><dd>مبتدئ</dd></div><div><dt>المدة</dt><dd>150 دقيقة</dd></div><div><dt>المتطلبات المسبقة</dt><dd>استخدام الهاتف للتصوير، وتجربة سابقة لأي أداة ذكاء اصطناعي</dd></div><div><dt>الأدوات</dt><dd>هاتف وحامل، وحساب Higgsfield فيه رصيد</dd></div><div><dt>أسلوب التقديم</dt><dd>ورشة تطبيقية حضورية أو عن بُعد</dd></div></dl>
+</section>
+
+<section id="objectives">
+  <h2><span class="no">02</span>الأهداف التعليمية</h2>
+  <p class="sub">في نهاية الجلسة يستطيع المتدرب أن:</p>
+  <ol class="obj"><li><span class="bloom">يميّز</span><span><strong>يميّز</strong> بين البليت والمؤثر من خلال تصنيف 6 أوصاف لقطات، بدقة 5 من 6.</span></li><li><span class="bloom">يطبّق</span><span><strong>يكتب</strong> برومبت بليت من 10 ثوانٍ مقسّماً إلى 3 مقاطع زمنية على الأقل، دون عبارة «بشكل طبيعي».</span></li><li><span class="bloom">يبني</span><span><strong>يصوغ</strong> قانون مؤثر من ثلاثة أجزاء، ومعه 3 أشياء مسمّاة لا تتغير.</span></li><li><span class="bloom">يحلّل</span><span><strong>يشخّص</strong> 4 أخطاء شائعة في نتائج المؤثرات، ويختار الإصلاح المناسب لثلاثة منها على الأقل.</span></li><li><span class="bloom">يقيّم</span><span><strong>يقرر</strong> الموديل وعدد النسخ المناسبين للقطة محددة، مع حساب التكلفة بالكريدت.</span></li></ol>
+</section>
+
+<section id="agenda">
+  <h2><span class="no">03</span>خريطة الجلسة</h2>
+  <div class="tbl"><table><thead><tr><th>الوقت</th><th>المحتوى</th><th>الأسلوب</th><th>الدقائق</th></tr></thead><tbody><tr><td class="num">0:00–0:10</td><td>افتتاح واختبار قبلي</td><td>نقاش</td><td class="num">10</td></tr>
+<tr><td class="num">0:10–0:25</td><td>الوحدة 1: البليت والمؤثر</td><td>عرض ونشاط</td><td class="num">15</td></tr>
+<tr><td class="num">0:25–0:45</td><td>الوحدة 2: تجهيز المشروع والمرجع</td><td>شرح ونشاط</td><td class="num">20</td></tr>
+<tr><td class="num">0:45–1:10</td><td>الوحدة 3: برومبت البليت ثانية بثانية</td><td>عرض ونشاط</td><td class="num">25</td></tr>
+<tr><td class="num">1:10–1:20</td><td>استراحة</td><td>استراحة</td><td class="num">10</td></tr>
+<tr><td class="num">1:20–1:50</td><td>الوحدة 4: قانون المؤثر</td><td>شرح ونشاط</td><td class="num">30</td></tr>
+<tr><td class="num">1:50–2:10</td><td>الوحدة 5: تشخيص الفشل</td><td>نشاط جماعي</td><td class="num">20</td></tr>
+<tr><td class="num">2:10–2:20</td><td>الوحدة 6: الموديل والتكلفة</td><td>نقاش وحساب</td><td class="num">10</td></tr>
+<tr><td class="num">2:20–2:30</td><td>اختبار بعدي وخطة الأيام السبعة</td><td>تقييم</td><td class="num">10</td></tr>
+</tbody><tfoot><tr><td colspan="3">المجموع</td><td class="num">150</td></tr></tfoot></table></div>
+</section>
+
+<section id="pre-test">
+  <h2><span class="no">04</span>اختبار قبلي</h2>
+  <p class="sub">ثلاث دقائق، بلا إجابات صحيحة أو خاطئة. الهدف أن يعرف المدرب نقطة البداية.</p>
+  <ol class="q"><li>كيف تظن أن الأفلام تصنع مشهداً مستحيلاً؟</li><li>ماذا تكتب لموديل فيديو ليجعل كوباً يطير؟</li><li>إذا ظهر خطأ في الفيديو الناتج، فما أول خطوة تقوم بها؟</li></ol>
+</section>
+
+<section id="modules">
+  <h2><span class="no">05</span>الوحدات</h2>
+  <figure><svg viewBox="0 0 760 250" role="img" aria-label="مرحلتان: البليت ثم المؤثر مع القانون" direction="rtl" font-family="Times New Roman, Amiri, serif"><rect x="540" y="20" width="200" height="86" rx="10" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/><text x="640.0" y="58" text-anchor="middle" font-size="21" font-weight="700" fill="var(--accent)">1. البليت</text><text x="640.0" y="86" text-anchor="middle" font-size="16" fill="var(--fg)">لقطة عادية بلا غرابة</text><rect x="280" y="20" width="200" height="86" rx="10" fill="var(--warm-soft)" stroke="var(--gold)" stroke-width="2"/><text x="380.0" y="58" text-anchor="middle" font-size="21" font-weight="700" fill="var(--warm)">2. المؤثر</text><text x="380.0" y="86" text-anchor="middle" font-size="16" fill="var(--fg)">شيء واحد مستحيل</text><rect x="20" y="20" width="200" height="86" rx="10" fill="var(--surface)" stroke="var(--accent)" stroke-width="2"/><text x="120.0" y="58" text-anchor="middle" font-size="21" font-weight="700" fill="var(--fg)">اللقطة النهائية</text><text x="120.0" y="86" text-anchor="middle" font-size="16" fill="var(--fg)">كل شيء ثابت إلا المؤثر</text><g stroke="var(--muted)" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M530 63H492m10-9-10 9 10 9"/><path d="M270 63H232m10-9-10 9 10 9"/><path d="M380 176V118m-9 10 9-10 9 10" stroke="var(--gold)"/></g><rect x="150" y="178" width="460" height="56" rx="10" fill="none" stroke="var(--gold)" stroke-width="2" stroke-dasharray="7 6"/><text x="380" y="213" text-anchor="middle" font-size="19" fill="var(--fg)">القانون: ما هو · ما الممنوع · ما الذي لا يتغير</text></svg><figcaption>البليت أولاً، ثم مؤثر واحد يحكمه قانون مكتوب.</figcaption></figure>
+  <article class="module">
+    <header><span class="tag">الوحدة 1 · 15 دقيقة · الهدف 1</span><h3>البليت والمؤثر: كيف تعمل استوديوهات الأفلام</h3></header>
+    <p class="opener">عندما ترى مبنى ينهار في فيلم، ما الذي كان أمام الكاميرا فعلاً؟</p>
+    <div class="box"><h4>الشرح</h4><p>المؤثرات البصرية (CGI) لا تُصنع أثناء التصوير. يصوّر الفريق لقطة عادية اسمها البليت (Plate)، ثم يضيف فريق آخر المؤثر عليها. مع Muse Video 2 تتبع الطريقة نفسها: لقطة عادية، ثم تعديل عليها. تستطيع تصوير اللقطة بهاتفك، أو توليدها بالموديل.</p></div>
+    <div class="analogy"><b>من كلام صاحب الفيديو:</b> طريقة الأفلام نفسها: صبّ كوب شاي أو فتح باب بلا أي شيء غريب، ثم يأتي دور المؤثرات. <a class="ts" href="https://youtu.be/7XYuURaUZAc?t=106" target="_blank" rel="noopener">01:46</a></div>
+    <div class="box"><h4>من الفيديو</h4><p>شغّل المقارنة بين البليت واللقطة بعد المؤثر، واسأل المتدربين: ما الذي تغيّر وما الذي لم يتغير؟ <a class="ts" href="https://youtu.be/7XYuURaUZAc?t=92" target="_blank" rel="noopener">01:32</a></p></div>
+    <div class="activity"><h4>نشاط (6 دقائق)</h4><p>اعرض 6 أوصاف: «يد تفتح باباً»، «صحراء خلف الباب»، «شاي يلتف في الهواء»، «رجل يكتب على حاسوب»، «وجه يضيء»، «كوب على طاولة». يصنّف كل متدرب: بليت أم مؤثر؟</p></div>
+    <p><strong>تحقق سريع:</strong> لماذا نفصل المرحلتين بدل طلب كل شيء في برومبت واحد؟</p>
+    <p class="trainer-note"><strong>ملاحظة للمدرب:</strong> يظن البعض أن البليت مجرد مسودة. صحّح ذلك: هو اللقطة النهائية نفسها قبل إضافة المؤثر، وجودته تحدد جودة النتيجة.</p>
+  </article>
+  <article class="module">
+    <header><span class="tag">الوحدة 2 · 20 دقيقة · الهدف 2</span><h3>تجهيز المشروع: ملف واحد ومرجع جيد</h3></header>
+    <p class="opener">لماذا تبدو بعض فيديوهات الذكاء الاصطناعي مصطنعة من أول ثانية؟</p>
+    <div class="box"><h4>الشرح</h4><p>قبل أي توليد، اكتب ملفاً واحداً يحدد الضوء والكاميرا والممثل لكل اللقطات. اختر الضوء من مصادر موجودة فعلاً، مثل شباك أو لمبة. الموديل يقلّد المرجع بكل ما فيه، فإذا بدت الصورة مصطنعة فسيبدو الفيديو كذلك. التفاصيل غير المثالية، مثل بقعة على الحائط، تزيد الواقعية.</p></div>
+    <div class="analogy"><b>من كلام صاحب الفيديو:</b> «أنا بس المخرج»: Claude يكتب وينفّذ، وصاحب الفيديو يقول ما أعجبه وما لم يعجبه. <a class="ts" href="https://youtu.be/7XYuURaUZAc?t=218" target="_blank" rel="noopener">03:38</a></div>
+    <div class="box"><h4>من الفيديو</h4><p>صورة المطبخ وما فيها من بقع وضوء أصفر <a class="ts" href="https://youtu.be/7XYuURaUZAc?t=290" target="_blank" rel="noopener">04:50</a>، ثم قاعدة المرجع <a class="ts" href="https://youtu.be/7XYuURaUZAc?t=310" target="_blank" rel="noopener">05:10</a>. وطريقة ربط Claude بـHiggsfield عبر MCP <a class="ts" href="https://youtu.be/7XYuURaUZAc?t=170" target="_blank" rel="noopener">02:50</a>.</p></div>
+    <div class="activity"><h4>نشاط (10 دقائق)</h4><p>في مجموعات من ثلاثة: اكتبوا ملف مشروع من 5 أسطر لإعلان مقهى صغير: الممثل، والمكان، والضوء، والكاميرا، والممنوعات.</p></div>
+    <p><strong>تحقق سريع:</strong> أعطاك زميلك صورة مكتب لامعة ومثالية كمرجع. ماذا تطلب منه؟</p>
+    <p class="trainer-note"><strong>ملاحظة للمدرب:</strong> <span class="addon">إضافة من المدرب</span>الربط عبر MCP يحتاج اشتراكاً مدفوعاً في Higgsfield، ورابط الخادم الرسمي هو <span class="en">https://mcp.higgsfield.ai/mcp</span>. من لا يملك اشتراكاً يتابع الجلسة بالكتابة والتحليل.</p>
+  </article>
+  <article class="module">
+    <header><span class="tag">الوحدة 3 · 25 دقيقة · الهدف 2</span><h3>برومبت البليت: اكتب الحركة ثانية بثانية</h3></header>
+    <p class="opener">ماذا يفعل ممثل إذا قال له المخرج: «تصرّف بشكل طبيعي»، ولم يزد؟</p>
+    <div class="box"><h4>الشرح</h4><p>حدّد للموديل ما يحدث في كل مقطع زمني. مثال الفيديو: من 0 إلى 2 يتثاءب، ومن 2 إلى 4 يمسك الإبريق، ومن 4 إلى 9 يصب الشاي. اذكر من أين يأخذ الوجه ومن أين يأخذ المكان. ثبّت الكاميرا، واختم بأن لا شيء غريب يحدث. التفاصيل الصغيرة بين المقاطع يضيفها الموديل.</p></div>
+    <div class="analogy"><b>من كلام صاحب الفيديو:</b> كتب صاحب الفيديو ما يريده في كل ثانية، وترك الموديل «يعبّي الفراغات»، فأضاف فرك العين من تحت النظارة. <a class="ts" href="https://youtu.be/7XYuURaUZAc?t=384" target="_blank" rel="noopener">06:24</a></div>
+    <div class="box"><h4>من الفيديو</h4><p>قراءة برومبت لقطة الشاي <a class="ts" href="https://youtu.be/7XYuURaUZAc?t=329" target="_blank" rel="noopener">05:29</a>، ثم السطر الأهم والنتيجة من أول محاولة <a class="ts" href="https://youtu.be/7XYuURaUZAc?t=367" target="_blank" rel="noopener">06:07</a>.</p></div>
+    <div class="activity"><h4>نشاط (12 دقيقة)</h4><p>صوّر بهاتفك لقطة من 10 ثوانٍ فيها حركة واحدة، ثم اكتب وصفها ثانية بثانية على القالب. يقرأ زميلك الوصف دون مشاهدة اللقطة، ويمثّلها. قارنا.</p></div>
+    <p><strong>تحقق سريع:</strong> أعد كتابة السطر: «المرأة تتصرف بشكل طبيعي في المطبخ».</p>
+    <p class="trainer-note"><strong>ملاحظة للمدرب:</strong> يميل المتدربون إلى حشو 6 أفعال في 10 ثوانٍ. اطلب 3 أو 4 أفعال كحد أقصى.</p>
+  </article>
+  <article class="module">
+    <header><span class="tag">الوحدة 4 · 30 دقيقة · الهدف 3</span><h3>قانون المؤثر: أهم فكرة في الفيديو</h3></header>
+    <p class="opener">إذا طلبت «اجعل الشاي يطير»، فكم احتمالاً يمكن أن يتخيله الموديل؟</p>
+    <div class="box"><h4>الشرح</h4><p>الموديل لا يعرف الفيزياء، فيخترع إذا لم تكتبها له. القانون ثلاثة أجزاء: ما هو المؤثر فيزيائياً، وما الممنوع أن يفعله، وما الذي يبقى ثابتاً. بعده تأتي قائمة ما لا يتغير، لأن المؤثر ينتشر إلى الأشياء المجاورة. سمِّ كل شيء قريب، واذكر مادته وشكله.</p></div>
+    <div class="analogy"><b>من كلام صاحب الفيديو:</b> كتب أن الشاي «مش زجاج»، فأخذ الموديل فكرة الزجاج ووضعها على أقرب شيء: الإبريق. <a class="ts" href="https://youtu.be/7XYuURaUZAc?t=536" target="_blank" rel="noopener">08:56</a></div>
+    <div class="box"><h4>من الفيديو</h4><p>كتابة القانون <a class="ts" href="https://youtu.be/7XYuURaUZAc?t=484" target="_blank" rel="noopener">08:04</a>، والفشل الأول <a class="ts" href="https://youtu.be/7XYuURaUZAc?t=521" target="_blank" rel="noopener">08:41</a>، ثم الإصلاح ونجاح المحاولة الثانية <a class="ts" href="https://youtu.be/7XYuURaUZAc?t=556" target="_blank" rel="noopener">09:16</a>.</p></div>
+    <div class="activity"><h4>نشاط (15 دقيقة)</h4><p>المؤثر: كوب قهوة يتحول إلى ذهب عند لمسه. اكتب القانون في 3 أسطر، وسمِّ 3 أشياء لا تتغير. تبادل الورقة مع زميلك، وليبحث عن ثغرة يمكن للموديل أن يخترع منها.</p></div>
+    <p><strong>تحقق سريع:</strong> كتبت «الماء ليس ثلجاً» فتجمّدت الكأس. ما السطر الناقص؟</p>
+    <p class="trainer-note"><strong>ملاحظة للمدرب:</strong> يكتفي البعض بالممنوعات. ذكر الممنوع وحده قد ينقل الفكرة إلى شيء مجاور، كما حدث مع الإبريق. اطلب دائماً وصف الثابت بصيغة إيجابية: «الإبريق ستانلس ستيل معتم».</p>
+  </article>
+  <article class="module">
+    <header><span class="tag">الوحدة 5 · 20 دقيقة · الهدف 4</span><h3>تشخيص الفشل: لكل خطأ سطر يصلحه</h3></header>
+    <p class="opener">ظهرت في الفيديو يد ثالثة. هل تعيد التوليد كما هو، أم تغيّر البرومبت؟</p>
+    <div class="box"><h4>الشرح</h4><p>لا تُعد التوليد قبل تحديد السبب. إذا تأخر المؤثر، فابدأه قبل اللحظة بثانية. إذا ظهرت يد زائدة، فاكتب أن للشخصية يدين فقط موصولتين بالذراعين. إذا انتشر المؤثر، فحدّد مكانه. وفي التمثيل، اكتب سبب الشعور وكيف يخفيه الشخص. إذا كان المؤثر صعباً، فولّد نسختين واختر.</p></div>
+    <div class="analogy"><b>من كلام صاحب الفيديو:</b> بدل «خلّيه خايف» أعطى الموديل سبب الخوف وكيف يخفيه، فظهر بلع الريق والفك المشدود. <a class="ts" href="https://youtu.be/7XYuURaUZAc?t=719" target="_blank" rel="noopener">11:59</a></div>
+    <div class="box"><h4>من الفيديو</h4><p>المرآة والتوقيت <a class="ts" href="https://youtu.be/7XYuURaUZAc?t=610" target="_blank" rel="noopener">10:10</a>، واليد الزجاجية <a class="ts" href="https://youtu.be/7XYuURaUZAc?t=643" target="_blank" rel="noopener">10:43</a>، والباب والصحراء <a class="ts" href="https://youtu.be/7XYuURaUZAc?t=693" target="_blank" rel="noopener">11:33</a>، والوجه المضيء <a class="ts" href="https://youtu.be/7XYuURaUZAc?t=714" target="_blank" rel="noopener">11:54</a>.</p></div>
+    <div class="activity"><h4>نشاط (12 دقيقة)</h4><p>وزّع 4 بطاقات أعطال: مؤثر متأخر، ويد زائدة، ومؤثر انتشر إلى الطاولة، وتمثيل جامد. تكتب كل مجموعة سطر الإصلاح بالإنجليزية أو العربية، ثم تشرح اختيارها.</p></div>
+    <p><strong>تحقق سريع:</strong> متى تولّد نسختين من البداية؟</p>
+    <p class="trainer-note"><strong>ملاحظة للمدرب:</strong> النسختان لا تغنيان عن إصلاح البرومبت. في مثال اليد، نجحت نسخة وفشلت الأخرى بعد إضافة السطر، لا قبله.</p>
+  </article>
+  <article class="module">
+    <header><span class="tag">الوحدة 6 · 10 دقائق · الهدف 5</span><h3>الموديل والتكلفة: أين تصرف رصيدك؟</h3></header>
+    <p class="opener">لديك رصيد محدود ولقطة صعبة. هل تختار الموديل الأرخص أم الأقوى؟</p>
+    <div class="box"><h4>الشرح</h4><p>في تجربة الفيديو كلّف Muse Video 2 نحو 10 كريدت، وكلّف Seedance 2.5 نحو 70 للبرومبت نفسه. هذه تجربة واحدة لكل موديل، كما يوضح صاحبها. الموديل الأرخص يسمح بمحاولات أكثر، لكن جودة Muse تقارب 720p واليدان ما زالتا نقطة ضعف. الإضاءة الخافتة تخفي ضعف الجودة.</p></div>
+    <div class="analogy"><b>من كلام صاحب الفيديو:</b> «الأداة ما بتعمل الفيلم»: الذوق والفكرة يصنعانه. <a class="ts" href="https://youtu.be/7XYuURaUZAc?t=1000" target="_blank" rel="noopener">16:40</a></div>
+    <div class="box"><h4>من الفيديو</h4><p>مقارنة الموديلين <a class="ts" href="https://youtu.be/7XYuURaUZAc?t=400" target="_blank" rel="noopener">06:40</a>، والتكلفة <a class="ts" href="https://youtu.be/7XYuURaUZAc?t=452" target="_blank" rel="noopener">07:32</a>، ونقاط الضعف <a class="ts" href="https://youtu.be/7XYuURaUZAc?t=927" target="_blank" rel="noopener">15:27</a>.</p></div>
+    <div class="activity"><h4>نشاط (5 دقائق)</h4><p>احسب: 3 لقطات، كل واحدة 10 ثوانٍ بنسختين، بسعر 2.75 كريدت للثانية. ثم بسعر 10 كريدت للنسخة. (الجواب: 165 و60)</p></div>
+    <p><strong>تحقق سريع:</strong> ما المعلومة التي تراجعها على الشاشة قبل الضغط على Generate؟</p>
+    <p class="trainer-note"><strong>ملاحظة للمدرب:</strong> <span class="addon">إضافة من المدرب</span>نشرت Higgsfield سعراً قياسياً قدره 2.75 كريدت للثانية، أي 27.5 لعشر ثوانٍ. سعر الفيديو على الأغلب سعر عرض، فلا تقدّمه للمتدربين كسعر دائم.</p>
+  </article>
+</section>
+
+<section id="compare">
+  <h2><span class="no">06</span>البليت والمؤثر جنباً إلى جنب</h2>
+  <div class="tbl"><table><thead><tr><th></th><th>البليت</th><th>المؤثر</th></tr></thead><tbody><tr><th>ما هو</th><td>لقطة عادية كاملة</td><td>تعديل واحد على اللقطة</td></tr><tr><th>السؤال الذي يجيب عنه</th><td>ماذا يحدث في كل ثانية؟</td><td>ما الشيء المستحيل الوحيد؟</td></tr><tr><th>أهم سطر</th><td><span class="en">Nothing strange happens</span></td><td><span class="en">THE LAW OF THE EFFECT</span></td></tr><tr><th>الكاميرا</th><td>ثابتة على حامل</td><td>نفسها دون تغيير</td></tr><tr><th>من أين يأتي</th><td>من هاتفك أو من الموديل</td><td>من وضع Edit video</td></tr><tr><th>الخطأ الأشهر</th><td>وصف عام مثل «بشكل طبيعي»</td><td>نسيان قائمة ما لا يتغير</td></tr></tbody></table></div>
+</section>
+
+<section id="glossary">
+  <h2><span class="no">07</span>المصطلحات</h2>
+  <div class="tbl"><table><thead><tr><th>المصطلح</th><th>بالعربية</th><th>التعريف</th></tr></thead><tbody><tr><td><span class="en">CGI</span></td><td>المؤثرات البصرية</td><td>صور ومؤثرات تُصنع بالحاسوب وتُضاف إلى الفيديو.</td></tr><tr><td><span class="en">Plate</span></td><td>البليت</td><td>اللقطة العادية قبل إضافة أي مؤثر.</td></tr><tr><td><span class="en">Edit video</span></td><td>وضع التعديل</td><td>إعطاء الموديل فيديو جاهزاً ليغيّر فيه شيئاً محدداً.</td></tr><tr><td><span class="en">Reference</span></td><td>المرجع</td><td>صورة أو فيديو يقلّده الموديل في الوجه أو المكان أو الضوء.</td></tr><tr><td><span class="en">Law of the effect</span></td><td>قانون المؤثر</td><td>وصف المؤثر فيزيائياً، وما الممنوع، وما الثابت.</td></tr><tr><td><span class="en">MCP</span></td><td>بروتوكول ربط الأدوات</td><td>طريقة يتصل بها Claude بمنصة مثل Higgsfield وينفّذ عليها.</td></tr><tr><td><span class="en">Credit</span></td><td>كريدت</td><td>وحدة الرصيد التي تُخصم عند كل توليد.</td></tr><tr><td><span class="en">Diegetic sound</span></td><td>صوت من داخل المشهد</td><td>أصوات المكان نفسه، دون موسيقى مضافة.</td></tr></tbody></table></div>
+</section>
+
+<section id="post-test">
+  <h2><span class="no">08</span>الاختبار البعدي</h2>
+  <p class="sub">اضغط على السؤال لرؤية الإجابة والسبب.</p>
+  <div><details><summary>1. ما هو البليت؟</summary><p>لقطة عادية لا يحدث فيها شيء غريب، ويضاف إليها المؤثر لاحقاً.</p><p class="why">الفصل يسمح بإعادة المؤثر دون خسارة اللقطة.</p></details><details><summary>2. أي السطرين أفضل: «يتصرف بشكل طبيعي» أم «0–2 يتثاءب، 2–4 يمسك الإبريق»؟</summary><p>الثاني.</p><p class="why">الموديل ينفّذ أفعالاً محددة بزمن، ولا يعرف ما تقصده بكلمة «طبيعي».</p></details><details><summary>3. طلبت أن يتحول الماء إلى نار، فاشتعلت الكأس أيضاً. ما السبب وما الإصلاح؟</summary><p>انتشر المؤثر إلى جاره. أضف الكأس ومادتها إلى قائمة ما لا يتغير.</p><p class="why">هذا ما حدث لإبريق الشاي في الفيديو.</p></details><details><summary>4. ما الأجزاء الثلاثة لقانون المؤثر؟</summary><p>ما هو فيزيائياً، وما الممنوع، وما الثابت.</p><p class="why">كل جزء ناقص يترك للموديل مساحة للاختراع.</p></details><details><summary>5. تريد مشهد خوف مقنعاً. ماذا تكتب؟</summary><p>سبب الخوف، وكيف يحاول الشخص إخفاءه، وأين يظهر: النفس، والفك، والعينان.</p><p class="why">اسم الشعور وحده يعطي تمثيلاً سطحياً.</p></details><details><summary>6. المؤثر صعب وفيه يدان. ما خطتك؟</summary><p>سطر يحدد يدين فقط موصولتين بالذراعين، ثم توليد نسختين.</p><p class="why">في الفيديو نجحت نسخة وفشلت الأخرى حتى بعد الإصلاح.</p></details><details><summary>7. هل أثبت الفيديو أن Muse أفضل من Seedance؟</summary><p>لا. كانت تجربة واحدة لكل موديل.</p><p class="why">قال صاحب الفيديو ذلك صراحة، وذكر نقاط قوة لـSeedance.</p></details></div>
+</section>
+
+<section id="transfer">
+  <h2><span class="no">09</span>خطة نقل الأثر (7 أيام)</h2>
+  <div><div class="task"><input type="checkbox" id="t1"><label for="t1"><strong>اليوم 1:</strong> صوّر 3 لقطات عادية من 10 ثوانٍ بهاتف ثابت.</label></div><div class="task"><input type="checkbox" id="t2"><label for="t2"><strong>اليوم 2:</strong> اكتب وصف أفضل لقطة ثانية بثانية.</label></div><div class="task"><input type="checkbox" id="t3"><label for="t3"><strong>اليوم 3:</strong> اكتب قانون مؤثر واحد، و3 أشياء لا تتغير.</label></div><div class="task"><input type="checkbox" id="t4"><label for="t4"><strong>اليوم 4:</strong> ولّد نسختين، وسجّل التكلفة الظاهرة على الزر.</label></div><div class="task"><input type="checkbox" id="t5"><label for="t5"><strong>اليوم 5:</strong> شخّص الأخطاء، وأضف سطراً واحداً لكل خطأ، ثم أعد التوليد.</label></div><div class="task"><input type="checkbox" id="t6"><label for="t6"><strong>اليوم 6:</strong> استخدم النتيجة كأول 3 ثوانٍ في فيديو لعملك.</label></div><div class="task"><input type="checkbox" id="t7"><label for="t7"><strong>اليوم 7:</strong> انشر، ثم قارن مشاهدة أول 3 ثوانٍ بفيديو سابق.</label></div></div>
+</section>
+
+<section id="references">
+  <h2><span class="no">10</span>المصادر</h2>
+  <div class="refs"><a class="ref" href="https://youtu.be/7XYuURaUZAc" target="_blank" rel="noopener"><img src="https://www.google.com/s2/favicons?domain=youtube.com&amp;sz=64" alt="" width="28" height="28" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'mono',textContent:'Y'}))"><span><b>Abd Althawabteh</b><small>الفيديو الأصلي على يوتيوب</small></span></a><a class="ref" href="https://docs.google.com/document/d/1auc4OIjAlcLTXrY8FIHtL0kec5Fd6Vo2NPHg7pTbZ04/edit" target="_blank" rel="noopener"><img src="https://www.google.com/s2/favicons?domain=docs.google.com&amp;sz=64" alt="" width="28" height="28" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'mono',textContent:'G'}))"><span><b>قالب المؤثرات</b><small>القالب الأصلي من صاحب الفيديو</small></span></a><a class="ref" href="https://higgsfield.ai/creator-hub/help-center/ai-models/how-do-i-use-muse" target="_blank" rel="noopener"><img src="https://www.google.com/s2/favicons?domain=higgsfield.ai&amp;sz=64" alt="" width="28" height="28" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'mono',textContent:'H'}))"><span><b>Higgsfield: Muse</b><small>الدليل الرسمي لاستخدام الموديل</small></span></a><a class="ref" href="https://higgsfield.ai/mcp" target="_blank" rel="noopener"><img src="https://www.google.com/s2/favicons?domain=higgsfield.ai&amp;sz=64" alt="" width="28" height="28" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'mono',textContent:'H'}))"><span><b>Higgsfield MCP</b><small>صفحة الربط مع Claude</small></span></a><a class="ref" href="https://higgsfield.ai/blog/best-ways-to-access-meta-muse" target="_blank" rel="noopener"><img src="https://www.google.com/s2/favicons?domain=higgsfield.ai&amp;sz=64" alt="" width="28" height="28" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'mono',textContent:'H'}))"><span><b>مدونة Higgsfield</b><small>السعر القياسي والجودة</small></span></a></div>
+</section>
+
+<section id="trainer">
+  <h2><span class="no">11</span>دليل المدرب</h2>
+  <div class="guide"><div><h4>قبل الجلسة</h4><ul class="tight"><li>ولّد مثالاً ناجحاً ومثالاً فاشلاً مسبقاً، فالتوليد المباشر قد يتأخر.</li><li>تأكد من رصيد الحساب وسعر اليوم.</li><li>اطبع القالب وبطاقات الأعطال الأربع.</li><li>جهّز حوامل هواتف أو كتباً لتثبيتها.</li></ul></div><div><h4>إدارة الوقت</h4><ul class="tight"><li>ابدأ توليد لقطات المتدربين قبل الاستراحة.</li><li>إذا ضاق الوقت، اختصر الوحدة 2 لا الوحدة 4.</li><li>كل مقطع شرح أقل من 10 دقائق.</li></ul></div><div><h4>أخطاء شائعة وتصحيحها</h4><ul class="tight"><li>«البرومبت الطويل أفضل دائماً» ← الأهم أن يكون محدداً.</li><li>«أعيد التوليد حتى ينجح» ← شخّص السبب أولاً.</li><li>«الموديل يفهم الفيزياء» ← اكتبها له.</li></ul></div><div><h4>أسئلة نقاش</h4><ul class="tight"><li>أين يخدم المؤثر رسالة عملك، وأين يشتت عنها؟</li><li>متى يجب أن تخبر الجمهور أن اللقطة معدّلة؟</li><li>هل «الأداة لا تصنع الفيلم» صحيحة في مجالك؟</li></ul></div><div><h4>تقييم الأثر (Kirkpatrick)</h4><ul class="tight"><li><strong>الانطباع:</strong> سؤال واحد في النهاية: ما الفكرة التي ستجربها غداً؟</li><li><strong>التعلّم:</strong> الاختبار القبلي مقابل البعدي.</li><li><strong>السلوك:</strong> إنجاز خطة الأيام السبعة.</li><li><strong>النتائج:</strong> عدد المحاولات والكريدت لكل لقطة صالحة للنشر.</li></ul></div><div><h4>قواعد السلامة</h4><ul class="tight"><li><span class="addon">إضافة من المدرب</span>استخدم صور أشخاص وافقوا على ذلك فقط.</li><li>لا تنشر لقطة معدّلة على أنها حدث حقيقي.</li><li>أخفِ البريد والحسابات عند تسجيل الشاشة.</li></ul></div></div>
+</section>
+
+<footer><div class="fb"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="تقني واعي"><rect width="64" height="64" rx="14" fill="#13553F"/><rect x="15.75" y="15.75" width="32.5" height="32.5" rx="7.5" fill="none" stroke="#F5F1EA" stroke-width="5"/><rect x="26.9" y="22.5" width="5.6" height="19" rx="1.5" fill="#E5A91B"/></svg>© تقني واعي</div>أُعدّت هذه الحقيبة من فيديو قناة «Abd Althawabteh» لأغراض التعلّم والتدريب. الأفكار والتشبيهات والأمثلة لصاحب الفيديو. الفقرات المعلَّمة «إضافة من المدرب» من إعداد المكتبة.</footer>
+</div>
+</body>
+</html>

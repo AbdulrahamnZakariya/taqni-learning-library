@@ -1,0 +1,83 @@
+﻿قالب المؤثرات CGI — Muse Video 2
+القالب اللي استخدمته بالفيديو. انسخه، أعطيه لـ Claude (أو أي AI)، وقله شو المؤثر اللي بدك إياه — وهو بيكمّل الباقي.
+
+
+الفكرة بمرحلتين:
+
+
+1. البليت (PLATE): لقطة عادية ومملة، ما فيها إشي غريب — صوّرها انت، أو خلي Muse Video 2 يولّدها.
+2. المؤثر (EDIT): بتعطي نفس اللقطة لـ Muse Video 2 بوضع Edit، وبتضيف المؤثر بس.
+
+
+________________
+
+
+المرحلة 1 — PLATE (generate)
+One continuous 10-second take, real time, live-action, shot on a digital cinema camera, fine grain. Nothing strange happens.
+
+
+THE MAN is the man in @image1: take his face and hair only, never his background. He wears <clothes>.
+THE PLACE is the <room> in @image2. Use @image2 for the room, materials and light only.
+LIGHT: only practical light that is really there: <window / lamp / screen>. No beauty light.
+CAMERA: locked off on a tripod at chest height, 35mm lens, <framing>. No camera movement, no zoom.
+
+
+ACTION (second by second):
+0-2 s: <...>
+2-4 s: <...>
+4-9 s: <...>
+9-10 s: <...>
+
+
+SOUND: diegetic only: <real sounds of the place>. No music, no speech.
+No text, no subtitles, no logos. Nobody looks into the lens. Natural real-life speed.
+المرحلة 2 — EFFECT (video edit على نفس البليت)
+Edit this video. Keep EVERYTHING identical: the same person, the same place, the same framing, the same locked camera, the same light, the same timing. Add ONE practical-looking effect, nothing else.
+
+
+THE EFFECT: at <second>, <the one impossible thing>.
+
+
+THE LAW OF THE EFFECT, the most important rule: <what it is physically> · <what it can NEVER do> · <what stays fixed frame to frame>.
+
+
+WHAT NEVER CHANGES, as important as the effect: <the objects next to the effect> stay exactly as they are (the effect likes to spread to its neighbours!).
+
+
+ANATOMY: exactly two hands, both attached to the arms. No extra or floating hand.
+
+
+PERFORMANCE: the CAUSE of the feeling + how he hides it + where it shows (breath, jaw, eyes). Never just "scared".
+
+
+SOUND: diegetic only. No music, no text.
+
+________________
+
+
+الـ 4 قواعد
+1. البليت لحاله: اكتب «Nothing strange happens»، ضو حقيقي، كاميرا ثابتة.
+2. قانون المؤثر: شو هو فيزيائياً · شو ممنوع يعمل · شو بضل ثابت.
+3. شو ما بيتغير: المؤثر بينتشر على الأشيا اللي جنبه — سمّيهم وقله يتركهم.
+4. المؤثر الصعب = نسختين: ولّد نسختين دايماً واختار الأحسن.
+
+
+________________
+
+
+مثال حقيقي من الفيديو — الشاي اللي بيطير
+THE EFFECT: at 5 seconds the thin stream of tea pouring from the spout stops falling. It freezes in mid-air, then slowly curls into ONE thin floating ribbon of dark amber tea that loops once in a slow spiral.
+
+
+THE LAW OF THE TEA: it is real hot tea, a thin liquid, never glass, never ice, never plastic. The ribbon keeps the same small amount of tea at all times: it never grows, never splits. It stays connected to the spout by a thin thread of tea.
+
+
+WHAT NEVER CHANGES: the teapot is solid, opaque stainless steel for the whole video: it never becomes transparent, never becomes glass, never melts. Steam: only a few thin natural wisps. No clouds, no smoke.
+
+
+________________
+
+
+
+
+خصم لحد 75% على Higgsfield بالكود HIGGSGIFT_75 — الرابط: https://higgsfield.ai/ab/bcsuiq
